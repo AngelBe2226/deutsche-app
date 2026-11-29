@@ -22,7 +22,7 @@ MODELS = HERE / ".models"
 
 
 class Voice:
-    def __init__(self, model="de_DE-thorsten-high", speaker=None, length_scale=1.05, bitrate=48):
+    def __init__(self, model="de_DE-thorsten-high", speaker=None, length_scale=1.05, bitrate=64):
         self.voice = PiperVoice.load(str(MODELS / f"{model}.onnx"))
         self.rate = self.voice.config.sample_rate
         sid = None

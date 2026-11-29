@@ -28,11 +28,17 @@ export function plainText(html) {
 // ---- Tablas: qué celdas están en alemán ----
 
 // Columnas cuyo encabezado indica explicación en español.
+// «No digas» (la frase incorrecta) y «Dialecto» (suizo, que una voz de alemán
+// estándar pronuncia mal) tampoco se leen.
 const ES_HEADER =
-  /significad|signific|función|situación|para qué|español|literal|uso|cuándo|matiz|pista|mecánica|efecto|ojo|cómo|origen|oculto|equivale|eso se dice|^persona$|^tipo$|^grupo$|^género$|^caso$|^poseedor$|^pregunta$|^registro$|^nivel$|n\.º|cifra|^letra$|imagen|suena|léelo|qué practica|^truco$|^nota$|lo que entienden|^número$|^servicio$|^fecha$|^fiesta$|qué se hace/i;
-// Rasgos de texto en español (el alemán no usa tildes agudas ni ñ).
+  /significad|signific|función|situación|para qué|español|literal|uso|cuándo|matiz|pista|mecánica|efecto|ojo|cómo|origen|oculto|equivale|eso se dice|^persona$|^tipo$|^grupo$|^género$|^caso$|^poseedor$|^pregunta$|^registro$|^nivel$|n\.º|cifra|^letra$|imagen|suena|léelo|qué practica|^truco$|^nota$|lo que entienden|^número$|^servicio$|^fecha$|^fiesta$|qué se hace|no digas|incorrect|falsch|dialecto/i;
+// Rasgos de texto en español (el alemán no usa tildes agudas ni ñ), más las
+// etiquetas en español que aparecen en tablas y ejemplos («Meses», «R inicial»).
 const ES_TEXT =
-  /[áíóúñ¿¡]|(?<!\p{L})(el|la|los|las|de|del|que|con|para|por|una?|y|o|se|lo|cuando|sin|más|(in)?definido|masculino|femenino|neutro)(?!\p{L})/iu;
+  /[áíóúñ¿¡]|(?<!\p{L})(el|la|los|las|de|del|que|con|para|por|una?|y|o|se|lo|cuando|sin|más|(in)?definido|masculino|femenino|neutro|meses|estaciones|colores|matices|materiales|acusativo|asunto|adjunto|despedida|correos|sueldo|resto|vocabulario|novedad|frase|suiza|inicial|final|tras|sonora|préstamos)(?!\p{L})/iu;
+// Celdas que no son habla: horas en cifras («8:15», ya escritas en otra
+// columna), fórmulas («wird + P II», «würde + Inf.») y patrones de vocales.
+const NOT_SPOKEN = /^[\d:·\s]+$|\+|\bP ?II\b|\bInf\.|^([aeiouäöü]{1,3}\s*){2,}$/i;
 
 export function germanCells(headers, row) {
   const out = [];
@@ -47,7 +53,7 @@ export function germanCells(headers, row) {
       .replace(/\s+/g, " ")
       .trim()
       .replace(/^[-–—]+$/, "");
-    if (!t || ES_TEXT.test(t)) return;
+    if (!t || ES_TEXT.test(t) || NOT_SPOKEN.test(t)) return;
     out.push(t.replace(/^-/, "").replace(/\s*\/\s*/g, ", ").replace(/\s*[—–]\s*/g, " "));
   });
   return out;
@@ -55,7 +61,61 @@ export function germanCells(headers, row) {
 
 // Texto que lee el botón 🔊 de una fila de tabla.
 export function tableRowSpeech(headers, row) {
-  return germanCells(headers, row).join(". ");
+  return germanCells(headers, row)
+    .map((c) => c.replace(/[\s.,;:]+$/, ""))
+    .join(". ");
+}
+
+// ---- Limpieza final de lo que se dice en voz alta ----
+// Se aplica justo antes de hablar (app) y de generar (collect.mjs), así la
+// clave del audio sale del mismo texto. Quita lo que la voz leería mal o en
+// voz alta: transcripciones [ç], glosas (bonito), símbolos ≈ = ≠ + · /,
+// etiquetas en español, huecos «…» y el acento marcado con mayúsculas.
+const ACUTE = { Á: "A", É: "E", Í: "I", Ó: "O", Ú: "U", á: "a", é: "e", í: "i", ó: "o", ú: "u" };
+const STRESS_RUN = /[AEIOUÄÖÜÁÉÍÓÚ]/;
+
+export function speakable(raw) {
+  let t = String(raw || "");
+  // «1) Vocabulario: wir, wollen, essen» (pasos del método)
+  t = t.replace(/^\s*\d+\)\s*[^:]{0,40}:\s*/, "");
+  // Transcripciones, aproximaciones y glosas: [ç], «fáta», (bonito), (CH)
+  t = t.replace(/\[[^\]]*\]|«[^»]*»|\([^)]*\)/g, " ");
+  // Explicación en español tras una raya: «die Bücher — plural de das Buch»
+  t = t
+    .split(/\s+[—–]\s+/)
+    .filter((p, i) => i === 0 || !ES_TEXT.test(p))
+    .join(" — ");
+  // Formas inclusivas: «Mitarbeiter:in» → «Mitarbeiterin»
+  t = t.replace(/(\p{L}):(in(?:nen)?)(?!\p{L})/gu, "$1$2");
+  // Etiqueta en español antes de los dos puntos: «R inicial: Rot, Reise»
+  t = t.replace(/^([^:]{1,40}):\s+/, (m, label) => (ES_TEXT.test(label) ? "" : m));
+  // Horas en cifras: «um 18:30» → «um 18 Uhr 30»
+  t = t.replace(/(?<!\d)(\d{1,2}):(\d{2})(?!\d)(\s*Uhr)?/g, (m, h, mm) => `${Number(h)} Uhr${mm === "00" ? "" : " " + Number(mm)}`);
+  // Símbolos de las tablas
+  t = t
+    .replace(/\s*[≈=≠→←↔]\s*/g, ", ")
+    .replace(/\s+\+\s+/g, " ")
+    .replace(/\s*·\s*/g, ", ")
+    .replace(/(?<!\d)\s*\/\s*|\s*\/\s*(?!\d)/g, ", ");
+  // Acento marcado con mayúsculas: «ÁUFstehen» → «aufstehen», «InformatiÓN» → «Information»
+  t = t.replace(/\p{L}+/gu, (w) => {
+    const run = w.match(/\p{Lu}{2,}/u);
+    if (!run || !/\p{Ll}/u.test(w) || !STRESS_RUN.test(run[0])) return w;
+    const low = w.replace(/[ÁÉÍÓÚáéíóú]/g, (c) => ACUTE[c]).toLowerCase();
+    return /^\p{Lu}\p{Ll}/u.test(w) ? low[0].toUpperCase() + low.slice(1) : low;
+  });
+  // Huecos y puntos suspensivos → pausa; después, puntuación limpia
+  return t
+    .replace(/…|\.{3}/g, ",")
+    .replace(/„[\s,]*“/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.?!;:])/g, "$1")
+    .replace(/([,;:])(?:\s*[,;:])+/g, "$1")
+    .replace(/,\s*([.?!])/g, "$1")
+    .replace(/([.?!])\s*[,;:]/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .replace(/^[\s,;:.]+|[\s,;:]+$/g, "")
+    .trim();
 }
 
 // ¿El texto está en alemán? (sin glosas en español entre paréntesis/comillas)
@@ -107,5 +167,7 @@ export function quizSentence(questionHtml, answer) {
 
 // Texto completo de una lectura (título + párrafos).
 export function readingSpeech(reading) {
-  return [reading.title, ...reading.paragraphs].map(plainText).join(" \n ");
+  // El título termina en punto para que la voz haga la pausa antes del texto.
+  const title = plainText(reading.title).replace(/([^.?!:])$/, "$1.");
+  return [title, ...reading.paragraphs.map(plainText)].join(" \n ");
 }

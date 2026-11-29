@@ -35,7 +35,7 @@ export function inputFiles() {
 export function collect({ maxVerbs = Infinity } = {}) {
   const items = new Map(); // key → { key, text, phase }
   const add = (raw, phase) => {
-    const text = normText(raw);
+    const text = normText(T.speakable(raw));
     if (!text || !/[A-Za-zÄÖÜäöüß]/.test(text)) return;
     const key = audioKey(text);
     const prev = items.get(key);

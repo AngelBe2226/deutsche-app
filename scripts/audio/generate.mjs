@@ -150,7 +150,7 @@ const toMake = pending.filter((it) => !fs.existsSync(cachedFile(it.key)));
 // ---------- resumen ----------
 // ~14 caracteres por segundo de voz (medido con las muestras) + márgenes.
 const secondsFor = (it) => it.text.length / 14 + 0.3;
-const MB_PER_AUDIO_HOUR = (48 / 8) * 3.6; // MP3 a 48 kbps
+const MB_PER_AUDIO_HOUR = (64 / 8) * 3.6; // MP3 a 64 kbps (48 hasta el 29-11-2026)
 function summary(list) {
   const by = {};
   for (const it of list) {

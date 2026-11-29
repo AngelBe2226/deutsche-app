@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { audioEnabled, playClip, stopClip, unlockAudio } from "./audio/player";
+import { speakable } from "./audio/texts.js";
 
 // Motor de voz (TTS) sobre la Web Speech API del navegador, con voz alemana.
 // Un único "store" global: qué se está leyendo ahora y a qué velocidad, para
@@ -89,7 +90,10 @@ function speakSystem(text, alt, isCurrent) {
 }
 
 // Dice un texto: MP3 si existe; si no, la voz del sistema.
-async function sayOne(text, alt, isCurrent) {
+// El texto pasa antes por speakable(): el mismo que usó el generador.
+async function sayOne(raw, alt, isCurrent) {
+  const text = speakable(raw);
+  if (!text) return;
   const ok = await playClip(text, { rate: state.speed === "slow" ? 0.8 : 1, isCurrent });
   if (!ok && isCurrent()) await speakSystem(text, alt, isCurrent);
 }

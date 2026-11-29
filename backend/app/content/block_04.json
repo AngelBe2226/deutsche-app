@@ -498,7 +498,7 @@
         },
         {
           "id": "b04-s2q7",
-          "question": "7. Sie geht zu <span class=\"blank\">___</span> Arzt. (al, zu + dem)",
+          "question": "7. Sie geht <span class=\"blank\">___</span> Arzt. (al, zu + dem)",
           "options": [
             "zum",
             "zur",
@@ -509,7 +509,7 @@
         },
         {
           "id": "b04-s2q8",
-          "question": "8. Ich gehe zu <span class=\"blank\">___</span> Bäckerei. (la, zu + der)",
+          "question": "8. Ich gehe <span class=\"blank\">___</span> Bäckerei. (la, zu + der)",
           "options": [
             "zum",
             "zu",
