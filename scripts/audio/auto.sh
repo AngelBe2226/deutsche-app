@@ -2,10 +2,11 @@
 # Generación automática de audios en alemán (LaunchAgent
 # com.angelbe.german-index-audio, cada 15 min).
 #
-# Horario (decidido el 2026-11-18): el Mac se reparte con english-app, que
-# genera de 0:00 a 8:00. El alemán solo genera de 8:00 a 24:00: fuera de esa
-# franja no empieza, y si está generando, para sola a las 0:00 (--window 8-24)
-# y sigue en la primera pasada desde las 8:00.
+# Prioridad (decidido el 2026-11-29): el Mac es primero de english-app. El
+# alemán solo genera cuando la generación de inglés ha terminado (su generador
+# con --if-changed sale sin decir nada) y no está en marcha; si el inglés vuelve
+# a arrancar, el alemán para solo (--yield-to su generate.lock). Antes, del
+# 2026-11-18 al 29, el alemán generaba de 8:00 a 24:00 y el inglés de noche.
 #
 # Se activa con AUDIO_AUTO=1 en .env.local o con el archivo
 # scripts/audio/.state/auto-enabled (generación completa pedida aunque aún no
@@ -23,13 +24,21 @@ envval() { [ -f "$ENV_FILE" ] && grep -E "^\s*$1\s*=" "$ENV_FILE" | tail -1 | se
 
 if [ "$(envval AUDIO_AUTO)" != "1" ] && [ ! -f "$MARK" ]; then exit 0; fi
 
-HOUR=$((10#$(date +%H)))
-[ "$HOUR" -ge 8 ] || exit 0   # de 0:00 a 8:00 el Mac es de english-app
+EN_DIR="$HOME/Projects/english-app"
+EN_LOCK="$EN_DIR/scripts/audio/.state/generate.lock"
+if [ -f "$EN_DIR/scripts/audio/generate.mjs" ]; then
+    # Inglés generando ahora → esperar a la próxima pasada
+    [ -f "$EN_LOCK" ] && kill -0 "$(cat "$EN_LOCK")" 2>/dev/null && exit 0
+    # ¿Al inglés le queda trabajo? Si ya terminó, su generador no imprime nada.
+    EN_PHASE="$(grep -E '^\s*AUDIO_PHASE\s*=' "$EN_DIR/.env.local" 2>/dev/null | tail -1 | sed 's/.*=[[:space:]]*//')"
+    PENDING="$(cd "$EN_DIR" && node scripts/audio/generate.mjs --if-changed --dry-run --phase "${EN_PHASE:-5}" 2>&1 | head -c 200)"
+    [ -n "$PENDING" ] && exit 0
+fi
 
 PHASE="$(envval AUDIO_PHASE)"
 VERBS="$(envval AUDIO_VERBS)"
 MAXC="$(envval AUDIO_MAX_CHARS_PER_RUN)"
-ARGS=(--if-changed --window 8-24 --phase "${PHASE:-5}")
+ARGS=(--if-changed --yield-to "$EN_LOCK" --phase "${PHASE:-5}")
 [ -n "$VERBS" ] && ARGS+=(--verbs "$VERBS")
 [ -n "$MAXC" ] && ARGS+=(--max-chars "$MAXC")
 

@@ -46,6 +46,19 @@ const inWindow = () => {
   const h = new Date().getHours();
   return h >= winFrom && h < winTo;
 };
+// --yield-to FICHERO.lock: ceder el Mac a otra generación (english-app tiene
+// prioridad desde el 2026-11-29). Si el proceso de ese lock está vivo, no
+// empieza; y si arranca mientras generamos, paramos (cada 200 audios).
+const yieldLock = opt("--yield-to", null);
+const othersRunning = () => {
+  if (!yieldLock || !fs.existsSync(yieldLock)) return false;
+  try {
+    const pid = Number(fs.readFileSync(yieldLock, "utf8"));
+    return pid > 0 && process.kill(pid, 0);
+  } catch {
+    return false;
+  }
+};
 const maxChars = Number(opt("--max-chars", Infinity));
 const quiet = flag("--quiet");
 const log = (...m) => !quiet && console.log(...m);
@@ -96,6 +109,10 @@ if (flag("--if-changed") && fs.existsSync(STAMP_FILE) && fs.readFileSync(STAMP_F
 
 if (!flag("--dry-run") && !inWindow()) {
   log(`Fuera de la franja ${winFrom}:00–${winTo}:00: no se genera ahora.`);
+  process.exit(0);
+}
+if (!flag("--dry-run") && othersRunning()) {
+  log(`Otra generación con prioridad está en marcha (${yieldLock}): no se genera ahora.`);
   process.exit(0);
 }
 
@@ -275,6 +292,10 @@ async function runPiper(items) {
       if (stopped) break;
       if (!inWindow()) {
         stopped = `fin de la franja horaria (${winTo % 24}:00)`;
+        break;
+      }
+      if (made % 200 === 0 && othersRunning()) {
+        stopped = "otra generación con prioridad ha empezado";
         break;
       }
       if (made % 200 === 0 && !r2 && freeGB() < MIN_FREE_GB) {
