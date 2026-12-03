@@ -1,146 +1,198 @@
+/* ==================================================================
+   Tokens de diseño · estilo «cuaderno»: papel crema, amarillo y rojo
+   planos (referencia: Deutsch Gateway) y pestañas de carpeta de colores
+   (referencia: Mosby's Files). Rediseño del 2026-12-03.
+   Los nombres de variable son los de siempre: todo el CSS los usa.
+   ================================================================== */
 :root {
   color-scheme: light;
-  --bg:#F7F7F8;
-  --surface:#FFFFFF;
-  --surface-2:#F4F4F6;
-  --surface-3:#ECECF0;
-  --ink:#0F0F14;
-  --ink-soft:#4B4B57;
-  --ink-faint:#8B8B97;
-  --line:#E7E7EC;
-  --line-strong:#D6D6DE;
 
-  /* Acento de marca: índigo → violeta → rosa (estilo Lovable). */
-  --iris:#5B4FE9;
-  --iris-ink:#4338CA;
-  --iris-soft:#EFEDFE;
-  --iris-line:#D9D5FC;
-  --grad:linear-gradient(135deg,#6366F1 0%,#8B5CF6 45%,#EC4899 100%);
-  --grad-soft:linear-gradient(135deg,rgba(99,102,241,.10),rgba(139,92,246,.08) 45%,rgba(236,72,153,.08));
-  --glow-1:rgba(99,102,241,.22);
-  --glow-2:rgba(236,72,153,.16);
+  /* Papel */
+  --bg:#F4EAD0;          /* fondo: papel crema */
+  --surface:#FFF9EA;     /* tarjeta clara */
+  --surface-2:#FAF0D6;
+  --surface-3:#F0E3BF;
+  --ink:#1B1712;
+  --ink-soft:#4D453A;
+  --ink-faint:#8A7F6C;
+  --line:#E6D9B5;
+  --line-strong:#CDBB8C;
+
+  /* Marca: rojo y amarillo planos (sin degradados) */
+  --red:#E3262B;
+  --red-ink:#B8151B;
+  --yellow:#FFCC00;
+  --yellow-soft:#FFE68A;
+  --cream:#FBF1D6;
+
+  /* Pestañas de carpeta (categorías del recorrido) */
+  --tab-blue:#2347D8;
+  --tab-green:#0E7F62;
+  --tab-purple:#5A2C8A;
+  --tab-red:#E3262B;
+  --tab-yellow:#FFCC00;
+  --tab-black:#17140F;
+
+  /* Acento de interacción (foco, activo, enlaces): el rojo */
+  --iris:#D9231F;
+  --iris-ink:#B8151B;
+  --iris-soft:rgba(227,38,43,.09);
+  --iris-line:rgba(227,38,43,.30);
+  --grad:linear-gradient(135deg,#E3262B 0%,#E3262B 100%);
+  --grad-soft:linear-gradient(135deg,rgba(255,204,0,.18),rgba(255,204,0,.10));
+  --glow-1:transparent;
+  --glow-2:transparent;
 
   /* Niveles CEFR */
-  --a1:#16A34A;
-  --a2:#0D9488;
-  --b1:#2563EB;
-  --b2:#7C3AED;
-  --c1:#DB2777;
-  --c2:#DC2626;
+  --a1:#0E7F62;
+  --a2:#0B7285;
+  --b1:#2347D8;
+  --b2:#5A2C8A;
+  --c1:#C2185B;
+  --c2:#E3262B;
 
   /* Roles gramaticales del alemán: el color marca EL CASO o la función
      sintáctica en los ejemplos (pedagógico, no decorativo). */
-  --role-nom:#2563EB;   /* sujeto · Nominativ (azul) */
-  --role-akk:#EA580C;   /* objeto directo · Akkusativ (naranja) */
-  --role-dat:#16A34A;   /* objeto indirecto · Dativ (verde) */
-  --role-gen:#9333EA;   /* posesión · Genitiv (morado) */
+  --role-nom:#1D4ED8;   /* sujeto · Nominativ (azul) */
+  --role-akk:#C2410C;   /* objeto directo · Akkusativ (naranja) */
+  --role-dat:#15803D;   /* objeto indirecto · Dativ (verde) */
+  --role-gen:#7E22CE;   /* posesión · Genitiv (morado) */
   --role-verb:#DC2626;  /* verbo conjugado / 2ª posición (rojo) */
-  --role-sep:#B45309;   /* prefijo separable (ámbar) */
-  --role-sub:#0D9488;   /* conector subordinante (teal) */
-  --role-adj:#C026D3;   /* terminación de adjetivo declinada (magenta) */
+  --role-sep:#A16207;   /* prefijo separable (ámbar) */
+  --role-sub:#0F766E;   /* conector subordinante (teal) */
+  --role-adj:#A21CAF;   /* terminación de adjetivo declinada (magenta) */
 
   --ok:#15803D;
-  --ok-bg:#ECFDF3;
-  --ok-line:#BBF7D0;
-  --no:#DC2626;
-  --no-bg:#FEF2F2;
-  --no-line:#FECACA;
-  --warn:#B45309;
-  --warn-bg:#FFFBEB;
-  --warn-line:#FDE68A;
-  --star:#F59E0B;
+  --ok-bg:#E7F6E4;
+  --ok-line:#B5DDB0;
+  --no:#C81E1E;
+  --no-bg:#FCE7E1;
+  --no-line:#F1B8AC;
+  --warn:#8A5A00;
+  --warn-bg:#FFF1BF;
+  --warn-line:#F3D774;
+  --star:#E3A600;
 
+  /* Tipografía: serif condensada para títulos (como las referencias),
+     grotesca para leer y mono para etiquetas */
+  --serif:"Instrument Serif","Times New Roman",Georgia,serif;
   --display:"Geist","Inter",system-ui,sans-serif;
   --body:"Geist","Inter",system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono","IBM Plex Mono",ui-monospace,monospace;
 
-  --r-sm:8px;
-  --r:12px;
-  --r-lg:18px;
-  --r-xl:24px;
+  --r-sm:10px;
+  --r:14px;
+  --r-lg:20px;
+  --r-xl:28px;
 
-  --shadow-xs:0 1px 2px rgba(16,16,24,.04);
-  --shadow-sm:0 1px 2px rgba(16,16,24,.04),0 1px 3px rgba(16,16,24,.04);
-  --shadow:0 1px 2px rgba(16,16,24,.04),0 8px 24px -8px rgba(16,16,24,.10);
-  --shadow-lg:0 2px 4px rgba(16,16,24,.04),0 24px 48px -16px rgba(16,16,24,.22);
-  --ring:0 0 0 4px rgba(91,79,233,.16);
-  --topbar-bg:rgba(247,247,248,.78);
+  /* Sombras casi planas: el estilo es de papel, no de cristal */
+  --shadow-xs:0 1px 0 rgba(27,23,18,.06);
+  --shadow-sm:0 1px 0 rgba(27,23,18,.06);
+  --shadow:0 2px 0 rgba(27,23,18,.08);
+  --shadow-lg:0 3px 0 rgba(27,23,18,.10),0 18px 40px -20px rgba(27,23,18,.25);
+  --ring:0 0 0 3px rgba(227,38,43,.22);
+  --topbar-bg:rgba(244,234,208,.86);
+  --edge:1.5px solid var(--ink);   /* borde de «pegatina» */
 }
 
-/* Modo oscuro: sigue al sistema salvo que el usuario fije el tema. */
+/* Modo oscuro: «cuaderno de noche». Sigue al sistema salvo tema fijado. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg:#0B0B0F;
-    --surface:#131318;
-    --surface-2:#1A1A21;
-    --surface-3:#23232C;
-    --ink:#F4F4F6;
-    --ink-soft:#B4B4C0;
-    --ink-faint:#7C7C89;
-    --line:#26262F;
-    --line-strong:#34343F;
-    --iris:#8B83FF;
-    --iris-ink:#A5A0FF;
-    --iris-soft:rgba(139,131,255,.12);
-    --iris-line:rgba(139,131,255,.30);
-    --grad-soft:linear-gradient(135deg,rgba(99,102,241,.16),rgba(139,92,246,.12) 45%,rgba(236,72,153,.10));
-    --glow-1:rgba(99,102,241,.30);
-    --glow-2:rgba(236,72,153,.18);
-    --role-nom:#60A5FA;
-    --role-akk:#FB923C;
-    --role-dat:#4ADE80;
-    --role-gen:#C084FC;
-    --role-verb:#F87171;
-    --role-sep:#FBBF24;
-    --role-sub:#2DD4BF;
-    --role-adj:#E879F9;
-    --a1:#22C55E; --a2:#14B8A6; --b1:#3B82F6; --b2:#8B5CF6; --c1:#EC4899; --c2:#EF4444;
-    --ok:#4ADE80; --ok-bg:rgba(74,222,128,.10); --ok-line:rgba(74,222,128,.30);
-    --no:#F87171; --no-bg:rgba(248,113,113,.10); --no-line:rgba(248,113,113,.30);
-    --warn:#FBBF24; --warn-bg:rgba(251,191,36,.10); --warn-line:rgba(251,191,36,.28);
-    --shadow-xs:0 1px 2px rgba(0,0,0,.4);
-    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -8px rgba(0,0,0,.6);
-    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.7);
-    --ring:0 0 0 4px rgba(139,131,255,.22);
-    --topbar-bg:rgba(11,11,15,.72);
+    --bg:#15120D;
+    --surface:#1F1B14;
+    --surface-2:#27221A;
+    --surface-3:#312A20;
+    --ink:#F6EDD6;
+    --ink-soft:#CBBF9F;
+    --ink-faint:#8F846C;
+    --line:#352E23;
+    --line-strong:#4A4132;
+    --red:#FF4B3E;
+    --red-ink:#FF7A6E;
+    --yellow:#FFD23F;
+    --yellow-soft:#5C4B12;
+    --cream:#2A2419;
+    --tab-blue:#5B7BFF;
+    --tab-green:#2FB98F;
+    --tab-purple:#A174E0;
+    --tab-red:#FF4B3E;
+    --tab-yellow:#FFD23F;
+    --tab-black:#F6EDD6;
+    --iris:#FF5A4D;
+    --iris-ink:#FF8A80;
+    --iris-soft:rgba(255,75,62,.13);
+    --iris-line:rgba(255,75,62,.35);
+    --grad:linear-gradient(135deg,#FF4B3E 0%,#FF4B3E 100%);
+    --grad-soft:linear-gradient(135deg,rgba(255,210,63,.12),rgba(255,210,63,.06));
+    --role-nom:#7FA6FF;
+    --role-akk:#FF9A5C;
+    --role-dat:#5FD98A;
+    --role-gen:#C99BFF;
+    --role-verb:#FF7A70;
+    --role-sep:#F5C451;
+    --role-sub:#4FD1C0;
+    --role-adj:#F08CF5;
+    --a1:#2FB98F; --a2:#3BC1D6; --b1:#5B7BFF; --b2:#A174E0; --c1:#F06292; --c2:#FF4B3E;
+    --ok:#5FD98A; --ok-bg:rgba(95,217,138,.10); --ok-line:rgba(95,217,138,.30);
+    --no:#FF7A70; --no-bg:rgba(255,122,112,.10); --no-line:rgba(255,122,112,.30);
+    --warn:#F5C451; --warn-bg:rgba(245,196,81,.10); --warn-line:rgba(245,196,81,.28);
+    --star:#FFD23F;
+    --shadow-xs:0 1px 0 rgba(0,0,0,.5);
+    --shadow-sm:0 1px 0 rgba(0,0,0,.5);
+    --shadow:0 2px 0 rgba(0,0,0,.5);
+    --shadow-lg:0 3px 0 rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.8);
+    --ring:0 0 0 3px rgba(255,75,62,.30);
+    --topbar-bg:rgba(21,18,13,.86);
+    --edge:1.5px solid var(--line-strong);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#0B0B0F;
-  --surface:#131318;
-  --surface-2:#1A1A21;
-  --surface-3:#23232C;
-  --ink:#F4F4F6;
-  --ink-soft:#B4B4C0;
-  --ink-faint:#7C7C89;
-  --line:#26262F;
-  --line-strong:#34343F;
-  --iris:#8B83FF;
-  --iris-ink:#A5A0FF;
-  --iris-soft:rgba(139,131,255,.12);
-  --iris-line:rgba(139,131,255,.30);
-  --grad-soft:linear-gradient(135deg,rgba(99,102,241,.16),rgba(139,92,246,.12) 45%,rgba(236,72,153,.10));
-  --glow-1:rgba(99,102,241,.30);
-  --glow-2:rgba(236,72,153,.18);
-  --role-nom:#60A5FA;
-  --role-akk:#FB923C;
-  --role-dat:#4ADE80;
-  --role-gen:#C084FC;
-  --role-verb:#F87171;
-  --role-sep:#FBBF24;
-  --role-sub:#2DD4BF;
-  --role-adj:#E879F9;
-  --a1:#22C55E; --a2:#14B8A6; --b1:#3B82F6; --b2:#8B5CF6; --c1:#EC4899; --c2:#EF4444;
-  --ok:#4ADE80; --ok-bg:rgba(74,222,128,.10); --ok-line:rgba(74,222,128,.30);
-  --no:#F87171; --no-bg:rgba(248,113,113,.10); --no-line:rgba(248,113,113,.30);
-  --warn:#FBBF24; --warn-bg:rgba(251,191,36,.10); --warn-line:rgba(251,191,36,.28);
-  --shadow-xs:0 1px 2px rgba(0,0,0,.4);
-  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -8px rgba(0,0,0,.6);
-  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.7);
-  --ring:0 0 0 4px rgba(139,131,255,.22);
-  --topbar-bg:rgba(11,11,15,.72);
+  --bg:#15120D;
+  --surface:#1F1B14;
+  --surface-2:#27221A;
+  --surface-3:#312A20;
+  --ink:#F6EDD6;
+  --ink-soft:#CBBF9F;
+  --ink-faint:#8F846C;
+  --line:#352E23;
+  --line-strong:#4A4132;
+  --red:#FF4B3E;
+  --red-ink:#FF7A6E;
+  --yellow:#FFD23F;
+  --yellow-soft:#5C4B12;
+  --cream:#2A2419;
+  --tab-blue:#5B7BFF;
+  --tab-green:#2FB98F;
+  --tab-purple:#A174E0;
+  --tab-red:#FF4B3E;
+  --tab-yellow:#FFD23F;
+  --tab-black:#F6EDD6;
+  --iris:#FF5A4D;
+  --iris-ink:#FF8A80;
+  --iris-soft:rgba(255,75,62,.13);
+  --iris-line:rgba(255,75,62,.35);
+  --grad:linear-gradient(135deg,#FF4B3E 0%,#FF4B3E 100%);
+  --grad-soft:linear-gradient(135deg,rgba(255,210,63,.12),rgba(255,210,63,.06));
+  --role-nom:#7FA6FF;
+  --role-akk:#FF9A5C;
+  --role-dat:#5FD98A;
+  --role-gen:#C99BFF;
+  --role-verb:#FF7A70;
+  --role-sep:#F5C451;
+  --role-sub:#4FD1C0;
+  --role-adj:#F08CF5;
+  --a1:#2FB98F; --a2:#3BC1D6; --b1:#5B7BFF; --b2:#A174E0; --c1:#F06292; --c2:#FF4B3E;
+  --ok:#5FD98A; --ok-bg:rgba(95,217,138,.10); --ok-line:rgba(95,217,138,.30);
+  --no:#FF7A70; --no-bg:rgba(255,122,112,.10); --no-line:rgba(255,122,112,.30);
+  --warn:#F5C451; --warn-bg:rgba(245,196,81,.10); --warn-line:rgba(245,196,81,.28);
+  --star:#FFD23F;
+  --shadow-xs:0 1px 0 rgba(0,0,0,.5);
+  --shadow-sm:0 1px 0 rgba(0,0,0,.5);
+  --shadow:0 2px 0 rgba(0,0,0,.5);
+  --shadow-lg:0 3px 0 rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.8);
+  --ring:0 0 0 3px rgba(255,75,62,.30);
+  --topbar-bg:rgba(21,18,13,.86);
+  --edge:1.5px solid var(--line-strong);
 }
