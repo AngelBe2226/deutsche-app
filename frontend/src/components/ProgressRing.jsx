@@ -34,9 +34,8 @@ export function GradientDefs() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
         <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6366F1" />
-          <stop offset=".5" stopColor="#8B5CF6" />
-          <stop offset="1" stopColor="#EC4899" />
+          <stop offset="0" stopColor="#E3262B" />
+          <stop offset="1" stopColor="#E3262B" />
         </linearGradient>
       </defs>
     </svg>

@@ -5,6 +5,7 @@ import { ProgressProvider } from "./progress.jsx";
 import { AuthGate } from "./auth.jsx";
 import "./styles/tokens.css";
 import "./styles/app.css";
+import "./styles/gateway.css";
 
 // AuthGate pide login (Supabase) en la WPA y en los Macs: un solo progreso.
 // El `key` recarga el progreso cuando cambia la persona que ha entrado.

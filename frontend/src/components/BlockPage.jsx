@@ -6,6 +6,8 @@ import ProgressRing from "./ProgressRing";
 import Pager from "./Pager";
 import { IconLayers, IconRotate, IconTarget } from "./Icons";
 import { useProgress } from "../progress";
+import { stageOf } from "../data/journey";
+import { goTo } from "../navigate";
 
 // Cada entrada de la leyenda puede declarar su rol gramatical ("role": "nom",
 // "akk", "dat"...) para que el punto de color coincida con el color real de
@@ -44,6 +46,7 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
   }, [block]);
 
   const pct = total ? Math.round((correct / total) * 100) : 0;
+  const stage = stageOf(block.block);
 
   return (
     <article className="block-page">
@@ -53,6 +56,11 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
           <span className="kicker-dot" />
           {block.kicker}
         </div>
+        {stage && (
+          <button className="chip hero-stage" onClick={() => goTo("journey")} title="Ver en el recorrido">
+            Recorrido · {stage.de} · {stage.level}
+          </button>
+        )}
         <h1 className="block-title">{block.title}</h1>
         <RichText as="p" className="block-intro" html={block.intro} de="mixed" />
         {audioEnabled() && <p className="ai-voice-note">Las voces en alemán están generadas con IA.</p>}

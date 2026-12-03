@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import ProgressRing from "./ProgressRing";
 import { AUTH_ENABLED, useAuth } from "../auth";
-import { IconBook, IconChevronRight, IconRotate, IconSearch, IconStar } from "./Icons";
+import { IconBook, IconChevronRight, IconLayers, IconRotate, IconSearch, IconStar, IconTarget } from "./Icons";
 
 // Sidebar en cascada: cada capítulo (bloque) tiene un chevrón para desplegar
 // sus epígrafes. Acordeón: al abrir uno se cierra el que estuviera abierto.
@@ -65,6 +65,20 @@ export default function Sidebar({
         </button>
 
         <div className="nav-pins">
+          <button
+            className={"nav-pin" + (current === "home" ? " current" : "")}
+            onClick={() => onSelectBlock("home")}
+          >
+            <IconLayers size={16} />
+            Inicio
+          </button>
+          <button
+            className={"nav-pin" + (current === "journey" ? " current" : "")}
+            onClick={() => onSelectBlock("journey")}
+          >
+            <IconTarget size={16} />
+            Recorrido
+          </button>
           <button
             className={"nav-pin" + (current === "highlights" ? " current" : "")}
             onClick={() => onSelectBlock("highlights")}

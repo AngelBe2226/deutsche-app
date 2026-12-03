@@ -12,6 +12,8 @@ import PracticePage from "./panels/PracticePage";
 import HighlightsPanel from "./panels/HighlightsPanel";
 import ReviewPanel from "./panels/ReviewPanel";
 import VerbsPanel from "./panels/VerbsPanel";
+import HomePanel from "./panels/HomePanel";
+import JourneyPanel from "./panels/JourneyPanel";
 import WordTip from "./components/WordTip";
 import MacImportBanner from "./components/MacImportBanner";
 import { onOpenVerb } from "./verbs";
@@ -21,8 +23,17 @@ import { summarize, useReviewItems } from "./srs";
 // Bloque que funciona como panel de práctica (widgets en vivo, no contenido).
 const PRACTICE_BLOCK = "20";
 // Vistas que no son bloques de contenido (no se piden al backend).
-const PANELS = new Set(["highlights", "review", "verbs"]);
-const PANEL_TITLES = { highlights: "Destacados", review: "Repaso", verbs: "Conjugador" };
+const PANELS = new Set(["home", "journey", "highlights", "review", "verbs"]);
+const PANEL_TITLES = { home: "Inicio", journey: "Recorrido", highlights: "Destacados", review: "Repaso", verbs: "Conjugador" };
+
+// Último bloque abierto (comodidad por navegador para «Seguir donde lo dejaste»).
+const readLast = () => {
+  try {
+    return localStorage.getItem("lastBlock");
+  } catch {
+    return null;
+  }
+};
 
 function scrollToSection(idx) {
   const el = document.getElementById("sec-" + idx.replace(/\./g, "-"));
@@ -69,7 +80,8 @@ function Skeleton() {
 export default function App() {
   const { loaded, resetPrefix } = useProgress();
   const [index, setIndex] = useState([]);
-  const [current, setCurrent] = useState("00");
+  const [current, setCurrent] = useState("home");
+  const [lastBlock, setLastBlock] = useState(readLast);
   const [block, setBlock] = useState(null);
   const [loadingBlock, setLoadingBlock] = useState(true);
   const [navOpen, setNavOpen] = useState(false);
@@ -128,6 +140,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (/^\d+$/.test(current)) {
+      setLastBlock(current);
+      try {
+        localStorage.setItem("lastBlock", current);
+      } catch {
+        /* sin almacenamiento: solo se pierde el atajo de Inicio */
+      }
+    }
     if (PANELS.has(current)) {
       setBlock(null);
       setLoadingBlock(false);
@@ -189,11 +209,13 @@ export default function App() {
 
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark">DE</span>
-          <span className="brand-text">
-            <span className="brand-name">Índice de Alemán</span>
-            <span className="brand-sub">Gramática A1 → C1</span>
-          </span>
+          <button className="brand-home" onClick={() => selectBlock("home")} aria-label="Ir a Inicio">
+            <span className="brand-mark">DE</span>
+            <span className="brand-text">
+              <span className="brand-name">Índice de Alemán</span>
+              <span className="brand-sub">Gramática A1 → C2</span>
+            </span>
+          </button>
           <button
             className="icon-btn only-mobile"
             onClick={() => setNavOpen(false)}
@@ -261,10 +283,14 @@ export default function App() {
           </div>
         </header>
 
-        <div className="page">
+        <div className={"page" + (current === "home" || current === "journey" ? " page-wide" : "")}>
           <MacImportBanner />
           {!loaded || loadingBlock ? (
             <Skeleton />
+          ) : current === "home" ? (
+            <HomePanel index={index} stats={stats} dueCount={dueCount} lastBlock={lastBlock} onSelectBlock={selectBlock} />
+          ) : current === "journey" ? (
+            <JourneyPanel index={index} stats={stats} onSelectBlock={selectBlock} />
           ) : current === "highlights" ? (
             <HighlightsPanel index={index} onGoToSection={goToSection} />
           ) : current === "review" ? (
