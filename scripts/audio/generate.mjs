@@ -11,6 +11,10 @@
 //   node scripts/audio/generate.mjs                    todo (fases 1–5, todos los verbos)
 //   node scripts/audio/generate.mjs --max-chars 200000 tope de caracteres en esta pasada
 //   node scripts/audio/generate.mjs --resync           rehace el registro local leyendo R2
+//   node scripts/audio/r2budget.mjs                    escrituras gastadas en R2 este periodo
+//
+// Tope de R2 (r2budget.mjs): 950 000 subidas por periodo (día 10 a día 10),
+// sumando alemán e inglés. Al llegar al tope para solo y sigue el día 10.
 //
 // Sin claves de R2, los MP3 se quedan en scripts/audio/.cache y se suben en
 // la siguiente pasada que tenga las claves.
@@ -23,6 +27,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { collect, inputFiles } from "./collect.mjs";
 import { r2Client } from "./r2.mjs";
+import { budget, nextPeriod } from "./r2budget.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -196,7 +201,18 @@ if (toMake.length) {
   const tot = Object.values(sum).reduce((a, p) => ({ h: a.h + p.horas_generando, gb: a.gb + p.gb_en_r2 }), { h: 0, gb: 0 });
   log(`Total por generar: ${toMake.length} audios · ~${tot.h.toFixed(0)} h de cálculo en este Mac · ~${tot.gb.toFixed(1)} GB en R2`);
 }
+// Tope de escrituras en R2 (ver r2budget.mjs): alemán + inglés juntos.
+const r2b = budget();
+const fmtN = (n) => n.toLocaleString("es-ES");
+log(`R2 este periodo (desde ${r2b.period}): ~${fmtN(r2b.used)} de ${fmtN(r2b.cap)} escrituras · quedan ${fmtN(r2b.left)}`);
 if (flag("--dry-run")) process.exit(0);
+const BUDGET_MARGIN = 50; // audios en vuelo cuando se comprueba
+if (r2 && r2b.left <= BUDGET_MARGIN) {
+  console.log(`Tope de R2 alcanzado en este periodo: se sigue el ${nextPeriod()}.`);
+  process.exit(0);
+}
+// Sin R2 no se sube nada: el tope no limita, los audios se quedan en el Mac.
+let budgetLeft = r2 ? r2b.left - BUDGET_MARGIN : Infinity;
 
 // ---------- subida ----------
 let uploaded = 0;
@@ -234,8 +250,10 @@ async function queueUpload(it) {
 }
 
 if (r2 && cached.length) {
-  log(`Subiendo ${cached.length} audios que estaban en el Mac…`);
-  for (const it of cached) await queueUpload(it);
+  const some = cached.slice(0, Math.max(0, budgetLeft));
+  budgetLeft -= some.length;
+  log(`Subiendo ${some.length} audios que estaban en el Mac…`);
+  for (const it of some) await queueUpload(it);
   await Promise.all(uploads);
 }
 
@@ -249,11 +267,16 @@ let chars = 0;
 let made = 0;
 let stopped = ""; // motivo de parada durante la generación
 let capped = false; // la tanda se cortó por el tope de caracteres
+let budgetCapped = false; // la tanda se cortó por el tope de R2
 const started = Date.now();
 const batch = [];
 for (const it of toMake) {
   if (chars + it.text.length > maxChars) {
     capped = true;
+    break;
+  }
+  if (batch.length >= budgetLeft) {
+    budgetCapped = true;
     break;
   }
   chars += it.text.length;
@@ -298,6 +321,10 @@ async function runPiper(items) {
         stopped = "otra generación con prioridad ha empezado";
         break;
       }
+      if (r2 && made % 200 === 0 && budget().left <= BUDGET_MARGIN) {
+        stopped = `tope de R2 de este periodo (sigue el ${nextPeriod()})`;
+        break;
+      }
       if (made % 200 === 0 && !r2 && freeGB() < MIN_FREE_GB) {
         stopped = "poco espacio en disco";
         break;
@@ -331,12 +358,13 @@ if (batch.length) {
 }
 await Promise.all(uploads);
 
-const complete = r2 && !stopped && !capped && failed === 0 && made === batch.length;
+const complete = r2 && !stopped && !capped && !budgetCapped && failed === 0 && made === batch.length;
 if (complete) fs.writeFileSync(STAMP_FILE, fingerprint());
 console.log(
   `Hecho: ${made} generados, ${uploaded} subidos, ${failed} fallos, en ${Math.round((Date.now() - started) / 60000)} min.` +
     (stopped ? ` Detenido: ${stopped}.` : "") +
     (capped ? " Quedan más: se alcanzó el tope de caracteres de esta pasada." : "") +
+    (budgetCapped ? ` Quedan más: tope de R2 de este periodo; sigue el ${nextPeriod()}.` : "") +
     (!r2 && made ? " Quedan en el Mac hasta que se configure R2." : "") +
     (failed ? ` Fallos en ${path.relative(ROOT, FAILED_FILE)}.` : "")
 );
