@@ -909,3 +909,95 @@ button.bento-card:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Temario: miga y etiqueta pulsables, página por temas ---------- */
+.crumb-root {
+  border: 0;
+  background: none;
+  padding: 0.1rem 0.15rem;
+  font: inherit;
+  color: var(--ink-faint);
+  cursor: pointer;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.crumb-root:hover {
+  color: var(--red);
+  text-decoration-color: currentColor;
+}
+.nav-label-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.nav-label-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.nav-label-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.nav-label-btn:hover .nav-label-more {
+  color: var(--red);
+}
+.nav-label-btn.current {
+  background: var(--yellow);
+  border-color: #1B1712;
+  color: #1B1712;
+}
+.nav-label-btn.current .nav-label-more {
+  color: #1B1712;
+}
+.temario-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+}
+.chip-tab {
+  cursor: pointer;
+  background: var(--tab-bg);
+  color: var(--tab-ink);
+  border-color: #1B1712;
+}
+.chip-tab:hover {
+  transform: translateY(-1px);
+}
+.temario-theme {
+  scroll-margin-top: 5rem;
+}
+.theme-dot {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.45em;
+  border-radius: 4px;
+  background: var(--tab-bg);
+  border: 1.5px solid #1B1712;
+  vertical-align: 0.08em;
+}
+.temario-theme .block-card {
+  border-top: 6px solid var(--tab-bg);
+}

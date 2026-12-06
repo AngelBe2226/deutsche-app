@@ -104,7 +104,16 @@ export default function Sidebar({
         </div>
       </div>
 
-      <div className="nav-label">Temario</div>
+      <button
+        className={"nav-label nav-label-btn" + (current === "temario" ? " current" : "")}
+        onClick={() => onSelectBlock("temario")}
+        title="Ver todo el temario por temas"
+      >
+        <span>Temario</span>
+        <span className="nav-label-more">
+          Ver por temas <IconChevronRight size={12} />
+        </span>
+      </button>
       <nav className="toc">
         {index.map((b) => {
           const open = expanded === b.block;

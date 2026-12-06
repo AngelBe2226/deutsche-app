@@ -14,6 +14,7 @@ import ReviewPanel from "./panels/ReviewPanel";
 import VerbsPanel from "./panels/VerbsPanel";
 import HomePanel from "./panels/HomePanel";
 import JourneyPanel from "./panels/JourneyPanel";
+import TemarioPanel from "./panels/TemarioPanel";
 import WordTip from "./components/WordTip";
 import MacImportBanner from "./components/MacImportBanner";
 import { onOpenVerb } from "./verbs";
@@ -23,8 +24,8 @@ import { summarize, useReviewItems } from "./srs";
 // Bloque que funciona como panel de práctica (widgets en vivo, no contenido).
 const PRACTICE_BLOCK = "20";
 // Vistas que no son bloques de contenido (no se piden al backend).
-const PANELS = new Set(["home", "journey", "highlights", "review", "verbs"]);
-const PANEL_TITLES = { home: "Inicio", journey: "Recorrido", highlights: "Destacados", review: "Repaso", verbs: "Conjugador" };
+const PANELS = new Set(["home", "journey", "temario", "highlights", "review", "verbs"]);
+const PANEL_TITLES = { home: "Inicio", journey: "Recorrido", temario: "Temario", highlights: "Destacados", review: "Repaso", verbs: "Conjugador" };
 
 // Último bloque abierto (comodidad por navegador para «Seguir donde lo dejaste»).
 const readLast = () => {
@@ -246,9 +247,15 @@ export default function App() {
             <IconMenu size={18} />
           </button>
           <nav className="crumbs" aria-label="Ruta">
-            <span className="crumb-root">Temario</span>
-            <span className="crumb-sep">/</span>
-            {!PANELS.has(current) && <span className="crumb-num">{current}</span>}
+            {!PANELS.has(current) && (
+              <>
+                <button className="crumb-root" onClick={() => selectBlock("temario")} title="Ver todo el temario">
+                  Temario
+                </button>
+                <span className="crumb-sep">/</span>
+                <span className="crumb-num">{current}</span>
+              </>
+            )}
             <span className="crumb-cur">{crumb}</span>
           </nav>
           <div className="topbar-actions">
@@ -283,7 +290,7 @@ export default function App() {
           </div>
         </header>
 
-        <div className={"page" + (current === "home" || current === "journey" ? " page-wide" : "")}>
+        <div className={"page" + (current === "home" || current === "journey" || current === "temario" ? " page-wide" : "")}>
           <MacImportBanner />
           {!loaded || loadingBlock ? (
             <Skeleton />
@@ -291,6 +298,8 @@ export default function App() {
             <HomePanel index={index} stats={stats} dueCount={dueCount} lastBlock={lastBlock} onSelectBlock={selectBlock} />
           ) : current === "journey" ? (
             <JourneyPanel index={index} stats={stats} onSelectBlock={selectBlock} />
+          ) : current === "temario" ? (
+            <TemarioPanel index={index} stats={stats} onSelectBlock={selectBlock} />
           ) : current === "highlights" ? (
             <HighlightsPanel index={index} onGoToSection={goToSection} />
           ) : current === "review" ? (
