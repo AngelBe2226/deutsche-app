@@ -13,6 +13,9 @@ const CATEGORIES = [
   { key: "quiz", label: "Quiz" },
   { key: "oracion", label: "Oraciones" },
 ];
+// Color de pestaña (carpeta) de cada categoría; las tarjetas usan el mismo.
+const CAT_TAB = { todos: "yellow", regla: "red", ejemplo: "green", nota: "purple", quiz: "blue", oracion: "black" };
+
 
 // Reúne todo lo marcado con el botón ★ (reglas, notas, ejemplos, preguntas
 // de quiz y cajas "tu turno") en todos los bloques, con filtro por
@@ -130,31 +133,35 @@ export default function HighlightsPanel({ index, onGoToSection }) {
         </p>
       </header>
 
-      {items.length > 0 && (
-        <div className="hl-filters">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c.key}
-              className={`hl-filter cat-${c.key}` + (filter === c.key ? " on" : "")}
-              onClick={() => setFilter(c.key)}
-              disabled={counts[c.key] === 0}
-            >
-              {c.label} <span className="hl-filter-count">{counts[c.key]}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
       {items.length === 0 ? (
         <p className="empty-state">
           Aún no has destacado nada. Explora un bloque y pulsa la ★ junto a una regla, nota,
           ejemplo, pregunta de quiz o frase.
         </p>
       ) : (
-        <div className="hl-list">
-          {shown.map((it) => (
-            <HighlightCard key={it.key} it={it} onGoToSection={onGoToSection} />
-          ))}
+        // Carpeta: cada filtro es una pestaña y la lista es su contenido.
+        <div className={`hl-folder tab-${CAT_TAB[filter] || "yellow"}` + (filter === CATEGORIES[0].key ? " first" : "")}>
+          <div className="hl-filters" role="tablist">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c.key}
+                role="tab"
+                aria-selected={filter === c.key}
+                className={`hl-filter tab-${CAT_TAB[c.key]}` + (filter === c.key ? " on" : "")}
+                onClick={() => setFilter(c.key)}
+                disabled={counts[c.key] === 0}
+              >
+                {c.label} <span className="hl-filter-count">{counts[c.key]}</span>
+              </button>
+            ))}
+          </div>
+          <div className="hl-folder-body">
+            <div className="hl-list">
+              {shown.map((it) => (
+                <HighlightCard key={it.key} it={it} onGoToSection={onGoToSection} />
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </article>

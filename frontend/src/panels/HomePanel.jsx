@@ -1,4 +1,4 @@
-import { STAGES, currentStage, stageOf, stageProgress } from "../data/journey";
+import { STAGES, currentStage, openStage, stageOf, stageProgress } from "../data/journey";
 import { IconArrowRight, IconBook, IconRotate, IconStar } from "../components/Icons";
 
 // Inicio: un bento con lo que más se usa. Seguir donde lo dejaste, la etapa
@@ -113,17 +113,33 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
           Abrir el recorrido <IconArrowRight size={14} />
         </button>
       </div>
-      <div className="level-cards">
+      <div className="level-folders">
         {STAGES.map((s, i) => {
           const p = stageProgress(s, stats);
           return (
-            <button className={`level-card tab-${s.tab}`} key={s.id} onClick={() => onSelectBlock("journey")}>
-              <span className="level-card-pill">{s.level}</span>
-              <span className="level-card-n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="level-card-de">{s.de}</span>
-              <span className="level-card-es">{s.es}</span>
-              <span className="j-bar">
-                <span style={{ width: p.pct + "%" }} />
+            <button
+              className={`level-folder tab-${s.tab}` + (s.id === stage.id ? " now" : "")}
+              key={s.id}
+              onClick={() => {
+                openStage(s.id);
+                onSelectBlock("journey");
+              }}
+              title={`Abrir ${s.de} en el recorrido`}
+            >
+              <span className="level-folder-tab">
+                <span className="folder-step">{String(i + 1).padStart(2, "0")}</span>
+                {s.level}
+              </span>
+              <span className="level-folder-body">
+                <span className="level-card-de">{s.de}</span>
+                <span className="level-card-es">{s.es}</span>
+                <span className="level-folder-foot">
+                  {s.id === stage.id ? <span className="folder-now">estás aquí</span> : <span>{s.blocks.length} bloques</span>}
+                  <span>{p.pct}%</span>
+                </span>
+                <span className="j-bar">
+                  <span style={{ width: p.pct + "%" }} />
+                </span>
               </span>
             </button>
           );

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { PROCESS, STAGES, TOOLS_BLOCKS, currentStage, stageProgress } from "../data/journey";
+import { useEffect, useState } from "react";
+import { PROCESS, STAGES, TOOLS_BLOCKS, currentStage, stageProgress, takeOpenStage } from "../data/journey";
 import { IconArrowRight } from "../components/Icons";
 
 // Recorrido: proceso de estudio (cómo se trabaja cada tema) y el camino en
@@ -7,7 +7,11 @@ import { IconArrowRight } from "../components/Icons";
 // carpeta muestra sus bloques del temario, con su número y su progreso.
 export default function JourneyPanel({ index, stats, onSelectBlock }) {
   const titles = Object.fromEntries(index.map((b) => [b.block, b.title]));
-  const [open, setOpen] = useState(() => currentStage(stats).id);
+  const [asked] = useState(takeOpenStage); // etapa pedida desde Inicio
+  const [open, setOpen] = useState(() => asked || currentStage(stats).id);
+  useEffect(() => {
+    if (asked) document.getElementById("etapa-" + asked)?.scrollIntoView({ block: "start" });
+  }, [asked]);
   const now = currentStage(stats).id;
 
   return (
@@ -55,7 +59,7 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
             const pr = stageProgress(s, stats);
             const isOpen = open === s.id;
             return (
-              <div className={`folder tab-${s.tab}` + (isOpen ? " open" : "")} key={s.id} style={{ "--i": i }}>
+              <div className={`folder tab-${s.tab}` + (isOpen ? " open" : "")} key={s.id} id={"etapa-" + s.id} style={{ "--i": i }}>
                 <button className="folder-tab" onClick={() => setOpen(isOpen ? null : s.id)} aria-expanded={isOpen}>
                   <span className="folder-step">{String(i + 1).padStart(2, "0")}</span>
                   <span className="folder-name">{s.de}</span>

@@ -50,17 +50,18 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
 
   return (
     <article className="block-page">
-      <header className="hero">
+      <header className={"hero" + (stage ? " hero-folder" : "")}>
+        {stage && (
+          <button className={`hero-tab tab-${stage.tab}`} onClick={() => goTo("journey")} title="Ver en el recorrido">
+            <span className="hero-tab-dot" />
+            {stage.de} · {stage.level}
+          </button>
+        )}
         <div className="hero-glow" aria-hidden="true" />
         <div className="block-kicker">
           <span className="kicker-dot" />
           {block.kicker}
         </div>
-        {stage && (
-          <button className="chip hero-stage" onClick={() => goTo("journey")} title="Ver en el recorrido">
-            Recorrido · {stage.de} · {stage.level}
-          </button>
-        )}
         <h1 className="block-title">{block.title}</h1>
         <RichText as="p" className="block-intro" html={block.intro} de="mixed" />
         {audioEnabled() && <p className="ai-voice-note">Las voces en alemán están generadas con IA.</p>}

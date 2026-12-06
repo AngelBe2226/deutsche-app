@@ -348,8 +348,8 @@
 }
 .pager-card:hover {
   background: var(--yellow);
-  border-color: #1B1712;
-  box-shadow: 0 4px 0 #1B1712;
+  border-color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
 }
 .pager-card:hover,
 .pager-card:hover .pager-dir,
@@ -390,8 +390,8 @@ button.bento-card {
 }
 button.bento-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 0 #1B1712;
-  border-color: #1B1712;
+  box-shadow: 0 4px 0 var(--ink);
+  border-color: var(--ink);
 }
 .bento-title {
   font-size: 1.7rem;
@@ -549,8 +549,8 @@ button.bento-card:hover {
 }
 .level-card:hover {
   transform: translateY(-2px);
-  border-color: #1B1712;
-  box-shadow: 0 4px 0 #1B1712;
+  border-color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
 }
 .level-card-pill {
   font-family: var(--mono);
@@ -815,7 +815,7 @@ button.bento-card:hover {
 }
 .block-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 0 #1B1712;
+  box-shadow: 0 4px 0 var(--ink);
 }
 .block-card-top {
   display: flex;

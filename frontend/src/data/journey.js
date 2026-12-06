@@ -104,3 +104,15 @@ export function stageProgress(stage, stats) {
 export function currentStage(stats) {
   return STAGES.find((s) => stageProgress(s, stats).pct < 80) || STAGES[STAGES.length - 1];
 }
+
+// Carpeta que abrir al entrar en el Recorrido (p. ej. al pulsar una etapa
+// en Inicio). Se consume una vez.
+let pendingOpen = null;
+export function openStage(id) {
+  pendingOpen = id;
+}
+export function takeOpenStage() {
+  const id = pendingOpen;
+  pendingOpen = null;
+  return id;
+}
