@@ -440,7 +440,8 @@ button.bento-card:hover {
   margin-bottom: 3rem;
 }
 .home-hero { grid-area: hero; min-height: 420px; padding: 1.8rem 2rem; }
-.home-resume { grid-area: resume; }
+.home-resume { grid-area: resume; min-width: 0; }
+.home-resume .chip { max-width: 100%; white-space: normal; text-align: left; }
 .home-review { grid-area: review; }
 .home-stage { grid-area: stage; }
 .home-overall { grid-area: overall; justify-content: center; }
