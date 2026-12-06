@@ -26,8 +26,8 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
           Dein <em>Weg</em> zum Deutsch
         </h1>
         <p className="j-lead">
-          El camino sugerido para aprender alemán, de llegar a dominarlo. El temario sigue ordenado por gramática y
-          por temas: esto solo te dice en qué orden recorrerlo y qué consigues en cada tramo.
+          El camino sugerido para aprender alemán, de llegar a dominarlo. El temario sigue ordenado por gramática y por
+          temas: esto solo te dice en qué orden recorrerlo y qué consigues en cada tramo.
         </p>
       </header>
 
@@ -59,7 +59,12 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
             const pr = stageProgress(s, stats);
             const isOpen = open === s.id;
             return (
-              <div className={`folder tab-${s.tab}` + (isOpen ? " open" : "")} key={s.id} id={"etapa-" + s.id} style={{ "--i": i }}>
+              <div
+                className={`folder tab-${s.tab}` + (isOpen ? " open" : "")}
+                key={s.id}
+                id={"etapa-" + s.id}
+                style={{ "--i": i }}
+              >
                 <button className="folder-tab" onClick={() => setOpen(isOpen ? null : s.id)} aria-expanded={isOpen}>
                   <span className="folder-step">{String(i + 1).padStart(2, "0")}</span>
                   <span className="folder-name">{s.de}</span>
@@ -72,52 +77,55 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
                     {pr.total > 0 && ` · ${pr.pct}%`}
                   </span>
                 </div>
-                {isOpen && (
-                  <div className="folder-body">
-                    <div className="folder-intro">
-                      <p className="folder-goal">
-                        <span className="mono-label">Al terminar podrás</span>
-                        {s.goal}
-                      </p>
-                      <div className="chip-row">
-                        {s.focus.map((f) => (
-                          <span className="chip chip-solid" key={f}>
-                            {f}
-                          </span>
-                        ))}
-                      </div>
-                      {pr.total > 0 && (
-                        <div className="j-bar" title={`${pr.correct}/${pr.total} aciertos`}>
-                          <span style={{ width: pr.pct + "%" }} />
+                {/* Siempre montado: así se puede animar la apertura (ver .folder-collapse) */}
+                <div className="folder-collapse" aria-hidden={!isOpen} {...(isOpen ? {} : { inert: "" })}>
+                  <div className="folder-collapse-inner">
+                    <div className="folder-body">
+                      <div className="folder-intro">
+                        <p className="folder-goal">
+                          <span className="mono-label">Al terminar podrás</span>
+                          {s.goal}
+                        </p>
+                        <div className="chip-row">
+                          {s.focus.map((f) => (
+                            <span className="chip chip-solid" key={f}>
+                              {f}
+                            </span>
+                          ))}
                         </div>
-                      )}
-                    </div>
-                    <div className="block-cards">
-                      {s.blocks.map((b, k) => {
-                        const st = stats[b];
-                        const pct = st && st.total ? Math.round((st.correct / st.total) * 100) : null;
-                        return (
-                          <button className="block-card" key={b} onClick={() => onSelectBlock(b)}>
-                            <span className="block-card-top">
-                              <span className="block-card-num">{b}</span>
-                              <span className="block-card-order">{k + 1}º</span>
-                            </span>
-                            <span className="block-card-title">{titles[b] || "…"}</span>
-                            <span className="block-card-foot">
-                              {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${pct}% dominado`}
-                              <IconArrowRight size={14} />
-                            </span>
-                            {pct > 0 && (
-                              <span className="block-card-bar">
-                                <span style={{ width: pct + "%" }} />
+                        {pr.total > 0 && (
+                          <div className="j-bar" title={`${pr.correct}/${pr.total} aciertos`}>
+                            <span style={{ width: pr.pct + "%" }} />
+                          </div>
+                        )}
+                      </div>
+                      <div className="block-cards">
+                        {s.blocks.map((b, k) => {
+                          const st = stats[b];
+                          const pct = st && st.total ? Math.round((st.correct / st.total) * 100) : null;
+                          return (
+                            <button className="block-card" key={b} onClick={() => onSelectBlock(b)}>
+                              <span className="block-card-top">
+                                <span className="block-card-num">{b}</span>
+                                <span className="block-card-order">{k + 1}º</span>
                               </span>
-                            )}
-                          </button>
-                        );
-                      })}
+                              <span className="block-card-title">{titles[b] || "…"}</span>
+                              <span className="block-card-foot">
+                                {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${pct}% dominado`}
+                                <IconArrowRight size={14} />
+                              </span>
+                              {pct > 0 && (
+                                <span className="block-card-bar">
+                                  <span style={{ width: pct + "%" }} />
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

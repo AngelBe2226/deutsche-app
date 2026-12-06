@@ -475,7 +475,7 @@ button.bento-card:hover {
 }
 .sticker.s1 { right: 5%; top: 7%; transform: rotate(8deg); }
 .sticker.s2 { right: 6%; bottom: 31%; transform: rotate(-6deg); }
-.sticker.s3 { right: 9%; bottom: 9%; transform: rotate(5deg); }
+.sticker.s3 { right: 4%; top: 27%; transform: rotate(5deg); }   /* lejos de los botones */
 @media (max-width: 1280px) {
   .sticker.s2 { display: none; }
 }
@@ -735,7 +735,7 @@ button.bento-card:hover {
   padding-bottom: 1.2rem;
 }
 .folder.open .folder-band {
-  padding-bottom: 1rem;
+  padding-bottom: 0.4rem;
 }
 .folder-es {
   font-weight: 600;
@@ -760,7 +760,6 @@ button.bento-card:hover {
   display: grid;
   grid-template-columns: minmax(220px, 300px) 1fr;
   gap: 1.4rem;
-  margin-top: -0.6rem;
   padding: 0.4rem 1.3rem calc(1.6rem + var(--tab-h));
   background: var(--tab-bg);
   color: var(--tab-ink);
@@ -1000,4 +999,392 @@ button.bento-card:hover {
 }
 .temario-theme .block-card {
   border-top: 6px solid var(--tab-bg);
+}
+
+/* ==================================================================
+   Carpetas como identidad: pestaña saliente + cuerpo del mismo color.
+   Inicio (etapas), portada de cada bloque y Destacados (2026-12-06).
+   ================================================================== */
+
+/* Inicio: las seis etapas son carpetas pequeñas */
+.level-folders {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.level-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tab-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+.level-folder-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.42rem 0.75rem 0.32rem 0.85rem;
+  border-radius: 12px 12px 0 0;
+  background: var(--tab-bg);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.level-folder-tab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -14px;
+  width: 28px;
+  height: 100%;
+  background: inherit;
+  border-top-right-radius: 12px;
+  transform: skewX(28deg);
+  transform-origin: bottom left;
+  z-index: -1;
+}
+.level-folder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  width: 100%;
+  padding: 1rem 1rem 1.1rem;
+  border-radius: 0 18px 18px 18px;
+  background: var(--tab-bg);
+  transition: box-shadow 0.18s;
+}
+.level-folder .level-card-es {
+  color: inherit;
+  opacity: 0.78;
+}
+.level-folder-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  padding-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+.level-folder:hover {
+  transform: translateY(-3px);
+}
+.level-folder:hover .level-folder-body {
+  box-shadow: 0 4px 0 var(--ink);
+}
+.level-folder:focus-visible {
+  outline: none;
+}
+.level-folder:focus-visible .level-folder-body {
+  box-shadow: var(--ring);
+}
+@media (max-width: 1100px) {
+  .level-folders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .level-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Portada del bloque: carpeta amarilla con su pestaña (la etapa) */
+.block-page .hero.hero-folder {
+  border-top-left-radius: 0;
+  margin-top: 2.4rem;
+}
+.hero-tab {
+  position: absolute;
+  z-index: 2;
+  left: -1.5px;
+  bottom: calc(100% - 1.5px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem 0.42rem 1rem;
+  border: 1.5px solid #1B1712;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--yellow);
+  color: #1B1712;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.hero-tab:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-tab-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 3px;
+  background: var(--tab-bg);
+  border: 1.5px solid #1B1712;
+}
+.block-page .hero .hl-inline-star {
+  color: #E3262B;
+}
+
+/* Destacados: cada filtro es la pestaña de la carpeta; la lista, su contenido */
+.hl-folder {
+  margin-top: 0.4rem;
+}
+.hl-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hl-filters::-webkit-scrollbar {
+  display: none;
+}
+.hl-filter,
+.hl-filter:hover:not(:disabled) {
+  flex: none;
+  position: relative;
+  margin-right: -0.4rem;
+  padding: 0.6rem 1.1rem 0.55rem;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--tab-bg);
+  color: var(--tab-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+.hl-filter {
+  opacity: 0.55;
+  transform: translateY(5px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.hl-filter:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(2px);
+}
+.hl-filter.on,
+.hl-filter.on:hover {
+  z-index: 2;
+  opacity: 1;
+  transform: none;
+  background: var(--tab-bg);
+  color: var(--tab-ink);
+}
+.hl-filter:disabled {
+  opacity: 0.22;
+}
+.hl-filter-count {
+  margin-left: 0.15rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tab-ink) 16%, transparent);
+  opacity: 1;
+}
+.hl-folder-body {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem;
+  border-radius: 22px;
+  background: var(--tab-bg);
+}
+.hl-folder.first .hl-folder-body {
+  border-top-left-radius: 0;
+}
+.hl-folder-body .hl-card {
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+/* Mismos colores que las pestañas */
+.cat-regla { --hl-color: var(--tab-red); }
+.cat-ejemplo { --hl-color: var(--tab-green); }
+.cat-nota { --hl-color: var(--tab-purple); }
+.cat-quiz { --hl-color: var(--tab-blue); }
+.cat-oracion { --hl-color: var(--tab-black); }
+.cat-nota.note-exception { --hl-color: var(--no); }
+.cat-nota.note-tip { --hl-color: var(--ok); }
+
+/* ---------- Recorrido: abrir y cerrar carpetas con animación ---------- */
+/* La altura pasa de 0 a la del contenido con grid 0fr → 1fr (ease-in-out). */
+.folder {
+  --fold-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --fold-time: 0.5s;
+}
+.folder-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--fold-time) var(--fold-ease);
+}
+.folder.open .folder-collapse {
+  grid-template-rows: 1fr;
+}
+.folder-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.folder:last-child .folder-collapse-inner {
+  border-radius: 0 0 22px 22px;
+}
+.folder-body {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s var(--fold-ease), transform var(--fold-time) var(--fold-ease);
+}
+.folder.open .folder-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+.folder-band {
+  transition: padding-bottom var(--fold-time) var(--fold-ease), border-radius var(--fold-time) var(--fold-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-collapse,
+  .folder-body,
+  .folder-band {
+    transition: none;
+  }
+}
+
+/* ---------- Portada del bloque: siempre «papel», también en modo oscuro ---------- */
+.block-page .hero {
+  color-scheme: light;
+  --surface: #FFF9EA;
+  --surface-2: #FAF0D6;
+  --surface-3: #F0E3BF;
+  --ink: #1B1712;
+  --ink-soft: #4D453A;
+  --ink-faint: #6E6452;
+  --line: #E6D9B5;
+  --line-strong: #CDBB8C;
+  --role-nom: #1D4ED8;
+  --role-akk: #C2410C;
+  --role-dat: #15803D;
+  --role-gen: #7E22CE;
+  --role-verb: #DC2626;
+  --role-sep: #A16207;
+  --role-sub: #0F766E;
+  --role-adj: #A21CAF;
+  --iris: #D9231F;
+  --iris-soft: rgba(227, 38, 43, 0.09);
+  --iris-line: rgba(227, 38, 43, 0.3);
+}
+
+/* ---------- Regla y notas: la etiqueta es la pestaña de la carpeta ---------- */
+.rule-box,
+.note {
+  margin-top: 1.9rem;
+  border-top-left-radius: 0;
+}
+.rule-box {
+  background: color-mix(in srgb, var(--yellow) 12%, var(--surface));
+  border: 1.5px solid var(--yellow);
+}
+.note {
+  background: color-mix(in srgb, var(--tone) 9%, var(--surface));
+  border: 1.5px solid var(--tone);
+}
+.rule-box > .rule-tag,
+.note > .note-tag {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  margin: 0;
+  padding: 0.32rem 0.8rem 0.26rem 0.7rem;
+  border-radius: 10px 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+.rule-box > .rule-tag {
+  background: var(--yellow);
+  color: #1B1712;
+}
+.note > .note-tag {
+  background: var(--tone);
+  color: var(--surface);
+}
+.note > .note-tag svg,
+.rule-box > .rule-tag svg {
+  color: inherit;
+}
+
+/* ---------- Ejemplos: los modos son pestañas, la lista es la carpeta ---------- */
+.ex-tools:empty {
+  display: none;
+}
+.ex-tools {
+  gap: 0;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  margin: 0.6rem 0 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ex-tools::-webkit-scrollbar {
+  display: none;
+}
+.ex-tools .chip-btn,
+.ex-tools .chip-btn:hover {
+  flex: none;
+  margin-right: -1px;
+  padding: 0.45rem 0.9rem 0.4rem;
+  border: 1.5px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  box-shadow: none;
+  font-weight: 600;
+}
+.ex-tools .chip-btn {
+  transform: translateY(3px);
+  transition: transform 0.15s, background 0.15s;
+}
+.ex-tools .chip-btn:hover {
+  transform: translateY(1px);
+  color: var(--ink);
+}
+.ex-tools .chip-btn.on,
+.ex-tools .chip-btn.on:hover {
+  position: relative;
+  z-index: 2;
+  transform: none;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1B1712;
+}
+.ex-tools:not(:empty) + .examples {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg);
+  background: var(--yellow);
+  padding: 0.45rem;
+  gap: 4px;
+}
+
+/* ---------- Tablas: cabecera amarilla plana en los dos modos ---------- */
+.table-wrap thead th,
+.table-wrap th {
+  background: var(--yellow);
+  color: #1B1712;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
 }
