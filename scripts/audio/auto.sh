@@ -43,5 +43,17 @@ ARGS=(--if-changed --yield-to "$EN_LOCK" --phase "${PHASE:-5}")
 [ -n "$MAXC" ] && ARGS+=(--max-chars "$MAXC")
 
 cd "$REPO_DIR"
+# Cuando el alemán está completo (--if-changed --dry-run no dice nada), se
+# rehacen a 64 kbps los audios que se hicieron a 48 (decidido el 2026-12-10).
+# Sobrescribe la misma clave en R2; el tope de R2 lo limita igual.
+STATE="$REPO_DIR/scripts/audio/.state"
+REDO_LIST="$STATE/done-48kbps-de-thorsten-v1.txt"
+if [ -f "$REDO_LIST" ] && [ ! -f "$STATE/redo64-de-thorsten-v1-complete" ]; then
+    DE_PENDING="$(node scripts/audio/generate.mjs "${ARGS[@]}" --dry-run 2>&1 | head -c 200)"
+    if [ -z "$DE_PENDING" ]; then
+        ARGS=(--redo "$REDO_LIST" --yield-to "$EN_LOCK" --phase "${PHASE:-5}")
+        [ -n "$VERBS" ] && ARGS+=(--verbs "$VERBS")
+    fi
+fi
 exec caffeinate -i nice -n 10 node "$REPO_DIR/scripts/audio/generate.mjs" "${ARGS[@]}" \
     >> "$HOME/Library/Logs/german-index-audio-full.log" 2>&1

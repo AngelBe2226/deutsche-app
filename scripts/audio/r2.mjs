@@ -51,6 +51,12 @@ export function r2Client({ accountId, accessKeyId, secretAccessKey, bucket }) {
       const res = await fetch(req.url, { method: "PUT", headers: req.headers, body });
       if (!res.ok) throw new Error(`R2 PUT ${res.status}: ${(await res.text()).slice(0, 300)}`);
     },
+    // Borra un objeto (DeleteObject: en R2 no cuenta como operación de pago).
+    async del(key) {
+      const req = signRequest({ ...base, method: "DELETE", path: `/${bucket}/${key}` });
+      const res = await fetch(req.url, { method: "DELETE", headers: req.headers });
+      if (!res.ok && res.status !== 404) throw new Error(`R2 DELETE ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    },
     // Todas las claves bajo un prefijo (para reconstruir el estado local).
     async list(prefix) {
       const keys = [];

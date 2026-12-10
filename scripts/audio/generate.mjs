@@ -12,6 +12,8 @@
 //   node scripts/audio/generate.mjs --max-chars 200000 tope de caracteres en esta pasada
 //   node scripts/audio/generate.mjs --resync           rehace el registro local leyendo R2
 //   node scripts/audio/r2budget.mjs                    escrituras gastadas en R2 este periodo
+//   node scripts/audio/generate.mjs --redo .state/done-48kbps-de-thorsten-v1.txt   rehacer a 64 kbps
+//   node scripts/audio/delete-orphans.mjs              audios de R2 que ya no usa la app
 //
 // Tope de R2 (r2budget.mjs): 950 000 subidas por periodo (día 10 a día 10),
 // sumando alemán e inglés. Al llegar al tope para solo y sigue el día 10.
@@ -64,6 +66,11 @@ const othersRunning = () => {
     return false;
   }
 };
+// --redo LISTA: rehace (y sobrescribe en R2, misma clave) los audios cuyas
+// claves están en LISTA. Se usa para pasar a 64 kbps los 882 635 audios que se
+// hicieron a 48 hasta el 29-11-2026 (lista: .state/done-48kbps-<voz>.txt).
+// Lleva su propio registro (done-redo64-<voz>.txt), que el tope de R2 cuenta.
+const redoList = opt("--redo", null);
 const maxChars = Number(opt("--max-chars", Infinity));
 const quiet = flag("--quiet");
 const log = (...m) => !quiet && console.log(...m);
@@ -91,11 +98,13 @@ const MIN_FREE_GB = 3; // no llenar el disco del Mac
 
 // ---------- registro local ----------
 const STATE_DIR = path.join(HERE, ".state");
-const CACHE_DIR = path.join(HERE, ".cache", AUDIO_VOICE);
+const TAG = redoList ? `redo64-${AUDIO_VOICE}` : AUDIO_VOICE;
+const CACHE_DIR = path.join(HERE, ".cache", TAG);
 fs.mkdirSync(STATE_DIR, { recursive: true });
 fs.mkdirSync(CACHE_DIR, { recursive: true });
-const DONE_FILE = path.join(STATE_DIR, `done-${AUDIO_VOICE}.txt`);
-const FAILED_FILE = path.join(STATE_DIR, `failed-${AUDIO_VOICE}.txt`);
+const DONE_FILE = path.join(STATE_DIR, `done-${TAG}.txt`);
+const FAILED_FILE = path.join(STATE_DIR, `failed-${TAG}.txt`);
+const REDO_COMPLETE = path.join(STATE_DIR, `${TAG}-complete`);
 const STAMP_FILE = path.join(STATE_DIR, `inputs-${AUDIO_VOICE}.txt`);
 const readSet = (f) => new Set(fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n").filter(Boolean) : []);
 const cachedFile = (key) => path.join(CACHE_DIR, `${key}.mp3`);
@@ -155,6 +164,7 @@ const r2 =
       })
     : null;
 
+if (flag("--resync") && redoList) throw new Error("--resync no vale con --redo");
 if (flag("--resync")) {
   if (!r2) throw new Error("Faltan las claves de R2 en .env.local");
   const keys = await r2.list(`${AUDIO_VOICE}/`);
@@ -164,8 +174,14 @@ if (flag("--resync")) {
 }
 
 const done = readSet(DONE_FILE);
-const all = collect({ maxVerbs }).filter((it) => it.phase <= maxPhase);
+const redoKeys = redoList ? readSet(path.resolve(redoList)) : null;
+const all = collect({ maxVerbs }).filter((it) => it.phase <= maxPhase && (!redoKeys || redoKeys.has(it.key)));
 const pending = all.filter((it) => !done.has(it.key));
+if (redoList && !pending.length && !flag("--dry-run")) {
+  fs.writeFileSync(REDO_COMPLETE, new Date().toISOString() + "\n");
+  console.log(`Rehecho completo: ${all.length} audios a 64 kbps.`);
+  process.exit(0);
+}
 const cached = pending.filter((it) => fs.existsSync(cachedFile(it.key)));
 const toMake = pending.filter((it) => !fs.existsSync(cachedFile(it.key)));
 
@@ -189,7 +205,8 @@ function summary(list) {
   return by;
 }
 log(
-  `Voz ${AUDIO_VOICE} (Piper ${PIPER_MODEL}${PIPER_SPEAKER ? " #" + PIPER_SPEAKER : ""}) · ${all.length} audios en las fases 1–${maxPhase}` +
+  (redoList ? "REHACER a 64 kbps · " : "") +
+    `Voz ${AUDIO_VOICE} (Piper ${PIPER_MODEL}${PIPER_SPEAKER ? " #" + PIPER_SPEAKER : ""}) · ${all.length} audios en las fases 1–${maxPhase}` +
     (Number.isFinite(maxVerbs) ? ` (verbos: los ${maxVerbs} más frecuentes)` : "") +
     ` · subidos ${all.length - pending.length}` +
     ` · en el Mac sin subir ${cached.length} · por generar ${toMake.length}` +
@@ -359,7 +376,7 @@ if (batch.length) {
 await Promise.all(uploads);
 
 const complete = r2 && !stopped && !capped && !budgetCapped && failed === 0 && made === batch.length;
-if (complete) fs.writeFileSync(STAMP_FILE, fingerprint());
+if (complete && !redoList) fs.writeFileSync(STAMP_FILE, fingerprint());
 console.log(
   `Hecho: ${made} generados, ${uploaded} subidos, ${failed} fallos, en ${Math.round((Date.now() - started) / 60000)} min.` +
     (stopped ? ` Detenido: ${stopped}.` : "") +
