@@ -15,6 +15,7 @@ import Scenario from "./Scenario";
 import OrderExercise from "./OrderExercise";
 import Syntax from "./Syntax";
 import Writing from "./Writing";
+import Lesson from "./Lesson";
 import { plainText } from "../tts";
 import { useProgress } from "../progress";
 import { IconAlert, IconEye, IconHelp, IconLightbulb, IconRotate, IconScale } from "./Icons";
@@ -94,6 +95,8 @@ export default function SectionCard({ section }) {
           <RichText as="div" className="rule" html={section.rule} de="mixed" />
         </div>
       )}
+
+      {section.lesson?.length > 0 && <Lesson lesson={section.lesson} idx={section.idx} />}
 
       {section.reasoning && (
         <div className="note note-why">

@@ -171,3 +171,18 @@ export function readingSpeech(reading) {
   const title = plainText(reading.title).replace(/([^.?!:])$/, "$1.");
   return [title, ...reading.paragraphs.map(plainText)].join(" \n ");
 }
+
+// Textos alemanes que suenan dentro de unos apuntes (components/Lesson.jsx):
+// escena, ejemplos de los usos, modelo, ejemplos de las fichas y frases útiles.
+// Los usa el generador de audio (scripts/audio/collect.mjs).
+export function lessonTexts(lesson) {
+  const out = [];
+  for (const it of lesson || []) {
+    if (it.scene) out.push(...it.scene.lines.map((l) => l.de));
+    if (it.uses) for (const u of it.uses) out.push(...(u.ex || []));
+    if (it.model) out.push(...it.model.parts.map((p) => p.text));
+    if (it.cards) for (const c of it.cards) if (c.ex) out.push(c.ex);
+    if (it.phrases) out.push(...it.phrases.items.map(([de]) => de));
+  }
+  return out.map(plainText);
+}

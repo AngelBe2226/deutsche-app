@@ -3,7 +3,7 @@
 // texto llega a la misma clave de audio. Ordenado por prioridad:
 //   1 lecciones  · ejemplos, diálogos, lecturas, Rollenspiel, filas de tablas,
 //                  frases de los quizzes, Syntax, vocabulario, Redewendungen,
-//                  fábrica de frases
+//                  fábrica de frases, apuntes (lesson)
 //   2 palabras   · cada palabra del diccionario de los tooltips (formas y lemas)
 //   3 verbos     · infinitivo, formas principales y ejemplos del Indikativ
 //   4 verbos+    · ejemplos de Konjunktiv I/II e imperativo
@@ -54,6 +54,7 @@ export function collect({ maxVerbs = Infinity } = {}) {
       for (const q of s.quiz || []) add(T.quizSentence(q.question, q.options[q.correctIndex]), 1);
       for (const x of [...(s.syntax?.sentences || []), ...(s.syntax?.exercises || [])]) add(x.de, 1);
       for (const it of s.vocab?.items || []) add(it.de, 1);
+      for (const t of T.lessonTexts(s.lesson)) add(t, 1);
     }
   }
   for (const [, idiom] of IDIOMS) add(idiom, 1);

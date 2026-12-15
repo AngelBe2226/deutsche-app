@@ -1891,3 +1891,458 @@ button.bento-card:focus-visible,
 .nav-group .toc {
   flex: none;
 }
+
+/* ==================================================================
+   Apuntes (Lesson.jsx, 2026-12-15): la explicación a fondo de cada
+   epígrafe. Carpeta con pestaña «APUNTES»; dentro, piezas visuales con
+   la misma paleta de pestañas.
+   ================================================================== */
+.lesson {
+  position: relative;
+  margin: 2.2rem 0 1.2rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0 var(--r-xl) var(--r-xl) var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.lesson-tag {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  padding: 0.32rem 0.85rem 0.25rem;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lesson > .hl-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+.lesson > * + * {
+  margin-top: 0.85rem;
+}
+.lesson-h {
+  margin: 1.4rem 0 0 !important;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.lesson-p,
+.lesson-list {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+.lesson-def {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 5px solid var(--yellow);
+  border-radius: 0 var(--r-md, 14px) var(--r-md, 14px) 0;
+  background: color-mix(in srgb, var(--yellow) 16%, var(--surface));
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.lx-label,
+.lx-scene figcaption,
+.lx-table figcaption,
+.lx-timeline figcaption,
+.lx-bars figcaption,
+.lx-model figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lx-es {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+}
+.lx-de {
+  font-weight: 500;
+}
+
+/* Escena */
+.lx-scene {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+.lx-scene-line {
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  max-width: 88%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  line-height: 1.45;
+}
+.lx-scene-line + .lx-scene-line {
+  margin-top: 0.4rem;
+}
+.lx-scene-line:nth-of-type(even) {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--yellow) 22%, var(--surface));
+}
+
+/* Usos */
+.lx-uses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+.lx-use {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.lx-use-n {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff6e0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.lx-use:nth-child(4n + 2) .lx-use-n { background: var(--tab-blue); }
+.lx-use:nth-child(4n + 3) .lx-use-n { background: var(--tab-green); }
+.lx-use:nth-child(4n + 4) .lx-use-n { background: var(--tab-purple); }
+.lx-use-title {
+  display: block;
+  font-size: 1rem;
+}
+.lx-use-p {
+  margin: 0.2rem 0 0;
+}
+.lx-use-ex,
+.lx-card-ex {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0;
+  padding: 0.3rem 0.4rem 0.3rem 0.65rem;
+  border-left: 3px solid var(--yellow);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+}
+.lx-use-ex .lx-de,
+.lx-card-ex .lx-de {
+  flex: 1;
+}
+.lx-use-gloss {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* Fórmula */
+.lx-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.lx-chunk {
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid #1b1712;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1b1712;
+  box-shadow: 0 2px 0 #1b1712;
+}
+.lx-chunk--0 { background: var(--yellow); }
+.lx-chunk--1 { background: var(--tab-red); color: #fff6e0; }
+.lx-chunk--2 { background: color-mix(in srgb, var(--tab-blue) 30%, #fff9ea); }
+.lx-chunk--3 { background: color-mix(in srgb, var(--tab-green) 30%, #fff9ea); }
+.lx-chunk--4 { background: color-mix(in srgb, var(--tab-purple) 28%, #fff9ea); }
+.lx-op {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* Tabla */
+.lx-table {
+  margin: 0;
+}
+.lx-table .ref-table tbody th {
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Palabras señal */
+.lx-signals-w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.lx-sig {
+  padding: 0.25rem 0.65rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+/* ¡Ojo! / truco / info: recuadro con pestaña */
+.lx-tip {
+  position: relative;
+  margin-top: 2.1rem !important;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--tone);
+  border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg);
+  background: color-mix(in srgb, var(--tone) 9%, var(--surface));
+  --tone: var(--red);
+}
+.lx-tip--truco { --tone: var(--tab-green); }
+.lx-tip--info { --tone: var(--tab-blue); }
+.lx-tip-k {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  padding: 0.25rem 0.7rem 0.2rem;
+  border-radius: 10px 10px 0 0;
+  background: var(--tone);
+  color: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lx-tip-body {
+  line-height: 1.55;
+}
+.lx-tip s,
+.lesson s {
+  text-decoration-color: var(--no);
+  text-decoration-thickness: 2px;
+  color: var(--ink-faint);
+}
+
+/* Compara con */
+.lx-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px dashed var(--line-strong);
+}
+.lx-compare .lx-label {
+  margin: 0 0.3rem 0 0;
+}
+.lx-cmp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, transform var(--hover-t) var(--ease-spring);
+}
+.lx-cmp-idx {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--red);
+}
+@media (hover: hover) {
+  .lx-cmp:hover {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+    transform: translateY(-2px);
+  }
+}
+
+/* Línea del tiempo */
+.lx-timeline {
+  margin: 0;
+}
+.lx-timeline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lx-tl-axis { stroke: var(--ink); stroke-width: 2.5; }
+.lx-tl-head { fill: var(--ink); }
+.lx-tl-now { stroke: var(--red); stroke-width: 2; stroke-dasharray: 5 4; }
+.lx-tl-nowt { fill: var(--red); font: 700 13px var(--mono); }
+.lx-tl-lbl { fill: var(--ink-faint); font: 12px var(--mono); }
+.lx-tl-span { fill: var(--yellow); stroke: #1b1712; stroke-width: 1.5; }
+.lx-tl-span--1 { fill: var(--tab-blue); }
+.lx-tl-span--2 { fill: var(--tab-green); }
+.lx-tl-span--3 { fill: var(--tab-purple); }
+.lx-tl-span.is-dashed { fill: none; stroke: var(--ink); stroke-dasharray: 5 4; }
+.lx-tl-slbl,
+.lx-tl-plbl { fill: var(--ink); font: 600 13px var(--display); }
+.lx-tl-pt { fill: var(--red); stroke: #1b1712; stroke-width: 1.5; }
+
+/* Barras */
+.lx-bar {
+  display: grid;
+  grid-template-columns: minmax(6rem, 30%) 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+}
+.lx-bar-track {
+  height: 0.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lx-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+}
+.lx-bar-v {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+/* Texto modelo anotado */
+.lx-model {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+.lx-model-part {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--line-strong);
+}
+.lx-model-label {
+  align-self: start;
+  justify-self: start;
+  padding: 0.12rem 0.5rem;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #1b1712;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Fichas */
+.lx-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.7rem;
+}
+.lx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  border-top-width: 6px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.lx-card--0 { border-top-color: var(--yellow); }
+.lx-card--1 { border-top-color: var(--tab-red); }
+.lx-card--2 { border-top-color: var(--tab-blue); }
+.lx-card--3 { border-top-color: var(--tab-green); }
+.lx-card--4 { border-top-color: var(--tab-purple); }
+.lx-card-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+.lx-card-sub {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+.lx-card-p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Frases útiles */
+.lx-phrases ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+.lx-phrases li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.lx-phrases li .lx-es {
+  grid-column: 2;
+}
+
+@media (max-width: 600px) {
+  .lesson {
+    padding: 1rem 0.85rem 1.05rem;
+  }
+  .lx-scene-line {
+    max-width: 100%;
+  }
+  .lx-model-part {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+  .lx-bar {
+    grid-template-columns: 5.5rem 1fr auto;
+  }
+}

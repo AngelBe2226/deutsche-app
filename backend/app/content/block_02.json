@@ -26,6 +26,151 @@
       "title": "Qué es un caso · el Nominativo",
       "level": "A1",
       "rule": "Un caso es la <b>marca de función</b>: en español distingues «yo/me/mí» — el alemán hace lo mismo pero con todos los artículos y pronombres. El <b>Nominativo</b> es la forma básica: la del <b>sujeto</b> (quien hace la acción) y la del atributo tras <i>sein</i> y <i>werden</i>. Es la forma del diccionario: <i>der, die, das / ein, eine</i>.",
+      "lesson": [
+        {
+          "def": "Un <b>caso</b> es la forma que toman el artículo, el pronombre y el adjetivo según la <b>función</b> de la palabra en la frase. El alemán tiene cuatro: Nominativ, Akkusativ, Dativ y Genitiv. El <b>Nominativo</b> es el caso del <b>sujeto</b> y la forma que verás en el diccionario."
+        },
+        {
+          "scene": {
+            "title": "El primer día de curso",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Der Kurs</span> <span class=\"r-verb\">beginnt</span> um neun Uhr.",
+                "es": "El curso empieza a las nueve."
+              },
+              {
+                "de": "Wer <span class=\"r-verb\">ist</span> <span class=\"r-nom\">die Lehrerin</span>?",
+                "es": "¿Quién es la profesora?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">Frau Keller</span>. <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">kommt</span> aus Zürich.",
+                "es": "Es la señora Keller. Viene de Zúrich."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">der Mann</span> dort? <span class=\"r-verb\">Ist</span> <span class=\"r-nom\">er</span> auch neu?",
+                "es": "¿Y el hombre de allí? ¿También es nuevo?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "El sujeto: quien hace la acción",
+              "ex": [
+                "<span class=\"r-nom\">Der Zug</span> <span class=\"r-verb\">kommt</span> um acht Uhr.",
+                "<span class=\"r-nom\">Meine Schwester</span> <span class=\"r-verb\">arbeitet</span> in Bern."
+              ],
+              "gloss": "Pregunta de control: <b>Wer oder was?</b> — ¿quién o qué hace la acción?"
+            },
+            {
+              "title": "El atributo con sein, werden y bleiben",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">ein guter Plan</span>.",
+                "<span class=\"r-nom\">Mein Bruder</span> <span class=\"r-verb\">wird</span> <span class=\"r-nom\">Koch</span>."
+              ],
+              "gloss": "A los dos lados de estos verbos va Nominativo: no hay nadie que reciba la acción."
+            },
+            {
+              "title": "La forma de diccionario y la llamada",
+              "ex": [
+                "Hallo, lieber Freund!",
+                "<span class=\"r-nom\">der Tisch</span>, <span class=\"r-nom\">die Lampe</span>, <span class=\"r-nom\">das Bett</span>"
+              ],
+              "gloss": "Aprende cada sustantivo con su artículo en Nominativo: <i>der Tisch</i>, no solo <i>Tisch</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: artículos en Nominativo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "definido",
+                "<b>der</b> Tisch",
+                "<b>die</b> Lampe",
+                "<b>das</b> Bett",
+                "<b>die</b> Stühle"
+              ],
+              [
+                "indefinido",
+                "<b>ein</b> Tisch",
+                "<b>eine</b> Lampe",
+                "<b>ein</b> Bett",
+                "— Stühle"
+              ],
+              [
+                "negativo",
+                "<b>kein</b> Tisch",
+                "<b>keine</b> Lampe",
+                "<b>kein</b> Bett",
+                "<b>keine</b> Stühle"
+              ],
+              [
+                "posesivo",
+                "<b>mein</b> Tisch",
+                "<b>meine</b> Lampe",
+                "<b>mein</b> Bett",
+                "<b>meine</b> Stühle"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO · Nominativ",
+            "+",
+            "sein / werden / bleiben",
+            "+",
+            "ATRIBUTO · Nominativ"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de Nominativo",
+            "words": [
+              "wer?",
+              "was?",
+              "sein",
+              "werden",
+              "bleiben",
+              "heißen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El sujeto no siempre va primero: <i>Heute kommt <b>der</b> Techniker</i> (hoy viene el técnico). En alemán lo que dice quién es el sujeto es el <b>artículo en Nominativo</b>, no el sitio que ocupa. Antes de traducir, busca el <i>der/die/das/ein</i> del sujeto."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.2",
+              "label": "El Acusativo"
+            },
+            {
+              "idx": "1.2",
+              "label": "Género y artículos"
+            },
+            {
+              "idx": "8.2",
+              "label": "La inversión"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "why",
@@ -319,6 +464,145 @@
       "title": "El Acusativo: solo cambia el masculino",
       "level": "A1",
       "rule": "El <b>Acusativo</b> marca el <b>objeto directo</b> (lo que recibe la acción). La regla estrella: <b>solo el masculino cambia</b> — <i>der → <b>den</b></i>, <i>ein → <b>einen</b></i>, <i>mein → <b>meinen</b></i>, <i>kein → <b>keinen</b></i>. Femenino (<i>die/eine</i>), neutro (<i>das/ein</i>) y plural (<i>die</i>) son idénticos al Nominativo.",
+      "lesson": [
+        {
+          "def": "El <b>Acusativo</b> es el caso del <b>objeto directo</b>: la persona o cosa que <b>recibe</b> la acción del verbo. Solo cambia el <b>masculino singular</b>; femenino, neutro y plural se quedan igual que en Nominativo."
+        },
+        {
+          "scene": {
+            "title": "En la panadería",
+            "lines": [
+              {
+                "de": "Guten Morgen! Was <span class=\"r-verb\">möchten</span> <span class=\"r-nom\">Sie</span>?",
+                "es": "¡Buenos días! ¿Qué desea?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">nehme</span> <span class=\"r-akk\">einen Kaffee</span> und <span class=\"r-akk\">eine Brezel</span>.",
+                "es": "Tomaré un café y un pretzel."
+              },
+              {
+                "de": "<span class=\"r-verb\">Möchten</span> <span class=\"r-nom\">Sie</span> auch <span class=\"r-akk\">den Apfelkuchen</span>? <span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> ganz frisch.",
+                "es": "¿Quiere también la tarta de manzana? Está recién hecha."
+              },
+              {
+                "de": "Nein, danke. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> heute <span class=\"r-akk\">keinen Hunger</span>.",
+                "es": "No, gracias. Hoy no tengo hambre."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "El objeto directo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">suche</span> <span class=\"r-akk\">den Bahnhof</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">kaufen</span> <span class=\"r-akk\">einen Tisch</span>."
+              ],
+              "gloss": "Pregunta de control: <b>Wen oder was?</b> — ¿a quién o qué…?"
+            },
+            {
+              "title": "Personas como objeto, sin «a»",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">besucht</span> <span class=\"r-akk\">ihren Vater</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kenne</span> <span class=\"r-akk\">den Arzt</span>."
+              ],
+              "gloss": "El español pone «a» delante de la persona («visita <b>a</b> su padre»); el alemán no pone nada: lo marca el artículo."
+            },
+            {
+              "title": "Tiempo sin preposición",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">arbeite</span> <span class=\"r-akk\">jeden Tag</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">bleibt</span> <span class=\"r-akk\">einen Monat</span> in Wien."
+              ],
+              "gloss": "La duración y la frecuencia van en Acusativo: <i>jeden Tag, einen Monat, nächsten Sommer</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: solo cambia el masculino"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "der · ein · kein",
+                "die · eine · keine",
+                "das · ein · kein",
+                "die · — · keine"
+              ],
+              [
+                "Akkusativ",
+                "<b>den · einen · keinen</b>",
+                "die · eine · keine",
+                "das · ein · kein",
+                "die · — · keine"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO · Nom.",
+            "+",
+            "VERBO",
+            "+",
+            "OBJETO · Akk."
+          ]
+        },
+        {
+          "signals": {
+            "title": "Verbos que piden Acusativo",
+            "words": [
+              "haben",
+              "brauchen",
+              "kaufen",
+              "nehmen",
+              "sehen",
+              "suchen",
+              "finden",
+              "kennen",
+              "besuchen",
+              "es gibt"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El error típico es cambiar también el femenino o el neutro: <s>einen Brezel</s>, <s>den Auto</s>. Solo cambia el <b>masculino</b>: <i>eine Brezel</i>, <i>das Auto</i>, <i><b>einen</b> Kaffee</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.1",
+              "label": "El Nominativo"
+            },
+            {
+              "idx": "2.3",
+              "label": "Pronombres en Acusativo"
+            },
+            {
+              "idx": "4.1",
+              "label": "Preposiciones con Acusativo"
+            },
+            {
+              "idx": "3.1",
+              "label": "El Dativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -638,6 +922,157 @@
       "title": "Los pronombres en Acusativo",
       "level": "A1",
       "rule": "Los pronombres también se declinan: <b>ich → mich</b>, <b>du → dich</b>, <b>er → ihn</b>, <b>sie → sie</b>, <b>es → es</b>, <b>wir → uns</b>, <b>ihr → euch</b>, <b>sie/Sie → sie/Sie</b>. Fíjate: igual que con los artículos, <b>el masculino es el único de 3ª persona que cambia</b> (er → ihn).",
+      "lesson": [
+        {
+          "def": "Los <b>pronombres personales</b> también tienen forma de Acusativo. Se usan cuando ya sabemos de quién o de qué hablamos: <i>Kennst du den Film? — Ja, ich kenne <b>ihn</b>.</i>"
+        },
+        {
+          "scene": {
+            "title": "¿Dónde están las llaves?",
+            "lines": [
+              {
+                "de": "Wo ist mein Schlüssel? <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">finde</span> <span class=\"r-akk\">ihn</span> nicht!",
+                "es": "¿Dónde está mi llave? ¡No la encuentro!"
+              },
+              {
+                "de": "Hier! <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">sehe</span> <span class=\"r-akk\">ihn</span> auf dem Tisch.",
+                "es": "¡Aquí! La veo en la mesa."
+              },
+              {
+                "de": "Und meine Brille? <span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> <span class=\"r-akk\">sie</span>?",
+                "es": "¿Y mis gafas? ¿Las tienes?"
+              },
+              {
+                "de": "Ja, und dein Handy? <span class=\"r-verb\">Brauchst</span> <span class=\"r-nom\">du</span> <span class=\"r-akk\">es</span> auch?",
+                "es": "Sí. ¿Y tu móvil? ¿También lo necesitas?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "En lugar de una persona",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">besuche</span> <span class=\"r-akk\">dich</span> morgen.",
+                "<span class=\"r-verb\">Kennst</span> <span class=\"r-nom\">du</span> Herrn Weber? — Ja, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">kenne</span> <span class=\"r-akk\">ihn</span>."
+              ],
+              "gloss": "<i>mich, dich, ihn, sie, es, uns, euch, sie/Sie</i>: los mismos que «me, te, lo, la, nos, os, los»."
+            },
+            {
+              "title": "En lugar de una cosa: manda el género alemán",
+              "ex": [
+                "Das Auto ist alt, aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">liebe</span> <span class=\"r-akk\">es</span>.",
+                "Die Brille? <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-akk\">sie</span>."
+              ],
+              "gloss": "El pronombre copia el género del sustantivo alemán, no del español: <i>das Auto → es</i> («lo»), <i>die Brille → sie</i> («las»)."
+            },
+            {
+              "title": "Detrás de las preposiciones de Acusativo",
+              "ex": [
+                "Das Geschenk ist für dich.",
+                "Ohne euch gehe ich nicht."
+              ],
+              "gloss": "<i>für, ohne, gegen, durch, um</i> llevan siempre Acusativo (→ 4.1)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los pronombres en Nominativo y Acusativo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "1.ª sg.",
+              "2.ª sg.",
+              "3.ª masc.",
+              "3.ª fem.",
+              "3.ª neutro",
+              "1.ª pl.",
+              "2.ª pl.",
+              "3.ª pl. / usted"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "ich",
+                "du",
+                "er",
+                "sie",
+                "es",
+                "wir",
+                "ihr",
+                "sie / Sie"
+              ],
+              [
+                "Akkusativ",
+                "<b>mich</b>",
+                "<b>dich</b>",
+                "<b>ihn</b>",
+                "sie",
+                "es",
+                "<b>uns</b>",
+                "<b>euch</b>",
+                "sie / Sie"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "VERBO conjugado",
+            "+",
+            "PRONOMBRE · Akk.",
+            "+",
+            "resto"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de Acusativo",
+            "words": [
+              "wen?",
+              "für",
+              "ohne",
+              "gegen",
+              "durch",
+              "um"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En español el pronombre va <b>delante</b> del verbo («te veo»); en alemán va <b>detrás</b> del verbo conjugado: <i>Ich sehe dich</i>. Nunca <s>Ich dich sehe</s>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "<i>sie</i> sirve para «la», «los/las» y, con mayúscula, para «usted/ustedes»: <i>Ich besuche <b>Sie</b></i> (a usted) · <i>Ich besuche <b>sie</b></i> (a ella o a ellos). El contexto decide."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "1.1",
+              "label": "Pronombres personales"
+            },
+            {
+              "idx": "3.2",
+              "label": "Pronombres en Dativo"
+            },
+            {
+              "idx": "19.2",
+              "label": "Pronombres en los 4 casos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -953,6 +1388,149 @@
       "title": "es gibt y los verbos de Acusativo de cada día",
       "level": "A1",
       "rule": "La inmensa mayoría de los verbos transitivos rigen Acusativo: <b>haben, brauchen, kaufen, sehen, suchen, finden, lieben, essen, trinken, lesen, kennen, besuchen, fragen…</b> Y la expresión <b>es gibt</b> («hay») exige <b>siempre Acusativo</b>: <i>Es gibt <b>einen</b> Park</i>.",
+      "lesson": [
+        {
+          "def": "<b>es gibt</b> significa «hay» y lleva siempre el objeto en <b>Acusativo</b>. No cambia en plural: <i>Es gibt einen Park</i>, <i>Es gibt zwei Parks</i>."
+        },
+        {
+          "scene": {
+            "title": "Preguntando por el barrio",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Gibt</span> es hier <span class=\"r-akk\">einen Supermarkt</span>?",
+                "es": "¿Hay un supermercado por aquí?"
+              },
+              {
+                "de": "Ja, es <span class=\"r-verb\">gibt</span> <span class=\"r-akk\">einen Supermarkt</span> und <span class=\"r-akk\">eine Apotheke</span> um die Ecke.",
+                "es": "Sí, hay un supermercado y una farmacia a la vuelta de la esquina."
+              },
+              {
+                "de": "Und <span class=\"r-verb\">gibt</span> es auch <span class=\"r-akk\">einen Bahnhof</span>?",
+                "es": "¿Y también hay estación de tren?"
+              },
+              {
+                "de": "Nein, hier <span class=\"r-verb\">gibt</span> es <span class=\"r-akk\">keinen Bahnhof</span>. <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">brauchen</span> <span class=\"r-akk\">den Bus</span>.",
+                "es": "No, aquí no hay estación. Tiene que coger el autobús."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Que algo existe: «hay»",
+              "ex": [
+                "Es <span class=\"r-verb\">gibt</span> <span class=\"r-akk\">einen Park</span> in der Nähe.",
+                "In Bern <span class=\"r-verb\">gibt</span> es <span class=\"r-akk\">viele Brücken</span>."
+              ],
+              "gloss": "Siempre en singular: <i>es gibt</i>, también con plurales."
+            },
+            {
+              "title": "Que algo no existe: kein-",
+              "ex": [
+                "Es <span class=\"r-verb\">gibt</span> <span class=\"r-akk\">keinen Parkplatz</span>.",
+                "Heute <span class=\"r-verb\">gibt</span> es <span class=\"r-akk\">keine Milch</span>."
+              ],
+              "gloss": "<i>kein</i> se declina como <i>ein</i>: <i>keinen</i> con masculino."
+            },
+            {
+              "title": "Preguntar si hay algo",
+              "ex": [
+                "<span class=\"r-verb\">Gibt</span> es hier <span class=\"r-akk\">ein Café</span>?",
+                "Was <span class=\"r-verb\">gibt</span> es heute zum Mittagessen?"
+              ],
+              "gloss": "En la pregunta, <i>gibt</i> va primero y <i>es</i> detrás. Con pregunta W: <i>Was gibt es…?</i>"
+            },
+            {
+              "title": "Los verbos de cada día",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">brauche</span> <span class=\"r-akk\">einen Termin</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">besuchen</span> <span class=\"r-akk\">unseren Opa</span>."
+              ],
+              "gloss": "Casi todos los verbos con objeto directo piden Acusativo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: es gibt frente a sein"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "es gibt + Akkusativ",
+              "sein + Nominativ"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "para decir",
+                "que algo existe",
+                "qué es algo"
+              ],
+              [
+                "afirmativa",
+                "Es gibt <b>einen</b> Park.",
+                "Das ist <b>ein</b> Park."
+              ],
+              [
+                "negativa",
+                "Es gibt <b>keinen</b> Park.",
+                "Das ist <b>kein</b> Park."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "(Hier)",
+            "+",
+            "gibt",
+            "+",
+            "es",
+            "+",
+            "OBJETO · Akk."
+          ]
+        },
+        {
+          "signals": {
+            "title": "Piden Acusativo",
+            "words": [
+              "es gibt",
+              "haben",
+              "brauchen",
+              "nehmen",
+              "essen",
+              "trinken",
+              "lesen",
+              "fragen",
+              "bekommen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "«Hay» no siempre es <i>es gibt</i>. Para algo concreto que está en un sitio concreto, el alemán prefiere un verbo de posición: <i>Auf dem Tisch <b>liegt</b> ein Buch</i> (en la mesa hay un libro), <i>Vor dem Haus <b>steht</b> ein Auto</i> (delante de la casa hay un coche)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.2",
+              "label": "El Acusativo"
+            },
+            {
+              "idx": "3.3",
+              "label": "Verbos con Dativo"
+            },
+            {
+              "idx": "8.3",
+              "label": "Preguntas"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
