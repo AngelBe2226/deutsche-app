@@ -24,7 +24,7 @@ button {
   letter-spacing: inherit;
 }
 ::selection {
-  background: rgba(139, 92, 246, 0.22);
+  background: color-mix(in srgb, var(--yellow) 55%, transparent);
 }
 :focus-visible {
   outline: none;
@@ -211,9 +211,6 @@ kbd {
   align-items: center;
   border-radius: 9px;
   transition: background 0.15s;
-}
-.nav-row:hover {
-  background: var(--surface-2);
 }
 .nav-row.current,
 .nav-row.current:hover {
@@ -694,9 +691,6 @@ kbd {
   scroll-margin-top: 72px;
   transition: box-shadow 0.25s, border-color 0.25s;
 }
-.section-card:hover {
-  box-shadow: var(--shadow);
-}
 .section-card:target,
 .section-card:focus-within {
   border-color: var(--line-strong);
@@ -941,9 +935,6 @@ b.hl,
 .ref-table tbody tr {
   transition: background 0.12s;
 }
-.ref-table tbody tr:hover {
-  background: var(--surface-2);
-}
 .ref-table tr:last-child td {
   border-bottom: none;
 }
@@ -1032,16 +1023,6 @@ b.hl,
   background: var(--surface-2);
   border: 1px solid var(--line);
   transition: inherit;
-}
-.opts button:hover:not(:disabled) {
-  border-color: var(--iris-line);
-  box-shadow: 0 0 0 3px var(--iris-soft);
-  transform: translateY(-1px);
-}
-.opts button:hover:not(:disabled) .opt-key {
-  color: var(--iris);
-  border-color: var(--iris-line);
-  background: var(--iris-soft);
 }
 .opts button:disabled {
   cursor: default;
@@ -1149,14 +1130,8 @@ b.hl,
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 16px -8px rgba(139, 92, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 0 var(--ink);
   transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
-}
-.produce .save:hover,
-.primary-btn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 10px 22px -10px rgba(139, 92, 246, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .saved-note {
   font-size: 0.82rem;
@@ -1189,11 +1164,6 @@ b.hl,
   text-align: right;
   align-items: flex-end;
 }
-.pager-card:hover {
-  border-color: var(--iris-line);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
-}
 .pager-dir {
   display: inline-flex;
   align-items: center;
@@ -1201,9 +1171,6 @@ b.hl,
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--ink-faint);
-}
-.pager-card:hover .pager-dir {
-  color: var(--iris);
 }
 .pager-title {
   font-weight: 600;
@@ -1325,10 +1292,6 @@ b.hl,
   box-shadow: var(--shadow-xs);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.flash:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
-}
 .flash.known {
   border-color: var(--ok-line);
   background: linear-gradient(var(--ok-bg), var(--ok-bg)), var(--surface);
@@ -1373,10 +1336,6 @@ b.hl,
   cursor: pointer;
   color: var(--ink-soft);
   transition: border-color 0.15s, color 0.15s;
-}
-.factions button:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
 }
 .factions button.on {
   background: var(--ink);
@@ -1432,10 +1391,6 @@ b.hl,
   cursor: pointer;
   box-shadow: 0 6px 16px -8px rgba(139, 92, 246, 0.7);
   transition: transform 0.15s, filter 0.15s;
-}
-.exam-buttons button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
 }
 .exam-buttons button:first-child {
   background: var(--surface);
@@ -1523,9 +1478,6 @@ b.hl,
   bottom: 0;
   width: 4px;
   background: var(--hl-color);
-}
-.hl-card:hover {
-  box-shadow: var(--shadow);
 }
 /* Un color por categoría (compartido por tarjetas y chips de filtro),
    para poder contrastarlas de un vistazo. */
@@ -2074,10 +2026,6 @@ b.hl,
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
-.speed-btn:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
 .speed-btn.slow {
   color: var(--iris-ink);
   background: var(--iris-soft);
@@ -2177,10 +2125,6 @@ b.hl,
   white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.chip-btn:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
 }
 .chip-btn.on {
   border-color: transparent;
@@ -2459,10 +2403,6 @@ b.hl,
 .vcab.testing {
   cursor: pointer;
 }
-.vcab.testing:hover {
-  border-color: var(--iris-line);
-  transform: translateY(-1px);
-}
 .vcab .speak-btn {
   position: absolute;
   top: 0.45rem;
@@ -2718,9 +2658,6 @@ b.hl,
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
-.sc-goal:hover {
-  border-color: var(--iris-line);
-}
 .sc-box {
   display: grid;
   place-items: center;
@@ -2786,10 +2723,6 @@ b.hl,
   line-height: 1.3;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.cmd-chip:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
 }
 .cmd-chip.on {
   background: var(--ink);
@@ -3005,10 +2938,6 @@ b.hl,
   color: var(--ink-soft);
   cursor: pointer;
 }
-.order-btn:hover:not(:disabled) {
-  border-color: var(--iris-line);
-  color: var(--iris);
-}
 .order-btn:disabled {
   opacity: 0.3;
   cursor: default;
@@ -3147,9 +3076,6 @@ b.hl,
   gap: 0.8rem;
   padding: 0.45rem 0.5rem;
   border-radius: 10px;
-}
-.weak-row:hover {
-  background: var(--surface-2);
 }
 .weak-src {
   display: flex;
@@ -3823,10 +3749,6 @@ b.hl,
   box-shadow: 0 6px 16px -8px rgba(139, 92, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: transform 0.15s, filter 0.15s;
 }
-.wr-save:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
 .wr-words {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -4191,9 +4113,6 @@ b.hl,
   font-size: 0.88rem;
   cursor: pointer;
   max-width: 100%;
-}
-.conj-chip:hover {
-  border-color: var(--iris-line);
 }
 .conj-chip.on {
   background: var(--iris-soft);
@@ -4603,10 +4522,6 @@ b.hl,
   font: inherit;
   font-size: 0.86rem;
   cursor: pointer;
-}
-.ex-cover:hover {
-  border-color: var(--iris-line);
-  color: var(--iris-ink);
 }
 .examples li.echo-now {
   background: var(--iris-soft);

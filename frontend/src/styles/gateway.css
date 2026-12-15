@@ -107,14 +107,6 @@
   box-shadow: 0 3px 0 #1B1712;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.btn-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 #1B1712;
-}
-.btn-pill:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #1B1712;
-}
 .btn-pill.ghost {
   background: transparent;
   color: #FFF6E0;
@@ -308,9 +300,6 @@
   box-shadow: var(--shadow);
   padding-top: 1.8rem;
 }
-.section-card:hover {
-  box-shadow: var(--shadow-lg);
-}
 .section-head h3 {
   font-size: clamp(1.55rem, 1.3rem + 0.8vw, 1.95rem);
   line-height: 1.05;
@@ -346,16 +335,6 @@
   border-radius: var(--r-xl);
   padding: 1.2rem 1.4rem;
 }
-.pager-card:hover {
-  background: var(--yellow);
-  border-color: var(--ink);
-  box-shadow: 0 4px 0 var(--ink);
-}
-.pager-card:hover,
-.pager-card:hover .pager-dir,
-.pager-card:hover .pager-num {
-  color: #1B1712;
-}
 .pager-title {
   font-size: 1.45rem;
   line-height: 1.05;
@@ -387,11 +366,6 @@
 button.bento-card {
   cursor: pointer;
   transition: transform 0.18s, box-shadow 0.18s;
-}
-button.bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 var(--ink);
-  border-color: var(--ink);
 }
 .bento-title {
   font-size: 1.7rem;
@@ -546,11 +520,6 @@ button.bento-card:hover {
   text-align: left;
   cursor: pointer;
   transition: transform 0.18s, box-shadow 0.18s;
-}
-.level-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow: 0 4px 0 var(--ink);
 }
 .level-card-pill {
   font-family: var(--mono);
@@ -811,10 +780,6 @@ button.bento-card:hover {
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s;
-}
-.block-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 var(--ink);
 }
 .block-card-top {
   display: flex;
@@ -1078,12 +1043,6 @@ button.bento-card:hover {
   padding-bottom: 0.4rem;
   font-family: var(--mono);
   font-size: 0.68rem;
-}
-.level-folder:hover {
-  transform: translateY(-3px);
-}
-.level-folder:hover .level-folder-body {
-  box-shadow: 0 4px 0 var(--ink);
 }
 .level-folder:focus-visible {
   outline: none;
@@ -1387,4 +1346,211 @@ button.bento-card:hover {
   color: #1B1712;
   font-family: var(--mono);
   letter-spacing: 0.04em;
+}
+
+/* ==================================================================
+   Hover: un solo lenguaje en toda la app (2026-12-15)
+   · Tarjetas: suben 4px y dejan sombra de tinta, como una carpeta que se
+     levanta de la mesa; al pulsar se hunden.
+   · Botones: suben 2px; al pulsar bajan.
+   · Chips y botones pequeños: se marcan en amarillo, como con subrayador.
+   · Filas: fondo amarillo suave; en la barra lateral asoma una pestaña.
+   Todo dentro de (hover: hover): en el iPhone el hover se quedaba pegado
+   después de tocar. El :active (pulsar) sí vale en pantallas táctiles.
+   ================================================================== */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-t: 0.26s;
+}
+
+/* Transiciones de base */
+.block-card,
+button.bento-card,
+.level-card,
+.level-folder,
+.pager-card,
+.flash,
+.hl-card,
+.vcab.testing,
+.btn-pill,
+.primary-btn,
+.produce .save,
+.exam-buttons button,
+.wr-save,
+.opts button {
+  transition: transform var(--hover-t) var(--ease-spring), box-shadow var(--hover-t) var(--ease-out),
+    border-color 0.18s, background-color 0.18s, color 0.18s, filter 0.18s;
+}
+.level-folder-body {
+  transition: box-shadow var(--hover-t) var(--ease-out);
+}
+:where(.chip-btn, .speed-btn, .cmd-chip, .conj-chip, .order-btn, .factions button, .ex-cover, .sc-goal, .weak-row, .nav-row, .ref-table tbody tr) {
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+/* Pestaña de la barra lateral: la actual en rojo; al pasar, una amarilla */
+.nav-row::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--yellow);
+  transform: scaleY(0);
+  transition: transform 0.22s var(--ease-out);
+}
+.nav-row.current::before {
+  transform: none;
+}
+
+@media (hover: hover) {
+  /* Tarjetas */
+  .block-card:hover,
+  button.bento-card:hover,
+  .level-card:hover,
+  .flash:hover,
+  .hl-card:hover,
+  .vcab.testing:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  button.bento-card:hover,
+  .level-card:hover,
+  .flash:hover,
+  .vcab.testing:hover {
+    border-color: var(--ink);
+  }
+  /* La tarjeta de bloque es de papel también en modo oscuro: borde negro */
+  .block-card:hover {
+    border-color: #1b1712;
+  }
+  .level-folder:hover {
+    transform: translateY(-4px);
+  }
+  .level-folder:hover .level-folder-body {
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .pager-card:hover {
+    transform: translateY(-4px);
+    background: var(--yellow);
+    border-color: var(--ink);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .pager-card:hover,
+  .pager-card:hover .pager-dir,
+  .pager-card:hover .pager-num {
+    color: #1b1712;
+  }
+
+  /* Botones */
+  .btn-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #1b1712;
+  }
+  .primary-btn:hover:not(:disabled),
+  .produce .save:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .exam-buttons button:hover:not(:disabled),
+  .wr-save:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  /* Opciones del quiz */
+  .opts button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .opts button:hover:not(:disabled) .opt-key {
+    background: var(--yellow);
+    border-color: #1b1712;
+    color: #1b1712;
+  }
+
+  /* Chips y botones pequeños: subrayador amarillo */
+  :where(.chip-btn:not(.on):not(:disabled), .speed-btn, .cmd-chip, .conj-chip, .order-btn:not(:disabled), .factions button, .ex-cover, .sc-goal:not(.on)):hover {
+    background: color-mix(in srgb, var(--yellow) 32%, var(--surface));
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* Filas */
+  .nav-row:not(.current):hover,
+  .weak-row:hover,
+  .ref-table tbody tr:hover {
+    background: color-mix(in srgb, var(--yellow) 16%, transparent);
+  }
+  .nav-row:hover::before {
+    transform: none;
+  }
+}
+
+/* Pulsar: se hunde (también en táctil) */
+.block-card:active,
+button.bento-card:active,
+.level-card:active,
+.pager-card:active,
+.flash:active,
+.hl-card:active,
+.level-folder:active,
+.opts button:active:not(:disabled) {
+  transform: translateY(-1px);
+  transition-duration: 0.08s;
+}
+.block-card:active,
+button.bento-card:active,
+.level-card:active,
+.pager-card:active,
+.flash:active,
+.hl-card:active,
+.level-folder:active .level-folder-body {
+  box-shadow: 0 2px 0 var(--ink);
+}
+.btn-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1b1712;
+  transition-duration: 0.08s;
+}
+.primary-btn:active:not(:disabled),
+.produce .save:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+  transition-duration: 0.08s;
+}
+
+/* Con teclado (Tab) se ve igual que con el ratón */
+.block-card:focus-visible,
+button.bento-card:focus-visible,
+.level-card:focus-visible,
+.pager-card:focus-visible,
+.flash:focus-visible,
+.hl-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 0 var(--ink), var(--ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-card,
+  button.bento-card,
+  .level-card,
+  .level-folder,
+  .pager-card,
+  .flash,
+  .hl-card,
+  .vcab.testing,
+  .btn-pill,
+  .primary-btn,
+  .produce .save,
+  .exam-buttons button,
+  .wr-save,
+  .opts button,
+  .nav-row::before {
+    transition: none;
+  }
 }
