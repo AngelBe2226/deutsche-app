@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { collect } from "./collect.mjs";
 import { r2Client } from "./r2.mjs";
 
@@ -35,10 +36,12 @@ const orphans = done.filter((k) => !used.has(k));
 console.log(`Audios en R2 que la app ya no usa: ${orphans.length} de ${done.length}.`);
 if (!process.argv.includes("--apply") || !orphans.length) process.exit(0);
 
-// No tocar el registro mientras el generador escribe en él.
+// No tocar el registro mientras el generador escribe en él (el modo --redo
+// usa su propio registro, así que con ese no hay problema).
 try {
   const pid = Number(fs.readFileSync(LOCK_FILE, "utf8"));
-  if (pid > 0 && process.kill(pid, 0)) {
+  const cmd = pid > 0 ? execFileSync("ps", ["-o", "args=", "-p", String(pid)], { encoding: "utf8" }) : "";
+  if (pid > 0 && process.kill(pid, 0) && !/ --redo /.test(cmd)) {
     console.log(`Hay una generación en marcha (proceso ${pid}): prueba cuando termine.`);
     process.exit(1);
   }
