@@ -26,6 +26,138 @@
       "title": "La pasiva de proceso: werden + Partizip II",
       "level": "B1",
       "rule": "Cuando importa la <b>acción</b> y no quién la hace: <b>werden</b> conjugado + <b>Partizip II al final</b>. <i>Das Haus <b>wird</b> renoviert</i> = la casa está siendo renovada / se renueva. El agente, si aparece, va con <b>von + Dativ</b>. El objeto Acusativo de la activa pasa a ser sujeto Nominativo de la pasiva.",
+      "lesson": [
+        {
+          "def": "La <b>pasiva de proceso</b> (Vorgangspassiv) pone el foco en la <b>acción</b>, no en quién la hace: <b>werden</b> conjugado + <b>Partizip II</b> al final. El agente, si se dice, va con <b>von</b> + Dativo."
+        },
+        {
+          "scene": {
+            "title": "En la fábrica de chocolate",
+            "lines": [
+              {
+                "de": "Hier <span class=\"r-verb\">wird</span> <span class=\"r-nom\">der Kakao</span> <span class=\"r-verb\">geröstet</span>.",
+                "es": "Aquí se tuesta el cacao."
+              },
+              {
+                "de": "Danach <span class=\"r-verb\">werden</span> <span class=\"r-nom\">die Bohnen</span> <span class=\"r-verb\">gemahlen</span>.",
+                "es": "Después se muelen los granos."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Schokolade</span> <span class=\"r-verb\">wird</span> von erfahrenen Mitarbeitern <span class=\"r-verb\">verpackt</span>.",
+                "es": "El chocolate lo empaquetan empleados con experiencia."
+              },
+              {
+                "de": "Und hier <span class=\"r-verb\">wird</span> <span class=\"r-verb\">probiert</span>!",
+                "es": "¡Y aquí se prueba!"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Procesos e instrucciones",
+              "ex": [
+                "<span class=\"r-nom\">Das Wasser</span> <span class=\"r-verb\">wird</span> <span class=\"r-verb\">gekocht</span>.",
+                "<span class=\"r-nom\">Die Briefe</span> <span class=\"r-verb\">werden</span> morgens <span class=\"r-verb\">verteilt</span>."
+              ],
+              "gloss": "Lo importante es qué se hace, no quién."
+            },
+            {
+              "title": "Con agente: von + Dativo",
+              "ex": [
+                "<span class=\"r-nom\">Das Haus</span> <span class=\"r-verb\">wird</span> von einer Firma <span class=\"r-verb\">gebaut</span>."
+              ],
+              "gloss": "Si es un medio o causa, <i>durch</i>: <i>durch den Sturm zerstört</i>."
+            },
+            {
+              "title": "Pasiva impersonal: sin sujeto",
+              "ex": [
+                "Hier <span class=\"r-verb\">wird</span> nicht <span class=\"r-verb\">geraucht</span>.",
+                "Sonntags <span class=\"r-verb\">wird</span> nicht <span class=\"r-verb\">gearbeitet</span>."
+              ],
+              "gloss": "Normas y costumbres: «aquí no se fuma»."
+            },
+            {
+              "title": "Con modal: Partizip + werden al final",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">muss</span> heute <span class=\"r-verb\">erledigt</span> <span class=\"r-verb\">werden</span>."
+              ],
+              "gloss": "«Tiene que hacerse hoy»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: activa → pasiva"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "activa",
+              "pasiva"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Präsens",
+                "Der Mechaniker <b>repariert</b> das Auto.",
+                "Das Auto <b>wird</b> (vom Mechaniker) <b>repariert</b>."
+              ],
+              [
+                "con modal",
+                "Man <b>muss</b> das Auto <b>reparieren</b>.",
+                "Das Auto <b>muss repariert werden</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO (paciente)",
+            "+",
+            "werden",
+            "+",
+            "(von + Dat.)",
+            "+",
+            "PARTIZIP II"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Pistas de pasiva",
+            "words": [
+              "wird … -t / -en",
+              "werden … gemacht",
+              "von + Dativ",
+              "durch",
+              "man"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El objeto Acusativo de la activa pasa a <b>sujeto en Nominativo</b>: <i>den Brief</i> → <i><b>der</b> Brief wird geschrieben</i>. El Dativo, en cambio, no cambia: <i>Mir wird geholfen</i> (me ayudan)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.2",
+              "label": "Pasiva en pasado y de estado"
+            },
+            {
+              "idx": "25.2",
+              "label": "Alternativas a la pasiva"
+            },
+            {
+              "idx": "10.5",
+              "label": "Los tres usos de werden"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -315,6 +447,142 @@
       "title": "Pasiva en pasado y pasiva de estado",
       "level": "B2",
       "rule": "Pasiva en Präteritum: <b>wurde + Partizip II</b> (<i>Das Auto <b>wurde</b> repariert</i>). En Perfekt: <b>ist + Partizip II + worden</b> (<i>Das Auto <b>ist</b> repariert <b>worden</b></i> — ¡worden sin ge-!). Distinta es la <b>pasiva de estado</b> con <b>sein</b>: describe el <b>resultado</b>: <i>Das Auto <b>ist</b> repariert</i> = ya está reparado.",
+      "lesson": [
+        {
+          "def": "En pasado, la pasiva usa <b>wurde</b> (Präteritum) o <b>ist … worden</b> (Perfekt, ojo: <i>worden</i> sin <i>ge-</i>). La <b>pasiva de estado</b> (Zustandspassiv) usa <b>sein</b> + Partizip II y describe el <b>resultado</b>: <i>Die Tür ist geschlossen</i>."
+        },
+        {
+          "scene": {
+            "title": "Después de la obra",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Die Brücke</span> <span class=\"r-verb\">wurde</span> 1890 <span class=\"r-verb\">gebaut</span>.",
+                "es": "El puente se construyó en 1890."
+              },
+              {
+                "de": "Letztes Jahr <span class=\"r-verb\">ist</span> <span class=\"r-nom\">sie</span> <span class=\"r-verb\">renoviert</span> <span class=\"r-verb\">worden</span>.",
+                "es": "El año pasado la renovaron."
+              },
+              {
+                "de": "Jetzt <span class=\"r-verb\">ist</span> <span class=\"r-nom\">sie</span> wieder <span class=\"r-verb\">geöffnet</span>.",
+                "es": "Ahora vuelve a estar abierta."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Lärm</span> <span class=\"r-verb\">ist</span> vorbei, alles <span class=\"r-verb\">ist</span> <span class=\"r-verb\">erledigt</span>.",
+                "es": "El ruido se acabó, todo está hecho."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Präteritum: wurde + Partizip II",
+              "ex": [
+                "<span class=\"r-nom\">Amerika</span> <span class=\"r-verb\">wurde</span> 1492 von Europäern <span class=\"r-verb\">erreicht</span>."
+              ],
+              "gloss": "El pasado típico en historia y noticias."
+            },
+            {
+              "title": "Perfekt: ist + Partizip II + worden",
+              "ex": [
+                "<span class=\"r-nom\">Mein Fahrrad</span> <span class=\"r-verb\">ist</span> <span class=\"r-verb\">gestohlen</span> <span class=\"r-verb\">worden</span>."
+              ],
+              "gloss": "Al hablar. <i>worden</i>, no <s>geworden</s>."
+            },
+            {
+              "title": "Zustandspassiv: el resultado",
+              "ex": [
+                "<span class=\"r-nom\">Das Geschäft</span> <span class=\"r-verb\">ist</span> <span class=\"r-verb\">geschlossen</span>.",
+                "<span class=\"r-nom\">Der Tisch</span> <span class=\"r-verb\">ist</span> <span class=\"r-verb\">reserviert</span>."
+              ],
+              "gloss": "No dice que alguien lo haga ahora, sino cómo está."
+            }
+          ]
+        },
+        {
+          "h": "La forma: proceso frente a estado"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "Vorgangspassiv (proceso)",
+              "Zustandspassiv (estado)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Präsens",
+                "Die Tür <b>wird</b> geschlossen. (alguien la cierra)",
+                "Die Tür <b>ist</b> geschlossen. (está cerrada)"
+              ],
+              [
+                "Präteritum",
+                "Die Tür <b>wurde</b> geschlossen.",
+                "Die Tür <b>war</b> geschlossen."
+              ],
+              [
+                "Perfekt",
+                "Die Tür <b>ist</b> geschlossen <b>worden</b>.",
+                "—"
+              ]
+            ]
+          }
+        },
+        {
+          "timeline": {
+            "caption": "Proceso y resultado",
+            "points": [
+              {
+                "at": -40,
+                "label": "wird geschlossen"
+              }
+            ],
+            "spans": [
+              {
+                "from": -40,
+                "to": 90,
+                "label": "ist geschlossen"
+              }
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Formas de pasado",
+            "words": [
+              "wurde",
+              "wurden",
+              "ist … worden",
+              "war",
+              "sind … worden"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<b>worden</b> (pasiva) frente a <b>geworden</b> (verbo «hacerse»): <i>Er ist Arzt <b>geworden</b></i> (se hizo médico) / <i>Er ist operiert <b>worden</b></i> (lo operaron)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.1",
+              "label": "Pasiva de proceso"
+            },
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            },
+            {
+              "idx": "25.2",
+              "label": "Alternativas a la pasiva"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -634,6 +902,190 @@
       "title": "Konjunktiv II: würde, wäre, hätte, könnte",
       "level": "B1",
       "rule": "El modo de lo irreal y lo hipotético. Para la mayoría de verbos: <b>würde + infinitivo</b> (<i>Ich <b>würde</b> mehr reisen</i>). Cuatro verbos usan su forma propia, siempre: <b>sein → wäre</b>, <b>haben → hätte</b>, <b>können → könnte</b>, más los modales (<i>müsste, dürfte, sollte, wollte</i>). Se forman del Präteritum + Umlaut.",
+      "lesson": [
+        {
+          "def": "El <b>Konjunktiv II</b> expresa lo <b>irreal, hipotético o deseado</b> («sería», «tendría», «podría»). La mayoría de verbos lo forman con <b>würde + infinitivo</b>; los más frecuentes tienen forma propia: <b>wäre, hätte, könnte, müsste</b>…"
+        },
+        {
+          "scene": {
+            "title": "Soñando despiertos",
+            "lines": [
+              {
+                "de": "Wenn <span class=\"r-nom\">ich</span> reich <span class=\"r-verb\">wäre</span>, <span class=\"r-verb\">würde</span> <span class=\"r-nom\">ich</span> um die Welt <span class=\"r-verb\">reisen</span>.",
+                "es": "Si fuera rico, viajaría por el mundo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hätte</span> gern ein Haus am Meer.",
+                "es": "Me gustaría tener una casa junto al mar."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">könnten</span> zusammen nach Island <span class=\"r-verb\">fahren</span>!",
+                "es": "¡Podríamos ir juntos a Islandia!"
+              },
+              {
+                "de": "Gute Idee! Aber <span class=\"r-nom\">wir</span> <span class=\"r-verb\">müssten</span> zuerst sparen.",
+                "es": "¡Buena idea! Pero primero tendríamos que ahorrar."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Condición irreal: wenn + K II, K II",
+              "ex": [
+                "Wenn <span class=\"r-nom\">ich</span> Zeit <span class=\"r-verb\">hätte</span>, <span class=\"r-verb\">würde</span> <span class=\"r-nom\">ich</span> mehr <span class=\"r-verb\">lesen</span>."
+              ],
+              "gloss": "Las dos partes en Konjunktiv II, no como en español («si tuviera…, leería»)."
+            },
+            {
+              "title": "würde + infinitivo: casi todos los verbos",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">würde</span> gern <span class=\"r-verb\">kommen</span>.",
+                "Was <span class=\"r-verb\">würdest</span> <span class=\"r-nom\">du</span> <span class=\"r-verb\">machen</span>?"
+              ]
+            },
+            {
+              "title": "Formas propias: sein, haben, modales",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">wäre</span> schön.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hätte</span> eine Frage.",
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">solltest</span> <span class=\"r-verb\">schlafen</span>."
+              ],
+              "gloss": "Con estos no se usa <i>würde</i>."
+            },
+            {
+              "title": "Deseos: wenn … nur / doch",
+              "ex": [
+                "Wenn <span class=\"r-nom\">ich</span> nur mehr Zeit <span class=\"r-verb\">hätte</span>!"
+              ],
+              "gloss": "«¡Ojalá tuviera más tiempo!»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: las formas más usadas"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "sein",
+              "haben",
+              "werden",
+              "können",
+              "müssen",
+              "sollen"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "<b>wäre</b>",
+                "<b>hätte</b>",
+                "<b>würde</b>",
+                "<b>könnte</b>",
+                "<b>müsste</b>",
+                "<b>sollte</b>"
+              ],
+              [
+                "du",
+                "wärst",
+                "hättest",
+                "würdest",
+                "könntest",
+                "müsstest",
+                "solltest"
+              ],
+              [
+                "er/sie/es",
+                "wäre",
+                "hätte",
+                "würde",
+                "könnte",
+                "müsste",
+                "sollte"
+              ],
+              [
+                "wir",
+                "wären",
+                "hätten",
+                "würden",
+                "könnten",
+                "müssten",
+                "sollten"
+              ],
+              [
+                "ihr",
+                "wärt",
+                "hättet",
+                "würdet",
+                "könntet",
+                "müsstet",
+                "solltet"
+              ],
+              [
+                "sie/Sie",
+                "wären",
+                "hätten",
+                "würden",
+                "könnten",
+                "müssten",
+                "sollten"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "würde",
+            "+",
+            "… centro …",
+            "+",
+            "INFINITIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de irrealidad",
+            "words": [
+              "wenn",
+              "würde",
+              "wäre",
+              "hätte",
+              "gern",
+              "lieber",
+              "an deiner Stelle"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No uses <i>würde</i> en la parte del <i>wenn</i> con <i>sein</i> y <i>haben</i>: <s>Wenn ich reich sein würde</s> → <i>Wenn ich reich <b>wäre</b></i>. Y fíjate en la diéresis: <i>hatte</i> (tenía) ≠ <i>h<b>ä</b>tte</i> (tendría)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.4",
+              "label": "Usos: cortesía y consejos"
+            },
+            {
+              "idx": "25.3",
+              "label": "Konjunktiv II en pasado"
+            },
+            {
+              "idx": "19.9",
+              "label": "Tabla de Konjunktiv II"
+            },
+            {
+              "idx": "26.1",
+              "label": "Konjunktiv I"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -958,6 +1410,155 @@
       "title": "Usos: cortesía, consejos y deseos",
       "level": "B1",
       "rule": "El Konjunktiv II es el <b>modo de la cortesía</b> alemana de cada día: <i><b>Ich hätte gern</b> ein Brötchen</i> (en la panadería), <i><b>Könnten Sie</b> mir helfen?</i>, <i><b>Wärst du</b> so nett…?</i>. Para consejos: <b>sollte</b> (<i>Du <b>solltest</b> mehr schlafen</i>) o <i>An deiner Stelle würde ich…</i>. Para deseos: <i>Ich <b>wünschte</b>, ich hätte…</i>",
+      "lesson": [
+        {
+          "def": "Además de lo irreal, el Konjunktiv II es la herramienta de la <b>cortesía</b> (<i>Könnten Sie…?</i>), los <b>consejos</b> (<i>Du solltest…</i>, <i>An deiner Stelle würde ich…</i>) y los <b>deseos</b> (<i>Ich hätte gern…</i>)."
+        },
+        {
+          "scene": {
+            "title": "En la ventanilla",
+            "lines": [
+              {
+                "de": "Guten Tag, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">hätte</span> gern eine Fahrkarte nach Linz.",
+                "es": "Buenos días, querría un billete a Linz."
+              },
+              {
+                "de": "<span class=\"r-verb\">Würden</span> <span class=\"r-nom\">Sie</span> lieber am Fenster <span class=\"r-verb\">sitzen</span>?",
+                "es": "¿Preferiría sentarse junto a la ventana?"
+              },
+              {
+                "de": "Ja, gern. <span class=\"r-verb\">Könnten</span> <span class=\"r-nom\">Sie</span> mir auch <span class=\"r-verb\">sagen</span>, wann <span class=\"r-nom\">der Zug</span> <span class=\"r-verb\">ankommt</span>?",
+                "es": "Sí, por favor. ¿Me podría decir también cuándo llega el tren?"
+              },
+              {
+                "de": "Um 14 Uhr. <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">sollten</span> aber zehn Minuten früher am Gleis <span class=\"r-verb\">sein</span>.",
+                "es": "A las 14. Pero debería estar en el andén diez minutos antes."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Peticiones corteses",
+              "ex": [
+                "<span class=\"r-verb\">Könnten</span> <span class=\"r-nom\">Sie</span> das bitte <span class=\"r-verb\">wiederholen</span>?",
+                "<span class=\"r-verb\">Würden</span> <span class=\"r-nom\">Sie</span> mir <span class=\"r-verb\">helfen</span>?"
+              ],
+              "gloss": "Mucho más amable que el imperativo."
+            },
+            {
+              "title": "Pedir en una tienda",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hätte</span> gern ein Kilo Äpfel.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">würde</span> gern <span class=\"r-verb\">bezahlen</span>."
+              ],
+              "gloss": "<i>Ich hätte gern</i> = «me pone…», «querría…»."
+            },
+            {
+              "title": "Consejos",
+              "ex": [
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">solltest</span> mehr <span class=\"r-verb\">schlafen</span>.",
+                "An deiner Stelle <span class=\"r-verb\">würde</span> <span class=\"r-nom\">ich</span> den Job <span class=\"r-verb\">nehmen</span>."
+              ],
+              "gloss": "«Deberías», «yo que tú…»."
+            },
+            {
+              "title": "Propuestas",
+              "ex": [
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">könnten</span> heute ins Kino <span class=\"r-verb\">gehen</span>.",
+                "Wie <span class=\"r-verb\">wäre</span> es mit einem Kaffee?"
+              ],
+              "gloss": "«¿Qué tal un café?»"
+            }
+          ]
+        },
+        {
+          "h": "La forma: fórmulas de cortesía"
+        },
+        {
+          "table": {
+            "head": [
+              "intención",
+              "fórmula",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "pedir un favor",
+                "Könnten / Würden Sie …?",
+                "Könnten Sie das Fenster schließen?"
+              ],
+              [
+                "pedir algo",
+                "Ich hätte gern …",
+                "Ich hätte gern die Rechnung."
+              ],
+              [
+                "aconsejar",
+                "Du solltest … · An deiner Stelle würde ich …",
+                "Du solltest zum Arzt gehen."
+              ],
+              [
+                "proponer",
+                "Wir könnten … · Wie wäre es mit …?",
+                "Wie wäre es mit Samstag?"
+              ],
+              [
+                "opinar con suavidad",
+                "Ich würde sagen, …",
+                "Ich würde sagen, das ist zu teuer."
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "Frases de cortesía",
+            "items": [
+              [
+                "Könnten Sie mir bitte helfen?",
+                "¿Me podría ayudar, por favor?"
+              ],
+              [
+                "Ich hätte gern einen Tisch für zwei.",
+                "Querría una mesa para dos."
+              ],
+              [
+                "Wäre es möglich, den Termin zu verschieben?",
+                "¿Sería posible cambiar la cita?"
+              ],
+              [
+                "An Ihrer Stelle würde ich früher kommen.",
+                "Yo que usted vendría antes."
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>Ich will</i> en una tienda o con un desconocido suena exigente. Lo natural es <i>Ich hätte gern…</i> o <i>Ich möchte…</i>. Y en correos formales, <i>Könnten Sie…</i> mejor que <i>Können Sie…</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.3",
+              "label": "Konjunktiv II: formas"
+            },
+            {
+              "idx": "12.3",
+              "label": "wollen vs. möchten"
+            },
+            {
+              "idx": "15.4",
+              "label": "El imperativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",

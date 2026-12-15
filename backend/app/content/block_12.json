@@ -21,6 +21,198 @@
       "title": "La mecánica: modal + … + infinitivo",
       "level": "A2",
       "rule": "El modal se conjuga en posición 2 y el infinitivo cierra la frase (Satzklammer). En singular los modales son irregulares y <b>la 1ª y 3ª persona son iguales, sin -t</b>: <i>ich kann, er kann</i> (nunca ~~er kannt~~). En plural son regulares: <i>wir können, sie müssen</i>.",
+      "lesson": [
+        {
+          "def": "Los <b>verbos modales</b> (<i>können, müssen, dürfen, sollen, wollen, mögen/möchten</i>) matizan otro verbo. El modal va conjugado en <b>posición 2</b> y el otro verbo, en <b>infinitivo sin zu</b>, al <b>final</b>."
+        },
+        {
+          "scene": {
+            "title": "Organizando la fiesta",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kann</span> am Samstag leider nicht <span class=\"r-verb\">kommen</span>.",
+                "es": "Por desgracia no puedo venir el sábado."
+              },
+              {
+                "de": "Schade! <span class=\"r-verb\">Musst</span> <span class=\"r-nom\">du</span> arbeiten?",
+                "es": "¡Qué pena! ¿Tienes que trabajar?"
+              },
+              {
+                "de": "Ja. Aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">will</span> euch ein Geschenk <span class=\"r-verb\">schicken</span>.",
+                "es": "Sí. Pero quiero mandaros un regalo."
+              },
+              {
+                "de": "Das <span class=\"r-verb\">musst</span> <span class=\"r-nom\">du</span> nicht! Aber <span class=\"r-nom\">wir</span> <span class=\"r-verb\">möchten</span> dich bald <span class=\"r-verb\">sehen</span>.",
+                "es": "¡No hace falta! Pero queremos verte pronto."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Modal en 2, infinitivo al final",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> heute lange <span class=\"r-verb\">arbeiten</span>."
+              ],
+              "gloss": "Sin <i>zu</i>: <s>Ich muss zu arbeiten</s>."
+            },
+            {
+              "title": "ich y er/sie/es sin terminación",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kann</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">kann</span>.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">will</span> <span class=\"r-verb\">schlafen</span>."
+              ],
+              "gloss": "Como en Präteritum: <i>ich kann</i>, nunca <s>ich kanne</s>, <s>er kannt</s>."
+            },
+            {
+              "title": "En subordinada: el modal, último",
+              "ex": [
+                "…, weil <span class=\"r-nom\">ich</span> morgen früh <span class=\"r-verb\">aufstehen</span> <span class=\"r-verb\">muss</span>."
+              ]
+            },
+            {
+              "title": "Sin infinitivo, si se sobreentiende",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kann</span> Deutsch.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> nach Hause."
+              ],
+              "gloss": "<i>sprechen</i>, <i>gehen</i> se omiten a menudo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el presente de los modales"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "können",
+              "müssen",
+              "dürfen",
+              "sollen",
+              "wollen",
+              "mögen",
+              "möchten"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "<b>kann</b>",
+                "<b>muss</b>",
+                "<b>darf</b>",
+                "soll",
+                "<b>will</b>",
+                "<b>mag</b>",
+                "möchte"
+              ],
+              [
+                "du",
+                "<b>kannst</b>",
+                "<b>musst</b>",
+                "<b>darfst</b>",
+                "sollst",
+                "<b>willst</b>",
+                "<b>magst</b>",
+                "möchtest"
+              ],
+              [
+                "er/sie/es",
+                "<b>kann</b>",
+                "<b>muss</b>",
+                "<b>darf</b>",
+                "soll",
+                "<b>will</b>",
+                "<b>mag</b>",
+                "möchte"
+              ],
+              [
+                "wir",
+                "können",
+                "müssen",
+                "dürfen",
+                "sollen",
+                "wollen",
+                "mögen",
+                "möchten"
+              ],
+              [
+                "ihr",
+                "könnt",
+                "müsst",
+                "dürft",
+                "sollt",
+                "wollt",
+                "mögt",
+                "möchtet"
+              ],
+              [
+                "sie/Sie",
+                "können",
+                "müssen",
+                "dürfen",
+                "sollen",
+                "wollen",
+                "mögen",
+                "möchten"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "MODAL",
+            "+",
+            "… centro …",
+            "+",
+            "INFINITIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Los modales",
+            "words": [
+              "können",
+              "müssen",
+              "dürfen",
+              "sollen",
+              "wollen",
+              "mögen",
+              "möchten"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El modal cambia de vocal en singular (<i>können → kann</i>, <i>dürfen → darf</i>, <i>wollen → will</i>), salvo <i>sollen</i>. Y nunca lleva <i>zu</i> ante el infinitivo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "12.2",
+              "label": "können vs. dürfen"
+            },
+            {
+              "idx": "12.3",
+              "label": "müssen, sollen, wollen…"
+            },
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            },
+            {
+              "idx": "19.6",
+              "label": "Tabla de modales"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -364,6 +556,137 @@
       "title": "können vs. dürfen: dos «poder» distintos",
       "level": "A2",
       "rule": "<b>können</b> = capacidad o posibilidad («sé», «puedo físicamente»); <b>dürfen</b> = <b>permiso</b> («me está permitido»). <i>Hier <b>kann</b> man parken</i> = hay sitio; <i>Hier <b>darf</b> man parken</i> = está permitido. En preguntas de cortesía, <i>Darf ich…?</i> es más formal que <i>Kann ich…?</i>",
+      "lesson": [
+        {
+          "def": "El español «poder» se reparte en dos: <b>können</b> = capacidad o posibilidad («ser capaz», «se puede»), y <b>dürfen</b> = <b>permiso</b> («tener permiso», «estar permitido»)."
+        },
+        {
+          "scene": {
+            "title": "En el museo",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Darf</span> <span class=\"r-nom\">man</span> hier <span class=\"r-verb\">fotografieren</span>?",
+                "es": "¿Se puede hacer fotos aquí?"
+              },
+              {
+                "de": "Nein, hier <span class=\"r-verb\">dürfen</span> <span class=\"r-nom\">Sie</span> leider nicht <span class=\"r-verb\">fotografieren</span>.",
+                "es": "No, aquí por desgracia no puede hacer fotos."
+              },
+              {
+                "de": "<span class=\"r-verb\">Kann</span> <span class=\"r-nom\">ich</span> meine Jacke irgendwo <span class=\"r-verb\">lassen</span>?",
+                "es": "¿Puedo dejar mi chaqueta en algún sitio?"
+              },
+              {
+                "de": "Ja, an der Garderobe. Dort <span class=\"r-verb\">können</span> <span class=\"r-nom\">Sie</span> auch Tickets <span class=\"r-verb\">kaufen</span>.",
+                "es": "Sí, en el guardarropa. Allí también puede comprar entradas."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "können: capacidad",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kann</span> schwimmen.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">kann</span> drei Sprachen."
+              ],
+              "gloss": "«Saber hacer algo» también es <i>können</i>."
+            },
+            {
+              "title": "können: posibilidad",
+              "ex": [
+                "Hier <span class=\"r-verb\">kann</span> <span class=\"r-nom\">man</span> gut <span class=\"r-verb\">essen</span>.",
+                "Morgen <span class=\"r-verb\">kann</span> <span class=\"r-nom\">es</span> <span class=\"r-verb\">regnen</span>."
+              ]
+            },
+            {
+              "title": "dürfen: permiso o prohibición",
+              "ex": [
+                "<span class=\"r-nom\">Kinder</span> <span class=\"r-verb\">dürfen</span> hier nicht <span class=\"r-verb\">spielen</span>.",
+                "<span class=\"r-verb\">Darf</span> <span class=\"r-nom\">ich</span> <span class=\"r-verb\">reinkommen</span>?"
+              ],
+              "gloss": "<i>nicht dürfen</i> = estar prohibido."
+            },
+            {
+              "title": "Pedir educadamente",
+              "ex": [
+                "<span class=\"r-verb\">Darf</span> <span class=\"r-nom\">ich</span> Sie etwas <span class=\"r-verb\">fragen</span>?",
+                "<span class=\"r-verb\">Könnten</span> <span class=\"r-nom\">Sie</span> mir <span class=\"r-verb\">helfen</span>?"
+              ],
+              "gloss": "<i>darf ich…?</i> pide permiso; <i>könnten Sie…?</i> pide un favor."
+            }
+          ]
+        },
+        {
+          "h": "La forma: ¿qué tipo de «poder»?"
+        },
+        {
+          "table": {
+            "head": [
+              "significado",
+              "verbo",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "soy capaz / sé",
+                "<b>können</b>",
+                "Ich kann Gitarre spielen."
+              ],
+              [
+                "es posible",
+                "<b>können</b>",
+                "Das kann sein."
+              ],
+              [
+                "tengo permiso",
+                "<b>dürfen</b>",
+                "Ich darf heute länger bleiben."
+              ],
+              [
+                "está prohibido",
+                "<b>nicht dürfen</b>",
+                "Hier darf man nicht rauchen."
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Indican permiso",
+            "words": [
+              "erlaubt",
+              "verboten",
+              "darf man…?",
+              "Ist es okay, wenn…?"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Al pedir permiso en contextos formales, <i>Darf ich…?</i> es más correcto que <i>Kann ich…?</i>. Y para «saber + infinitivo» no uses <i>wissen</i>: <s>Ich weiß schwimmen</s> → <i>Ich <b>kann</b> schwimmen</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "12.1",
+              "label": "La mecánica"
+            },
+            {
+              "idx": "12.4",
+              "label": "nicht müssen ≠ nicht dürfen"
+            },
+            {
+              "idx": "13.4",
+              "label": "Cortesía con Konjunktiv II"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -648,6 +971,144 @@
       "title": "müssen vs. sollen · wollen vs. möchten vs. mögen",
       "level": "A2",
       "rule": "<b>müssen</b> = obligación propia o necesidad; <b>sollen</b> = encargo o consejo <b>de otra persona</b> (<i>Der Arzt sagt, ich <b>soll</b> mehr schlafen</i>). <b>wollen</b> = querer firme; <b>möchten</b> = querría, más cortés (es el Konjunktiv de mögen convertido en modal); <b>mögen</b> = gustar, casi siempre con sustantivo: <i>Ich <b>mag</b> Kaffee</i>.",
+      "lesson": [
+        {
+          "def": "<b>müssen</b> = obligación o necesidad (propia o de las circunstancias); <b>sollen</b> = obligación que viene de <b>otra persona</b> o una norma. <b>wollen</b> = voluntad firme; <b>möchten</b> = deseo educado; <b>mögen</b> = gustar."
+        },
+        {
+          "scene": {
+            "title": "En el médico",
+            "lines": [
+              {
+                "de": "Was <span class=\"r-verb\">soll</span> <span class=\"r-nom\">ich</span> <span class=\"r-verb\">machen</span>, Frau Doktor?",
+                "es": "¿Qué debo hacer, doctora?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">sollen</span> viel <span class=\"r-verb\">trinken</span> und <span class=\"r-verb\">müssen</span> im Bett <span class=\"r-verb\">bleiben</span>.",
+                "es": "Tiene que beber mucho y quedarse en cama."
+              },
+              {
+                "de": "Aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">will</span> morgen zum Konzert!",
+                "es": "¡Pero quiero ir mañana al concierto!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">verstehe</span>, aber <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">wollen</span> doch auch gesund <span class=\"r-verb\">werden</span>, oder?",
+                "es": "Lo entiendo, pero también quiere ponerse bien, ¿no?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "müssen: es necesario",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> jeden Tag um sechs <span class=\"r-verb\">aufstehen</span>."
+              ],
+              "gloss": "Por la situación o por decisión propia."
+            },
+            {
+              "title": "sollen: me lo dicen otros",
+              "ex": [
+                "<span class=\"r-nom\">Der Arzt</span> <span class=\"r-verb\">sagt</span>, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">soll</span> weniger <span class=\"r-verb\">arbeiten</span>.",
+                "<span class=\"r-verb\">Soll</span> <span class=\"r-nom\">ich</span> das Fenster <span class=\"r-verb\">aufmachen</span>?"
+              ],
+              "gloss": "También para ofrecerse: «¿abro la ventana?»."
+            },
+            {
+              "title": "wollen frente a möchten",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">will</span> das jetzt!",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">möchte</span> einen Kaffee, bitte."
+              ],
+              "gloss": "<i>wollen</i> suena directo; <i>möchten</i>, cortés."
+            },
+            {
+              "title": "mögen: gustar",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">mag</span> Schokolade.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">mag</span> meine Kollegen."
+              ],
+              "gloss": "Normalmente con sustantivo, no con infinitivo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: matices de obligación y deseo"
+        },
+        {
+          "table": {
+            "head": [
+              "verbo",
+              "idea",
+              "español"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "müssen",
+                "necesidad",
+                "tener que"
+              ],
+              [
+                "sollen",
+                "encargo, consejo, norma",
+                "deber (según otro)"
+              ],
+              [
+                "wollen",
+                "voluntad",
+                "querer (firme)"
+              ],
+              [
+                "möchten",
+                "deseo cortés",
+                "querría, me gustaría"
+              ],
+              [
+                "mögen",
+                "gusto",
+                "gustar"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Modales de obligación y deseo",
+            "words": [
+              "muss",
+              "soll",
+              "will",
+              "möchte",
+              "mag",
+              "sollte"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>Ich will</i> no es «voy a» (futuro): es «quiero». Y en una tienda, <i>Ich will ein Brot</i> suena brusco; usa <i>Ich möchte</i> o <i>Ich hätte gern</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "12.1",
+              "label": "La mecánica"
+            },
+            {
+              "idx": "12.4",
+              "label": "nicht müssen ≠ nicht dürfen"
+            },
+            {
+              "idx": "13.4",
+              "label": "sollte: consejos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -941,6 +1402,122 @@
       "title": "La trampa: nicht müssen ≠ nicht dürfen",
       "level": "B1",
       "rule": "<b>nicht müssen</b> = <b>no hace falta</b> (ausencia de obligación): <i>Du <b>musst nicht</b> kommen</i> = no hace falta que vengas. <b>nicht dürfen</b> = <b>prohibido</b>: <i>Du <b>darfst nicht</b> kommen</i> = no puedes venir. Si vienes del inglés, ojo: «must not» (prohibido) se dice <b>nicht dürfen</b>, no ~~nicht müssen~~.",
+      "lesson": [
+        {
+          "def": "La negación cambia el sentido: <b>nicht müssen</b> = <b>no hace falta</b> («no tienes que»); <b>nicht dürfen</b> = <b>está prohibido</b> («no debes, no puedes»)."
+        },
+        {
+          "scene": {
+            "title": "Normas de la casa",
+            "lines": [
+              {
+                "de": "Hier <span class=\"r-verb\">darfst</span> <span class=\"r-nom\">du</span> nicht <span class=\"r-verb\">rauchen</span>.",
+                "es": "Aquí no puedes fumar."
+              },
+              {
+                "de": "Aber <span class=\"r-nom\">du</span> <span class=\"r-verb\">musst</span> nicht die Schuhe <span class=\"r-verb\">ausziehen</span>.",
+                "es": "Pero no hace falta que te quites los zapatos."
+              },
+              {
+                "de": "<span class=\"r-verb\">Muss</span> <span class=\"r-nom\">ich</span> morgen früh <span class=\"r-verb\">aufstehen</span>?",
+                "es": "¿Tengo que levantarme temprano mañana?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">du</span> <span class=\"r-verb\">musst</span> nicht. <span class=\"r-nom\">Du</span> <span class=\"r-verb\">brauchst</span> erst um zehn da zu <span class=\"r-verb\">sein</span>.",
+                "es": "No, no hace falta. No tienes que estar hasta las diez."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "nicht müssen: no es necesario",
+              "ex": [
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">musst</span> nicht <span class=\"r-verb\">kommen</span>."
+              ],
+              "gloss": "Puedes, pero no es obligatorio."
+            },
+            {
+              "title": "nicht dürfen: prohibido",
+              "ex": [
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">darfst</span> nicht <span class=\"r-verb\">kommen</span>."
+              ],
+              "gloss": "No está permitido."
+            },
+            {
+              "title": "nicht brauchen zu: alternativa a nicht müssen",
+              "ex": [
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">brauchst</span> nicht zu <span class=\"r-verb\">kommen</span>."
+              ],
+              "gloss": "Muy frecuente al hablar; con <i>zu</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: la trampa del «no tener que»"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "afirmativo",
+              "negativo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "müssen",
+                "Ich muss arbeiten. (tengo que)",
+                "Ich muss nicht arbeiten. (no hace falta)"
+              ],
+              [
+                "dürfen",
+                "Ich darf hier parken. (puedo)",
+                "Ich darf hier nicht parken. (está prohibido)"
+              ],
+              [
+                "brauchen",
+                "—",
+                "Ich brauche nicht zu arbeiten. (no hace falta)"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Prohibición",
+            "words": [
+              "darf nicht",
+              "verboten",
+              "nicht erlaubt",
+              "kein Zutritt"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El inglés «must not» y el español «no debes» se parecen a <i>nicht müssen</i>, pero significan prohibición: «no debes fumar» → <i>Du <b>darfst</b> nicht rauchen</i>. <i>Du musst nicht rauchen</i> significa «no hace falta que fumes»."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "12.2",
+              "label": "können vs. dürfen"
+            },
+            {
+              "idx": "12.3",
+              "label": "müssen vs. sollen"
+            },
+            {
+              "idx": "7.3",
+              "label": "Dónde va nicht"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "exception",

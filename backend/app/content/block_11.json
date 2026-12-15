@@ -26,6 +26,169 @@
       "title": "Trennbare Verben: el prefijo vuela al final",
       "level": "A2",
       "rule": "Prefijos separables típicos: <b>ab-, an-, auf-, aus-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-</b>. En presente y Präteritum, la raíz se conjuga en posición 2 y el prefijo cierra la frase: <i>aufstehen → Ich <b>stehe</b> um 7 <b>auf</b></i>. En el infinitivo (con modales) van juntos: <i>Ich muss früh <b>aufstehen</b></i>.",
+      "lesson": [
+        {
+          "def": "Los <b>verbos separables</b> (Trennbare Verben) tienen un prefijo con acento (<i>án-, áuf-, éin-, mít-, zurück-</i>…) que, en la oración principal, <b>se separa y va al final</b>: <i>anrufen → Ich <b>rufe</b> dich <b>an</b></i>."
+        },
+        {
+          "scene": {
+            "title": "La rutina de la mañana",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">stehe</span> um sechs Uhr <span class=\"r-sep\">auf</span>.",
+                "es": "Me levanto a las seis."
+              },
+              {
+                "de": "Dann <span class=\"r-verb\">räume</span> <span class=\"r-nom\">ich</span> die Küche <span class=\"r-sep\">auf</span> und <span class=\"r-verb\">kaufe</span> beim Bäcker <span class=\"r-sep\">ein</span>.",
+                "es": "Luego recojo la cocina y compro en la panadería."
+              },
+              {
+                "de": "Um acht <span class=\"r-verb\">fängt</span> <span class=\"r-nom\">meine Arbeit</span> <span class=\"r-sep\">an</span>.",
+                "es": "A las ocho empieza mi trabajo."
+              },
+              {
+                "de": "<span class=\"r-verb\">Kommst</span> <span class=\"r-nom\">du</span> heute Abend <span class=\"r-sep\">mit</span>? <span class=\"r-nom\">Wir</span> <span class=\"r-verb\">gehen</span> <span class=\"r-sep\">aus</span>.",
+                "es": "¿Te vienes esta noche? Salimos."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Principal: el prefijo, al final",
+              "ex": [
+                "<span class=\"r-nom\">Der Film</span> <span class=\"r-verb\">fängt</span> um acht <span class=\"r-sep\">an</span>."
+              ]
+            },
+            {
+              "title": "Imperativo: también separado",
+              "ex": [
+                "<span class=\"r-verb\">Mach</span> bitte das Fenster <span class=\"r-sep\">zu</span>!",
+                "<span class=\"r-verb\">Hören</span> <span class=\"r-nom\">Sie</span> gut <span class=\"r-sep\">zu</span>!"
+              ]
+            },
+            {
+              "title": "Con modal: el verbo entero al final",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> morgen früh <span class=\"r-verb\">aufstehen</span>."
+              ],
+              "gloss": "Si el verbo va en infinitivo, el prefijo vuelve a pegarse."
+            },
+            {
+              "title": "El prefijo cambia el significado",
+              "ex": [
+                "kommen → ankommen (llegar), mitkommen (acompañar), zurückkommen (volver)"
+              ],
+              "gloss": "Aprende cada combinación como un verbo nuevo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los prefijos separables más frecuentes"
+        },
+        {
+          "table": {
+            "head": [
+              "prefijo",
+              "idea",
+              "ejemplos"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "an-",
+                "contacto, inicio",
+                "anrufen, anfangen, ankommen, anziehen"
+              ],
+              [
+                "auf-",
+                "hacia arriba, abrir",
+                "aufstehen, aufmachen, aufräumen, aufhören"
+              ],
+              [
+                "aus-",
+                "hacia fuera, acabar",
+                "aussteigen, ausgehen, ausschalten"
+              ],
+              [
+                "ein-",
+                "hacia dentro",
+                "einkaufen, einsteigen, einladen, einschlafen"
+              ],
+              [
+                "mit-",
+                "con, acompañar",
+                "mitkommen, mitbringen, mitnehmen"
+              ],
+              [
+                "zu-",
+                "cerrar, hacia",
+                "zumachen, zuhören, zusehen"
+              ],
+              [
+                "zurück-, weg-, fern-, vor-, nach-",
+                "dirección, orden",
+                "zurückgeben, wegfahren, fernsehen, vorstellen"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "VERBO (sin prefijo)",
+            "+",
+            "… centro …",
+            "+",
+            "PREFIJO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Separables del día a día",
+            "words": [
+              "anrufen",
+              "aufstehen",
+              "einkaufen",
+              "fernsehen",
+              "mitkommen",
+              "anfangen",
+              "aufhören",
+              "einladen",
+              "abholen",
+              "zumachen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No olvides el prefijo al final: <i>Ich stehe um sieben</i> significa «estoy de pie a las siete»; <i>Ich stehe um sieben <b>auf</b></i> es «me levanto». El prefijo no es un adorno: cambia el verbo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "11.2",
+              "label": "En Perfekt y subordinadas"
+            },
+            {
+              "idx": "11.3",
+              "label": "Inseparables"
+            },
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            },
+            {
+              "idx": "19.30",
+              "label": "Lista de separables"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -364,6 +527,150 @@
       "title": "Separables en Perfekt, con zu y en subordinadas",
       "level": "B1",
       "rule": "Tres contextos donde el separable se recompone: <b>Perfekt</b>: el <i>-ge-</i> se inserta <b>entre</b> prefijo y raíz: <i>auf<b>ge</b>standen, ein<b>ge</b>kauft</i>. <b>Con zu</b>: el <i>zu</i> también va en medio: <i>auf<b>zu</b>stehen</i>. <b>En subordinadas</b>: el verbo entero, junto, al final: <i>…weil ich früh <b>aufstehe</b></i>.",
+      "lesson": [
+        {
+          "def": "En <b>Perfekt</b> el <i>ge-</i> va <b>entre</b> el prefijo y la raíz (<i>an<b>ge</b>rufen</i>); con <b>zu</b>, lo mismo (<i>an<b>zu</b>rufen</i>); y en la <b>subordinada</b> el verbo vuelve a ir <b>junto</b> al final (<i>weil er <b>anruft</b></i>)."
+        },
+        {
+          "scene": {
+            "title": "¿Has llamado ya?",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> den Techniker schon <span class=\"r-verb\">angerufen</span>?",
+                "es": "¿Has llamado ya al técnico?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">habe</span> vergessen, ihn <span class=\"r-verb\">anzurufen</span>.",
+                "es": "No, se me ha olvidado llamarlo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">glaube</span>, dass <span class=\"r-nom\">er</span> morgen <span class=\"r-verb\">vorbeikommt</span>.",
+                "es": "Creo que pasa mañana."
+              },
+              {
+                "de": "Gut, dann <span class=\"r-verb\">räume</span> <span class=\"r-nom\">ich</span> heute noch <span class=\"r-sep\">auf</span>.",
+                "es": "Bien, entonces hoy recojo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Perfekt: prefijo + ge + participio",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> um sieben <span class=\"r-verb\">aufgestanden</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> <span class=\"r-verb\">eingekauft</span>."
+              ],
+              "gloss": "Se escribe todo junto."
+            },
+            {
+              "title": "zu + infinitivo: prefijo + zu + verbo",
+              "ex": [
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">ist</span> schwer, früh <span class=\"r-verb\">aufzustehen</span>.",
+                "…, um Brot <span class=\"r-verb\">einzukaufen</span>."
+              ],
+              "gloss": "Una sola palabra."
+            },
+            {
+              "title": "Subordinada: junto y al final",
+              "ex": [
+                "…, weil <span class=\"r-nom\">der Zug</span> um neun <span class=\"r-verb\">ankommt</span>.",
+                "…, wenn <span class=\"r-nom\">du</span> <span class=\"r-verb\">mitkommst</span>."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: un verbo, cuatro posiciones"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "anrufen",
+              "aufstehen",
+              "einkaufen"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "principal",
+                "Ich <b>rufe</b> dich <b>an</b>.",
+                "Ich <b>stehe</b> früh <b>auf</b>.",
+                "Ich <b>kaufe</b> heute <b>ein</b>."
+              ],
+              [
+                "Perfekt",
+                "Ich habe <b>angerufen</b>.",
+                "Ich bin <b>aufgestanden</b>.",
+                "Ich habe <b>eingekauft</b>."
+              ],
+              [
+                "zu + inf.",
+                "…, dich <b>anzurufen</b>.",
+                "…, früh <b>aufzustehen</b>.",
+                "…, <b>einzukaufen</b>."
+              ],
+              [
+                "subordinada",
+                "…, weil ich dich <b>anrufe</b>.",
+                "…, weil ich früh <b>aufstehe</b>.",
+                "…, weil ich <b>einkaufe</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "PREFIJO",
+            "+",
+            "ge / zu",
+            "+",
+            "RAÍZ"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Partizip II de separables",
+            "words": [
+              "angerufen",
+              "aufgestanden",
+              "eingekauft",
+              "mitgebracht",
+              "ferngesehen",
+              "angefangen",
+              "abgeholt"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Nunca <s>geanrufen</s> ni <s>zu anrufen</s>: el <i>ge-</i> y el <i>zu</i> van <b>dentro</b> del verbo. Y en subordinada no separes: <s>weil er an ruft</s> / <s>weil er ruft an</s> → <i>weil er <b>anruft</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "11.1",
+              "label": "Separables"
+            },
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            },
+            {
+              "idx": "9.3",
+              "label": "um … zu"
+            },
+            {
+              "idx": "9.4",
+              "label": "Clúster de verbos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -648,6 +955,172 @@
       "title": "Untrennbare: be-, ver-, er-… nunca se separan",
       "level": "B1",
       "rule": "Los prefijos <b>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</b> son inseparables y <b>átonos</b>: <i>Ich <b>besuche</b> dich</i> (nunca ~~suche…be~~). Consecuencia clave: su Partizip II va <b>sin ge-</b>: <i>besucht, verstanden, erklärt, empfohlen</i>.",
+      "lesson": [
+        {
+          "def": "Los <b>prefijos inseparables</b> (<i>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</i>) no llevan acento, <b>nunca se separan</b> y su Partizip II <b>no lleva ge-</b>: <i>besuchen → besucht</i>."
+        },
+        {
+          "scene": {
+            "title": "Una visita",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">besuche</span> morgen meine Großeltern.",
+                "es": "Mañana visito a mis abuelos."
+              },
+              {
+                "de": "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">erzählen</span> immer Geschichten von früher.",
+                "es": "Siempre cuentan historias de antes."
+              },
+              {
+                "de": "Letztes Mal <span class=\"r-verb\">hat</span> <span class=\"r-nom\">mein Opa</span> <span class=\"r-verb\">vergessen</span>, wie alt <span class=\"r-nom\">er</span> <span class=\"r-verb\">ist</span>!",
+                "es": "¡La última vez mi abuelo olvidó cuántos años tiene!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">verstehe</span> das, <span class=\"r-nom\">er</span> <span class=\"r-verb\">ist</span> 94.",
+                "es": "Lo entiendo, tiene 94."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Siempre juntos",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">verstehe</span> dich.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">bezahlt</span> die Rechnung."
+              ],
+              "gloss": "El prefijo no se mueve nunca."
+            },
+            {
+              "title": "Perfekt sin ge-",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> das Buch <span class=\"r-verb\">bekommen</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> viel <span class=\"r-verb\">erlebt</span>."
+              ],
+              "gloss": "<s>gebekommen</s> → <i>bekommen</i>."
+            },
+            {
+              "title": "Significado del prefijo",
+              "ex": [
+                "be-: hace transitivo (antworten auf → beantworten)",
+                "ver-: error, cambio (sich verlaufen = perderse)",
+                "zer-: destrucción (zerbrechen = romperse en pedazos)"
+              ],
+              "gloss": "Son pistas, no reglas fijas."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los ocho prefijos inseparables"
+        },
+        {
+          "table": {
+            "head": [
+              "prefijo",
+              "ejemplos",
+              "Partizip II"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "be-",
+                "besuchen, bekommen, bezahlen",
+                "besucht, bekommen, bezahlt"
+              ],
+              [
+                "emp-",
+                "empfehlen, empfangen",
+                "empfohlen, empfangen"
+              ],
+              [
+                "ent-",
+                "entscheiden, entdecken",
+                "entschieden, entdeckt"
+              ],
+              [
+                "er-",
+                "erzählen, erklären, erleben",
+                "erzählt, erklärt, erlebt"
+              ],
+              [
+                "ge-",
+                "gehören, gefallen, gewinnen",
+                "gehört, gefallen, gewonnen"
+              ],
+              [
+                "miss-",
+                "missverstehen",
+                "missverstanden"
+              ],
+              [
+                "ver-",
+                "verstehen, vergessen, verkaufen",
+                "verstanden, vergessen, verkauft"
+              ],
+              [
+                "zer-",
+                "zerstören, zerbrechen",
+                "zerstört, zerbrochen"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "be / ent / er / ver …",
+            "+",
+            "RAÍZ",
+            "→",
+            "PARTIZIP sin ge-"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Inseparables frecuentes",
+            "words": [
+              "bekommen",
+              "besuchen",
+              "bezahlen",
+              "erklären",
+              "erzählen",
+              "verstehen",
+              "vergessen",
+              "verkaufen",
+              "gefallen",
+              "empfehlen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>bekommen</i> es un falso amigo: significa <b>recibir</b>, no «convertirse» (eso es <i>werden</i>): <i>Ich <b>bekomme</b> ein Geschenk</i> = recibo un regalo."
+          }
+        },
+        {
+          "tip": {
+            "kind": "truco",
+            "html": "Regla de pronunciación: si el acento cae en el <b>prefijo</b>, es separable (<i>ÁNrufen</i>); si cae en la <b>raíz</b>, inseparable (<i>verSTEHen</i>)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "11.1",
+              "label": "Separables"
+            },
+            {
+              "idx": "11.4",
+              "label": "Ambivalentes"
+            },
+            {
+              "idx": "10.2",
+              "label": "Partizip II"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -1000,6 +1473,139 @@
       "title": "Los ambivalentes: um-, über-, unter-, durch-",
       "level": "B2",
       "rule": "Cuatro prefijos van por libre: <b>um-, über-, unter-, durch-</b> (también <i>wieder-, voll-</i>) pueden ser separables o inseparables <b>según el significado</b>. Regla del acento: significado <b>literal/físico</b> → acentuado y separable (<i>ÚMziehen</i>: mudarse); significado <b>figurado</b> → átono e inseparable (<i>übersÉTZEN</i>: traducir).",
+      "lesson": [
+        {
+          "def": "Cuatro prefijos —<b>durch-, über-, um-, unter-</b>— pueden ser <b>separables o inseparables</b>. Normalmente el separable tiene sentido <b>literal</b> (espacial) y el inseparable sentido <b>figurado</b>. El acento lo indica."
+        },
+        {
+          "scene": {
+            "title": "Al volante",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Der Fahrer</span> <span class=\"r-verb\">fährt</span> den Baum fast <span class=\"r-sep\">um</span>.",
+                "es": "El conductor casi atropella el árbol (lo tumba)."
+              },
+              {
+                "de": "Zum Glück <span class=\"r-verb\">umfährt</span> <span class=\"r-nom\">er</span> ihn im letzten Moment.",
+                "es": "Por suerte lo esquiva en el último momento."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">übersetze</span> dir, was <span class=\"r-nom\">der Polizist</span> <span class=\"r-verb\">sagt</span>.",
+                "es": "Te traduzco lo que dice el policía."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">setzen</span> gleich mit der Fähre <span class=\"r-sep\">über</span>.",
+                "es": "Enseguida cruzamos en el ferry."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Separable: literal, acento en el prefijo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">ziehe</span> mich <span class=\"r-sep\">um</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> nach Berlin <span class=\"r-verb\">umgezogen</span>."
+              ],
+              "gloss": "<i>ÚMziehen</i> = cambiarse de ropa, mudarse."
+            },
+            {
+              "title": "Inseparable: figurado, acento en la raíz",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">übersetze</span> den Text.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">hat</span> das Problem <span class=\"r-verb\">unterschätzt</span>."
+              ],
+              "gloss": "<i>überSÉTZen</i> = traducir; <i>unterSCHÄTZen</i> = subestimar."
+            },
+            {
+              "title": "El mismo verbo, dos sentidos",
+              "ex": [
+                "<span class=\"r-nom\">Der Fährmann</span> <span class=\"r-verb\">setzt</span> uns <span class=\"r-sep\">über</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">übersetze</span> den Brief."
+              ],
+              "gloss": "<i>ÜBERsetzen</i> = cruzar al otro lado; <i>überSETZen</i> = traducir."
+            }
+          ]
+        },
+        {
+          "h": "La forma: dos verbos con el mismo prefijo"
+        },
+        {
+          "table": {
+            "head": [
+              "prefijo",
+              "separable (literal)",
+              "inseparable (figurado)"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "über-",
+                "<b>ÜBER</b>setzen (cruzar) → übergesetzt",
+                "über<b>SETZ</b>en (traducir) → übersetzt"
+              ],
+              [
+                "um-",
+                "<b>UM</b>fahren (atropellar) → umgefahren",
+                "um<b>FAHR</b>en (rodear) → umfahren"
+              ],
+              [
+                "unter-",
+                "<b>UNTER</b>gehen (hundirse) → untergegangen",
+                "unter<b>RICHT</b>en (enseñar) → unterrichtet"
+              ],
+              [
+                "durch-",
+                "<b>DURCH</b>lesen (leer entero) → durchgelesen",
+                "durch<b>SUCH</b>en (registrar) → durchsucht"
+              ],
+              [
+                "wieder-",
+                "<b>WIEDER</b>holen (ir a buscar otra vez)",
+                "wieder<b>HOL</b>en (repetir) → wiederholt"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Inseparables frecuentes con estos prefijos",
+            "words": [
+              "übersetzen",
+              "überraschen",
+              "übernachten",
+              "unterrichten",
+              "unterschreiben",
+              "umarmen",
+              "wiederholen",
+              "durchsuchen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Los más usados son inseparables: <i>übernachten, überraschen, unterschreiben, wiederholen, umarmen</i>. Error típico: <s>Ich habe den Satz wiedergeholt</s> → <i>Ich habe den Satz <b>wiederholt</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "11.1",
+              "label": "Separables"
+            },
+            {
+              "idx": "11.3",
+              "label": "Inseparables"
+            },
+            {
+              "idx": "18.4",
+              "label": "El acento de palabra"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "exception",

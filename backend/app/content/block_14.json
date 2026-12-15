@@ -26,6 +26,150 @@
       "title": "ADUSO: los cinco de la posición cero",
       "level": "A2",
       "rule": "<b>aber, denn, und, sondern, oder</b> (mnemotecnia: <b>ADUSO</b>) unen frases <b>sin tocar el orden</b>: ocupan la «posición 0» y después sigue una frase normal con su V2: <i>Ich bleibe hier, <b>denn</b> ich <b>bin</b> müde</i>.",
+      "lesson": [
+        {
+          "def": "Cinco conectores unen dos oraciones principales <b>sin cambiar el orden</b>: <b>aber, denn, und, sondern, oder</b> (<b>ADUSO</b>). Ocupan la <b>posición 0</b>: después viene una frase normal con el verbo en 2."
+        },
+        {
+          "scene": {
+            "title": "Planes de vacaciones",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">möchte</span> ans Meer, aber <span class=\"r-nom\">mein Mann</span> <span class=\"r-verb\">will</span> in die Berge.",
+                "es": "Yo quiero ir al mar, pero mi marido quiere ir a la montaña."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fahren</span> nach Tirol, denn dort <span class=\"r-verb\">gibt</span> <span class=\"r-nom\">es</span> beides.",
+                "es": "Vamos al Tirol, porque allí hay las dos cosas."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">wandern</span> am Vormittag und <span class=\"r-verb\">baden</span> am Nachmittag im See.",
+                "es": "Caminamos por la mañana y nos bañamos por la tarde en el lago."
+              },
+              {
+                "de": "<span class=\"r-verb\">Fahrt</span> <span class=\"r-nom\">ihr</span> mit dem Auto oder <span class=\"r-verb\">nehmt</span> <span class=\"r-nom\">ihr</span> den Zug?",
+                "es": "¿Vais en coche o cogéis el tren?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "und, oder: sumar y elegir",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">koche</span> und <span class=\"r-nom\">du</span> <span class=\"r-verb\">spülst</span>."
+              ],
+              "gloss": "Si el sujeto es el mismo, se puede omitir: <i>Ich koche und spüle</i>."
+            },
+            {
+              "title": "aber: contraste",
+              "ex": [
+                "<span class=\"r-nom\">Das Hotel</span> <span class=\"r-verb\">ist</span> teuer, aber <span class=\"r-nom\">es</span> <span class=\"r-verb\">ist</span> sehr schön."
+              ]
+            },
+            {
+              "title": "denn: causa en orden normal",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bleibe</span> zu Hause, denn <span class=\"r-nom\">ich</span> <span class=\"r-verb\">bin</span> krank."
+              ],
+              "gloss": "Igual que <i>weil</i>, pero sin mandar el verbo al final. Va siempre en la segunda frase."
+            },
+            {
+              "title": "sondern: corrección tras negación",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">kommt</span> nicht heute, sondern morgen."
+              ],
+              "gloss": "→ 14.2."
+            }
+          ]
+        },
+        {
+          "h": "La forma: posición 0"
+        },
+        {
+          "table": {
+            "head": [
+              "oración 1",
+              "pos. 0",
+              "pos. 1",
+              "pos. 2 (verbo)",
+              "resto"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Ich bin müde,",
+                "<b>aber</b>",
+                "ich",
+                "<b>arbeite</b>",
+                "weiter."
+              ],
+              [
+                "Ich bin müde,",
+                "<b>denn</b>",
+                "ich",
+                "<b>habe</b>",
+                "schlecht geschlafen."
+              ],
+              [
+                "Ich bin müde,",
+                "<b>und</b>",
+                "morgen",
+                "<b>muss</b>",
+                "ich früh aufstehen."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ORACIÓN 1",
+            "+",
+            ", ADUSO",
+            "+",
+            "ORACIÓN 2 normal (verbo en 2)"
+          ]
+        },
+        {
+          "signals": {
+            "title": "ADUSO",
+            "words": [
+              "aber",
+              "denn",
+              "und",
+              "sondern",
+              "oder"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Ante <i>aber, denn, sondern</i> va <b>coma</b>; ante <i>und</i> y <i>oder</i>, normalmente no. Y no confundas <b>denn</b> con <b>dann</b> (luego), que sí invierte: <i>Dann <b>gehe</b> ich</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.2",
+              "label": "aber vs. sondern"
+            },
+            {
+              "idx": "14.3",
+              "label": "Conectores que invierten"
+            },
+            {
+              "idx": "9.1",
+              "label": "weil (verbo al final)"
+            },
+            {
+              "idx": "8.1",
+              "label": "V2"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -345,6 +489,118 @@
       "title": "aber vs. sondern",
       "level": "A2",
       "rule": "Ambos se traducen «pero/sino». <b>sondern</b> se usa <b>solo</b> tras una <b>negación</b>, para corregirla: <i>nicht A, <b>sondern</b> B</i> (no A, sino B). <b>aber</b> contrasta sin corregir: <i>klein, <b>aber</b> gemütlich</i>. Si en español dirías «sino», en alemán es <i>sondern</i>.",
+      "lesson": [
+        {
+          "def": "<b>aber</b> = «pero»: añade un contraste. <b>sondern</b> = «sino»: <b>corrige</b> algo negado antes con <i>nicht</i> o <i>kein</i>. Si no hay negación previa, nunca es <i>sondern</i>."
+        },
+        {
+          "scene": {
+            "title": "Malentendidos",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Bist</span> <span class=\"r-nom\">du</span> Deutscher? — Nein, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">bin</span> kein Deutscher, sondern Österreicher.",
+                "es": "¿Eres alemán? — No, no soy alemán, sino austriaco."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">spreche</span> Deutsch, aber mit Akzent.",
+                "es": "Hablo alemán, pero con acento."
+              },
+              {
+                "de": "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> nicht schlimm, sondern sympathisch!",
+                "es": "¡Eso no es malo, sino simpático!"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "aber: «pero», con o sin negación",
+              "ex": [
+                "<span class=\"r-nom\">Der Film</span> <span class=\"r-verb\">war</span> lang, aber gut.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> keine Zeit, aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">komme</span> trotzdem."
+              ]
+            },
+            {
+              "title": "sondern: «sino», tras nicht/kein",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trinke</span> keinen Kaffee, sondern Tee.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fahren</span> nicht mit dem Bus, sondern mit dem Rad."
+              ],
+              "gloss": "La primera parte es falsa; la segunda, la correcta."
+            },
+            {
+              "title": "nicht nur … sondern auch",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">spricht</span> nicht nur Deutsch, sondern auch Japanisch."
+              ],
+              "gloss": "«No solo…, sino también…»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: ¿contraste o corrección?"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "aber",
+              "sondern"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "significado",
+                "pero",
+                "sino"
+              ],
+              [
+                "primera parte",
+                "afirmativa o negativa",
+                "siempre negada (nicht / kein)"
+              ],
+              [
+                "ejemplo",
+                "Es ist nicht teuer, aber gut.",
+                "Es ist nicht teuer, sondern billig."
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Pistas de sondern",
+            "words": [
+              "nicht …, sondern",
+              "kein …, sondern",
+              "nicht nur …, sondern auch"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Truco: si en español puedes decir «<b>sino</b>», es <i>sondern</i>; si dices «pero», es <i>aber</i>. <s>Ich bin nicht Spanier, aber Mexikaner</s> → <i>…, <b>sondern</b> Mexikaner</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.1",
+              "label": "ADUSO"
+            },
+            {
+              "idx": "7.3",
+              "label": "Dónde va nicht"
+            },
+            {
+              "idx": "25.5",
+              "label": "Conectores de dos partes"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -629,6 +885,147 @@
       "title": "deshalb, trotzdem, dann: conectores que invierten",
       "level": "B1",
       "rule": "Los <b>adverbios conectores</b> — <b>deshalb/deswegen</b> (por eso), <b>trotzdem</b> (a pesar de ello), <b>dann</b> (entonces), <b>danach</b> (después), <b>außerdem</b> (además), <b>sonst</b> (si no) — <b>ocupan la posición 1</b> de su frase, así que el verbo va justo después y el sujeto detrás: <i>Ich war müde, <b>deshalb bin ich</b> früh ins Bett gegangen</i>.",
+      "lesson": [
+        {
+          "def": "Algunos conectores son <b>adverbios</b>: ocupan la <b>posición 1</b> y obligan a <b>invertir</b> (verbo y luego sujeto). Los más útiles: <b>deshalb</b> (por eso), <b>trotzdem</b> (aun así), <b>dann</b> (luego), <b>außerdem</b> (además), <b>sonst</b> (si no)."
+        },
+        {
+          "scene": {
+            "title": "Un día complicado",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">hat</span> geregnet, deshalb <span class=\"r-verb\">habe</span> <span class=\"r-nom\">ich</span> den Bus <span class=\"r-verb\">genommen</span>.",
+                "es": "Llovía, por eso cogí el autobús."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Bus</span> <span class=\"r-verb\">war</span> voll, trotzdem <span class=\"r-verb\">bin</span> <span class=\"r-nom\">ich</span> pünktlich <span class=\"r-verb\">angekommen</span>.",
+                "es": "El autobús iba lleno; aun así llegué puntual."
+              },
+              {
+                "de": "Zuerst <span class=\"r-verb\">hatte</span> <span class=\"r-nom\">ich</span> ein Meeting, dann <span class=\"r-verb\">habe</span> <span class=\"r-nom\">ich</span> <span class=\"r-verb\">gegessen</span>.",
+                "es": "Primero tuve una reunión, luego comí."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> jetzt <span class=\"r-verb\">gehen</span>, sonst <span class=\"r-verb\">verpasse</span> <span class=\"r-nom\">ich</span> den Zug.",
+                "es": "Tengo que irme ya, si no pierdo el tren."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Consecuencia: deshalb, darum, deswegen",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> krank, deshalb <span class=\"r-verb\">bleibe</span> <span class=\"r-nom\">ich</span> zu Hause."
+              ],
+              "gloss": "Lo contrario de <i>weil</i>: aquí la causa va primero."
+            },
+            {
+              "title": "Concesión: trotzdem",
+              "ex": [
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">ist</span> kalt, trotzdem <span class=\"r-verb\">gehe</span> <span class=\"r-nom\">ich</span> schwimmen."
+              ],
+              "gloss": "Pareja de <i>obwohl</i>: <i>Obwohl es kalt ist, gehe ich schwimmen</i>."
+            },
+            {
+              "title": "Secuencia: zuerst, dann, danach, zum Schluss",
+              "ex": [
+                "Zuerst <span class=\"r-verb\">dusche</span> <span class=\"r-nom\">ich</span>, dann <span class=\"r-verb\">frühstücke</span> <span class=\"r-nom\">ich</span>."
+              ]
+            },
+            {
+              "title": "Alternativa: sonst; adición: außerdem",
+              "ex": [
+                "<span class=\"r-verb\">Beeil</span> dich, sonst <span class=\"r-verb\">kommen</span> <span class=\"r-nom\">wir</span> zu spät.",
+                "<span class=\"r-nom\">Die Wohnung</span> <span class=\"r-verb\">ist</span> groß, außerdem <span class=\"r-verb\">ist</span> <span class=\"r-nom\">sie</span> billig."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: tres maneras de unir dos ideas"
+        },
+        {
+          "table": {
+            "head": [
+              "idea",
+              "ADUSO (pos. 0)",
+              "adverbio (pos. 1, invierte)",
+              "subordinante (verbo al final)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "causa",
+                "…, <b>denn</b> ich bin krank.",
+                "Ich bin krank, <b>deshalb bleibe ich</b> …",
+                "…, <b>weil</b> ich krank <b>bin</b>."
+              ],
+              [
+                "concesión",
+                "…, <b>aber</b> ich gehe.",
+                "…, <b>trotzdem gehe ich</b>.",
+                "<b>Obwohl</b> es kalt <b>ist</b>, …"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ORACIÓN 1",
+            "+",
+            ", deshalb / trotzdem",
+            "+",
+            "VERBO",
+            "+",
+            "SUJETO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Conectores que invierten",
+            "words": [
+              "deshalb",
+              "deswegen",
+              "darum",
+              "trotzdem",
+              "dann",
+              "danach",
+              "außerdem",
+              "sonst",
+              "also",
+              "zuerst"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Tras estos conectores, el sujeto va <b>detrás</b> del verbo: <s>deshalb ich bleibe</s> → <i>deshalb <b>bleibe ich</b></i>. Y <i>also</i> es «así que, o sea», no «también» (eso es <i>auch</i>)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.1",
+              "label": "ADUSO"
+            },
+            {
+              "idx": "8.2",
+              "label": "La inversión"
+            },
+            {
+              "idx": "9.3",
+              "label": "obwohl"
+            },
+            {
+              "idx": "26.5",
+              "label": "Conectores avanzados"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -952,6 +1349,156 @@
       "title": "Correlativos: entweder…oder, je…desto",
       "level": "B1",
       "rule": "Parejas fijas: <b>entweder … oder</b> (o… o), <b>weder … noch</b> (ni… ni — ¡ya niega, sin nicht!), <b>zwar … aber</b> (es cierto que… pero), <b>sowohl … als auch</b> (tanto… como), <b>je + comparativo …, desto + comparativo</b> (cuanto más…, más…): <i><b>Je</b> mehr ich übe, <b>desto</b> besser spreche ich</i>.",
+      "lesson": [
+        {
+          "def": "Los <b>conectores de dos partes</b> (Doppelkonnektoren) enlazan dos elementos paralelos: <b>entweder … oder</b> (o… o), <b>weder … noch</b> (ni… ni), <b>sowohl … als auch</b> (tanto… como), <b>zwar … aber</b> (sí…, pero) y <b>je … desto</b> (cuanto más…, más)."
+        },
+        {
+          "scene": {
+            "title": "Eligiendo curso",
+            "lines": [
+              {
+                "de": "Entweder <span class=\"r-verb\">mache</span> <span class=\"r-nom\">ich</span> einen Abendkurs oder <span class=\"r-nom\">ich</span> <span class=\"r-verb\">lerne</span> online.",
+                "es": "O hago un curso de tarde o aprendo en línea."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Abendkurs</span> <span class=\"r-verb\">ist</span> zwar teuer, aber sehr gut.",
+                "es": "El curso de tarde es caro, sí, pero muy bueno."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">hat</span> sowohl Grammatik als auch Konversation.",
+                "es": "Tiene tanto gramática como conversación."
+              },
+              {
+                "de": "Je mehr <span class=\"r-nom\">du</span> <span class=\"r-verb\">sprichst</span>, desto schneller <span class=\"r-verb\">lernst</span> <span class=\"r-nom\">du</span>.",
+                "es": "Cuanto más hablas, más rápido aprendes."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "entweder … oder: elegir",
+              "ex": [
+                "Entweder <span class=\"r-verb\">kommst</span> <span class=\"r-nom\">du</span> jetzt oder <span class=\"r-nom\">ich</span> <span class=\"r-verb\">gehe</span> allein."
+              ],
+              "gloss": "<i>entweder</i> puede invertir o no; <i>oder</i>, posición 0."
+            },
+            {
+              "title": "weder … noch: ninguno",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> weder Zeit noch Geld."
+              ],
+              "gloss": "Ya es negativo: sin <i>nicht</i> ni <i>kein</i>."
+            },
+            {
+              "title": "sowohl … als auch: los dos",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">spricht</span> sowohl Englisch als auch Französisch."
+              ]
+            },
+            {
+              "title": "je … desto: proporción",
+              "ex": [
+                "Je älter <span class=\"r-nom\">ich</span> <span class=\"r-verb\">werde</span>, desto ruhiger <span class=\"r-verb\">bin</span> <span class=\"r-nom\">ich</span>."
+              ],
+              "gloss": "<i>je</i> + comparativo + verbo al final, <i>desto</i> + comparativo + verbo + sujeto."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los cinco pares"
+        },
+        {
+          "table": {
+            "head": [
+              "conector",
+              "significado",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "entweder … oder",
+                "o … o",
+                "Entweder heute oder morgen."
+              ],
+              [
+                "weder … noch",
+                "ni … ni",
+                "Weder Fleisch noch Fisch."
+              ],
+              [
+                "sowohl … als auch",
+                "tanto … como",
+                "Sowohl Kinder als auch Erwachsene."
+              ],
+              [
+                "zwar … aber",
+                "es cierto que …, pero",
+                "Zwar klein, aber gemütlich."
+              ],
+              [
+                "je … desto",
+                "cuanto más …, más",
+                "Je früher, desto besser."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "je",
+            "+",
+            "COMPARATIVO",
+            "+",
+            "… VERBO",
+            "+",
+            ",",
+            "desto",
+            "+",
+            "COMPARATIVO",
+            "+",
+            "VERBO …"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Pares",
+            "words": [
+              "entweder … oder",
+              "weder … noch",
+              "sowohl … als auch",
+              "zwar … aber",
+              "je … desto",
+              "nicht nur … sondern auch"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Con <i>weder … noch</i> no añadas otra negación: <s>Ich habe weder keine Zeit noch kein Geld</s>. Y en <i>je … desto</i>, la primera parte lleva el verbo al <b>final</b>: <i>Je mehr ich <b>lerne</b>, desto mehr <b>weiß</b> ich</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.2",
+              "label": "nicht nur … sondern auch"
+            },
+            {
+              "idx": "6.3",
+              "label": "Comparación"
+            },
+            {
+              "idx": "25.5",
+              "label": "Conectores de dos partes (B2)"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
