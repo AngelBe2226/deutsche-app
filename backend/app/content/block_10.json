@@ -26,6 +26,191 @@
       "title": "Präsens: un presente que lo cubre casi todo",
       "level": "A1",
       "rule": "El Präsens cubre: el presente habitual, el «estoy haciendo» (no hay continuo en alemán) y — con una marca temporal — <b>el futuro</b>: <i>Morgen <b>fliege</b> ich nach Rom</i>. Además, con <b>seit</b> expresa lo que en español es «llevo + gerundio»: <i>Ich <b>wohne seit</b> 2020 hier</i> = llevo viviendo aquí desde 2020.",
+      "lesson": [
+        {
+          "def": "El <b>Präsens</b> alemán cubre mucho más que el presente español: lo que pasa ahora, lo habitual, lo que empezó en el pasado y sigue (con <i>seit</i>) y, con una expresión de tiempo, también el <b>futuro</b>."
+        },
+        {
+          "timeline": {
+            "caption": "El Präsens abarca del pasado (con seit) al futuro (con morgen)",
+            "points": [
+              {
+                "at": 0,
+                "label": "jetzt"
+              }
+            ],
+            "spans": [
+              {
+                "from": -70,
+                "to": 0,
+                "label": "seit + Präsens"
+              },
+              {
+                "from": 0,
+                "to": 75,
+                "label": "morgen + Präsens",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": {
+            "title": "Una llamada",
+            "lines": [
+              {
+                "de": "Was <span class=\"r-verb\">machst</span> <span class=\"r-nom\">du</span> gerade?",
+                "es": "¿Qué estás haciendo?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">koche</span>. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">koche</span> jeden Abend.",
+                "es": "Estoy cocinando. Cocino todas las noches."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">wohne</span> seit drei Jahren in Basel.",
+                "es": "Vivo en Basilea desde hace tres años."
+              },
+              {
+                "de": "Morgen <span class=\"r-verb\">fliege</span> <span class=\"r-nom\">ich</span> nach Madrid.",
+                "es": "Mañana vuelo a Madrid."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Ahora mismo (no hay gerundio)",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lese</span> gerade.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">telefoniert</span> im Moment."
+              ],
+              "gloss": "«Estoy leyendo» → <i>Ich lese (gerade)</i>. No existe un <s>Ich bin lesend</s>."
+            },
+            {
+              "title": "Hábitos y verdades",
+              "ex": [
+                "<span class=\"r-nom\">Wasser</span> <span class=\"r-verb\">kocht</span> bei 100 Grad.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">joggt</span> jeden Morgen."
+              ]
+            },
+            {
+              "title": "Desde el pasado hasta hoy: seit",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lerne</span> seit zwei Jahren Deutsch."
+              ],
+              "gloss": "«Llevo dos años aprendiendo» → Präsens + <i>seit</i>."
+            },
+            {
+              "title": "Futuro con expresión de tiempo",
+              "ex": [
+                "Nächste Woche <span class=\"r-verb\">beginnt</span> <span class=\"r-nom\">der Kurs</span>."
+              ],
+              "gloss": "Es la forma más normal de hablar del futuro."
+            }
+          ]
+        },
+        {
+          "h": "La forma: las terminaciones del presente"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "regular · machen",
+              "-t/-d · arbeiten",
+              "cambio de vocal · fahren",
+              "e → i · sprechen"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "mach<b>e</b>",
+                "arbeit<b>e</b>",
+                "fahr<b>e</b>",
+                "sprech<b>e</b>"
+              ],
+              [
+                "du",
+                "mach<b>st</b>",
+                "arbeit<b>est</b>",
+                "f<b>ä</b>hr<b>st</b>",
+                "spr<b>i</b>ch<b>st</b>"
+              ],
+              [
+                "er/sie/es",
+                "mach<b>t</b>",
+                "arbeit<b>et</b>",
+                "f<b>ä</b>hr<b>t</b>",
+                "spr<b>i</b>ch<b>t</b>"
+              ],
+              [
+                "wir",
+                "mach<b>en</b>",
+                "arbeit<b>en</b>",
+                "fahr<b>en</b>",
+                "sprech<b>en</b>"
+              ],
+              [
+                "ihr",
+                "mach<b>t</b>",
+                "arbeit<b>et</b>",
+                "fahr<b>t</b>",
+                "sprech<b>t</b>"
+              ],
+              [
+                "sie/Sie",
+                "mach<b>en</b>",
+                "arbeit<b>en</b>",
+                "fahr<b>en</b>",
+                "sprech<b>en</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Señales de Präsens",
+            "words": [
+              "gerade",
+              "jetzt",
+              "im Moment",
+              "jeden Tag",
+              "immer",
+              "seit",
+              "morgen",
+              "nächste Woche"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El cambio de vocal (<i>a → ä, e → i/ie</i>) solo afecta a <b>du</b> y <b>er/sie/es</b>: <i>ich fahre, du f<b>ä</b>hrst, wir fahren</i>. Y con <i>seit</i> no uses Perfekt: <s>Ich habe seit 2020 hier gewohnt</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.5",
+              "label": "Futur I"
+            },
+            {
+              "idx": "15.1",
+              "label": "Verbos regulares"
+            },
+            {
+              "idx": "15.2",
+              "label": "Verbos fuertes"
+            },
+            {
+              "idx": "4.2",
+              "label": "seit + Dativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -315,6 +500,184 @@
       "title": "Perfekt: el pasado del habla (haben/sein + Partizip II)",
       "level": "A2",
       "rule": "El pasado conversacional: <b>haben/sein</b> en posición 2 + <b>Partizip II al final</b>. Se usa <b>sein</b> con verbos de <b>movimiento con destino</b> (gehen, fahren, kommen, fliegen) y de <b>cambio de estado</b> (aufstehen, einschlafen, werden, sterben) — y <i>bleiben, sein, passieren</i>. Todo lo demás va con <b>haben</b>.",
+      "lesson": [
+        {
+          "def": "El <b>Perfekt</b> es el pasado de la <b>conversación</b>: <i>haben</i> o <i>sein</i> conjugado + <b>Partizip II</b> al final. Traduce tanto «he comido» como «comí»."
+        },
+        {
+          "timeline": {
+            "caption": "Perfekt: hecho pasado contado desde hoy",
+            "points": [
+              {
+                "at": -50,
+                "label": "ich habe gegessen"
+              },
+              {
+                "at": 0,
+                "label": "lo cuento"
+              }
+            ],
+            "spans": []
+          }
+        },
+        {
+          "scene": {
+            "title": "El lunes en la oficina",
+            "lines": [
+              {
+                "de": "Was <span class=\"r-verb\">hast</span> <span class=\"r-nom\">du</span> am Wochenende <span class=\"r-verb\">gemacht</span>?",
+                "es": "¿Qué hiciste el fin de semana?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> nach Graz <span class=\"r-verb\">gefahren</span> und <span class=\"r-verb\">habe</span> Freunde <span class=\"r-verb\">besucht</span>.",
+                "es": "Fui a Graz y visité a unos amigos."
+              },
+              {
+                "de": "<span class=\"r-verb\">Habt</span> <span class=\"r-nom\">ihr</span> viel <span class=\"r-verb\">unternommen</span>?",
+                "es": "¿Hicisteis muchas cosas?"
+              },
+              {
+                "de": "Ja, <span class=\"r-nom\">wir</span> <span class=\"r-verb\">sind</span> viel <span class=\"r-verb\">gewandert</span> und <span class=\"r-verb\">haben</span> gut <span class=\"r-verb\">gegessen</span>.",
+                "es": "Sí, caminamos mucho y comimos bien."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "haben: la gran mayoría",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> Pizza <span class=\"r-verb\">gegessen</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> lange <span class=\"r-verb\">geschlafen</span>."
+              ],
+              "gloss": "Todos los verbos con objeto en Acusativo, los reflexivos y los modales."
+            },
+            {
+              "title": "sein: movimiento y cambio de estado",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ist</span> nach Hause <span class=\"r-verb\">gegangen</span>.",
+                "<span class=\"r-nom\">Das Kind</span> <span class=\"r-verb\">ist</span> <span class=\"r-verb\">eingeschlafen</span>."
+              ],
+              "gloss": "Ir de A a B o pasar de un estado a otro. Además <i>sein, bleiben, werden, passieren</i>."
+            },
+            {
+              "title": "Participio regular: ge- … -t",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-verb\">gekauft</span>, <span class=\"r-verb\">gearbeitet</span>, <span class=\"r-verb\">gespielt</span>."
+              ]
+            },
+            {
+              "title": "Participio irregular: ge- … -en",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-verb\">gelesen</span>, <span class=\"r-verb\">geschrieben</span>, <span class=\"r-verb\">getrunken</span>."
+              ],
+              "gloss": "A menudo con cambio de vocal: hay que aprenderlo (→ 19.5)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: cómo se hace el Partizip II"
+        },
+        {
+          "table": {
+            "head": [
+              "tipo",
+              "infinitivo",
+              "Partizip II",
+              "regla"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "regular",
+                "machen",
+                "<b>ge</b>mach<b>t</b>",
+                "ge- + raíz + -t"
+              ],
+              [
+                "irregular",
+                "sehen",
+                "<b>ge</b>seh<b>en</b>",
+                "ge- + raíz (cambiada) + -en"
+              ],
+              [
+                "separable",
+                "einkaufen",
+                "ein<b>ge</b>kauf<b>t</b>",
+                "ge- entre prefijo y raíz"
+              ],
+              [
+                "inseparable",
+                "besuchen",
+                "besuch<b>t</b>",
+                "sin ge-"
+              ],
+              [
+                "-ieren",
+                "studieren",
+                "studier<b>t</b>",
+                "sin ge-"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "haben / sein",
+            "+",
+            "… centro …",
+            "+",
+            "PARTIZIP II"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Llevan sein",
+            "words": [
+              "gehen",
+              "fahren",
+              "kommen",
+              "fliegen",
+              "laufen",
+              "aufstehen",
+              "einschlafen",
+              "bleiben",
+              "werden",
+              "sein",
+              "passieren"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No hay diferencia entre «he comido» y «comí»: los dos son <i>Ich habe gegessen</i>. Y el participio, al final: <s>Ich habe gegessen eine Pizza</s> → <i>Ich habe eine Pizza gegessen</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            },
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            },
+            {
+              "idx": "19.5",
+              "label": "Verbos irregulares"
+            },
+            {
+              "idx": "11.2",
+              "label": "Separables en Perfekt"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -628,6 +991,183 @@
       "title": "Präteritum: el pasado de la escritura (y de war/hatte)",
       "level": "B1",
       "rule": "El Präteritum es el pasado de <b>narración escrita</b>: prensa, novelas, cuentos. En el habla se usa igualmente para un grupo pequeño: <b>sein → war</b>, <b>haben → hatte</b>, los <b>modales</b> (konnte, musste, wollte, durfte, sollte) y <i>es gab, wusste, dachte</i>. Nadie dice «ich bin gewesen» pudiendo decir <b>ich war</b>.",
+      "lesson": [
+        {
+          "def": "El <b>Präteritum</b> es el pasado de la <b>escritura</b>: novelas, noticias, informes. Al hablar se usa sobre todo con <b>sein, haben</b> y los <b>modales</b> (<i>war, hatte, konnte, musste</i>)."
+        },
+        {
+          "timeline": {
+            "caption": "Präteritum: el relato, dentro del pasado",
+            "points": [],
+            "spans": [
+              {
+                "from": -90,
+                "to": -25,
+                "label": "es war einmal…"
+              }
+            ]
+          }
+        },
+        {
+          "scene": {
+            "title": "Un cuento",
+            "lines": [
+              {
+                "de": "Es <span class=\"r-verb\">war</span> einmal ein König, <span class=\"r-nom\">der</span> drei Töchter <span class=\"r-verb\">hatte</span>.",
+                "es": "Érase una vez un rey que tenía tres hijas."
+              },
+              {
+                "de": "Eines Tages <span class=\"r-verb\">ging</span> <span class=\"r-nom\">die jüngste</span> in den Wald.",
+                "es": "Un día, la más joven fue al bosque."
+              },
+              {
+                "de": "Dort <span class=\"r-verb\">traf</span> <span class=\"r-nom\">sie</span> einen Frosch, <span class=\"r-nom\">der</span> sprechen <span class=\"r-verb\">konnte</span>.",
+                "es": "Allí se encontró con una rana que sabía hablar."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Frosch</span> <span class=\"r-verb\">sagte</span>: „<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> ein Prinz.“",
+                "es": "La rana dijo: «Soy un príncipe»."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Al hablar: sein, haben y modales",
+              "ex": [
+                "Gestern <span class=\"r-verb\">war</span> <span class=\"r-nom\">ich</span> krank.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">hatten</span> keine Zeit.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">musste</span> arbeiten."
+              ],
+              "gloss": "Mucho más natural que <i>ich bin gewesen</i> o <i>ich habe gehabt</i>."
+            },
+            {
+              "title": "En textos escritos",
+              "ex": [
+                "<span class=\"r-nom\">Die Polizei</span> <span class=\"r-verb\">suchte</span> den Täter.",
+                "<span class=\"r-nom\">Der Zug</span> <span class=\"r-verb\">kam</span> zu spät <span class=\"r-sep\">an</span>."
+              ],
+              "gloss": "Noticias, biografías, cuentos, novelas."
+            },
+            {
+              "title": "Frecuente también: es gab, ich wusste",
+              "ex": [
+                "Früher <span class=\"r-verb\">gab</span> es hier ein Kino.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">wusste</span> das nicht."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: regulares (-te) e irregulares (cambio de vocal)"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "regular · machen",
+              "irregular · gehen",
+              "sein",
+              "haben"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "mach<b>te</b>",
+                "g<b>i</b>ng",
+                "<b>war</b>",
+                "<b>hatte</b>"
+              ],
+              [
+                "du",
+                "mach<b>test</b>",
+                "g<b>i</b>ng<b>st</b>",
+                "war<b>st</b>",
+                "hatte<b>st</b>"
+              ],
+              [
+                "er/sie/es",
+                "mach<b>te</b>",
+                "g<b>i</b>ng",
+                "war",
+                "hatte"
+              ],
+              [
+                "wir",
+                "mach<b>ten</b>",
+                "g<b>i</b>ng<b>en</b>",
+                "war<b>en</b>",
+                "hatte<b>n</b>"
+              ],
+              [
+                "ihr",
+                "mach<b>tet</b>",
+                "g<b>i</b>ng<b>t</b>",
+                "war<b>t</b>",
+                "hatte<b>t</b>"
+              ],
+              [
+                "sie/Sie",
+                "mach<b>ten</b>",
+                "g<b>i</b>ng<b>en</b>",
+                "war<b>en</b>",
+                "hatte<b>n</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "raíz",
+            "+",
+            "-te / -test / -te / -ten / -tet / -ten"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Präteritum habituales al hablar",
+            "words": [
+              "war",
+              "hatte",
+              "konnte",
+              "musste",
+              "wollte",
+              "durfte",
+              "sollte",
+              "gab",
+              "wusste"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<b>ich</b> y <b>er/sie/es</b> son iguales en Präteritum: <i>ich war, er war</i>; <i>ich ging, sie ging</i> (sin <i>-t</i>). Y no sigas la lógica del español indefinido/imperfecto: el alemán elige por <b>registro</b> (hablado/escrito), no por aspecto."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            },
+            {
+              "idx": "10.4",
+              "label": "Plusquamperfekt"
+            },
+            {
+              "idx": "15.2",
+              "label": "Verbos fuertes"
+            },
+            {
+              "idx": "27.4",
+              "label": "Kafka: Die Verwandlung"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -952,6 +1492,143 @@
       "title": "Plusquamperfekt: el pasado del pasado",
       "level": "B2",
       "rule": "Para lo que ocurrió <b>antes de otro momento pasado</b>: <b>hatte/war + Partizip II</b>. Aparece casi siempre con <b>nachdem</b> (después de que) o <b>bevor</b>: <i><b>Nachdem</b> ich gegessen <b>hatte</b>, ging ich ins Bett</i>.",
+      "lesson": [
+        {
+          "def": "El <b>Plusquamperfekt</b> cuenta algo que pasó <b>antes de otro hecho pasado</b>: <i>hatte</i> o <i>war</i> + Partizip II («había comido»)."
+        },
+        {
+          "timeline": {
+            "caption": "Dos pasados: uno antes que otro",
+            "points": [
+              {
+                "at": -75,
+                "label": "hatte gegessen"
+              },
+              {
+                "at": -35,
+                "label": "kam an"
+              },
+              {
+                "at": 0,
+                "label": "jetzt"
+              }
+            ],
+            "spans": []
+          }
+        },
+        {
+          "scene": {
+            "title": "Llegamos tarde",
+            "lines": [
+              {
+                "de": "Als <span class=\"r-nom\">wir</span> am Bahnhof <span class=\"r-verb\">ankamen</span>, <span class=\"r-verb\">war</span> <span class=\"r-nom\">der Zug</span> schon <span class=\"r-verb\">abgefahren</span>.",
+                "es": "Cuando llegamos a la estación, el tren ya se había ido."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">hatten</span> vorher zu lange im Café <span class=\"r-verb\">gesessen</span>.",
+                "es": "Antes habíamos estado demasiado tiempo en la cafetería."
+              },
+              {
+                "de": "Nachdem <span class=\"r-nom\">wir</span> eine Stunde <span class=\"r-verb\">gewartet</span> <span class=\"r-verb\">hatten</span>, <span class=\"r-verb\">kam</span> <span class=\"r-nom\">der nächste</span>.",
+                "es": "Después de esperar una hora, llegó el siguiente."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Lo anterior en un relato",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">war</span> müde, weil <span class=\"r-nom\">ich</span> schlecht <span class=\"r-verb\">geschlafen</span> <span class=\"r-verb\">hatte</span>."
+              ],
+              "gloss": "Primero dormí mal, luego estaba cansado."
+            },
+            {
+              "title": "Con nachdem",
+              "ex": [
+                "Nachdem <span class=\"r-nom\">sie</span> <span class=\"r-verb\">gegessen</span> <span class=\"r-verb\">hatte</span>, <span class=\"r-verb\">ging</span> <span class=\"r-nom\">sie</span> spazieren."
+              ],
+              "gloss": "<i>nachdem</i> + Plusquamperfekt → principal en Präteritum o Perfekt."
+            },
+            {
+              "title": "haben o sein: igual que en Perfekt",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">war</span> schon <span class=\"r-verb\">gegangen</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">hatte</span> schon <span class=\"r-verb\">bezahlt</span>."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: el auxiliar, en pasado"
+        },
+        {
+          "table": {
+            "head": [
+              "tiempo",
+              "con haben",
+              "con sein"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Perfekt",
+                "ich <b>habe</b> gegessen",
+                "ich <b>bin</b> gegangen"
+              ],
+              [
+                "Plusquamperfekt",
+                "ich <b>hatte</b> gegessen",
+                "ich <b>war</b> gegangen"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "hatte / war",
+            "+",
+            "… centro …",
+            "+",
+            "PARTIZIP II"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales",
+            "words": [
+              "nachdem",
+              "schon",
+              "vorher",
+              "bereits",
+              "noch nie"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Con <i>nachdem</i> el orden de los tiempos es obligatorio: Plusquamperfekt en la subordinada, pasado en la principal. <s>Nachdem ich gegessen habe, ging ich</s> mezcla planos."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            },
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            },
+            {
+              "idx": "9.4",
+              "label": "nachdem"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -1232,6 +1909,188 @@
       "title": "Futur I y Futur II",
       "level": "B2",
       "rule": "<b>Futur I</b> = <b>werden + infinitivo</b>: promesas, predicciones, intenciones sin fecha y — muy usado — <b>suposiciones</b> con <i>wohl</i>: <i>Er <b>wird wohl</b> krank <b>sein</b></i> = estará enfermo (supongo). <b>Futur II</b> = <b>werden + Partizip II + haben/sein</b>: «para entonces habré terminado» o suposición sobre el pasado.",
+      "lesson": [
+        {
+          "def": "El <b>Futur I</b> (<i>werden</i> + infinitivo) expresa planes firmes, promesas y, sobre todo, <b>suposiciones</b>. El <b>Futur II</b> (<i>werden</i> + participio + <i>haben/sein</i>) dice lo que <b>habrá pasado</b> en un momento futuro o supone algo pasado."
+        },
+        {
+          "timeline": {
+            "caption": "Futur I y Futur II",
+            "points": [
+              {
+                "at": 0,
+                "label": "jetzt"
+              },
+              {
+                "at": 45,
+                "label": "werde machen"
+              },
+              {
+                "at": 80,
+                "label": "Termin"
+              }
+            ],
+            "spans": [
+              {
+                "from": 10,
+                "to": 70,
+                "label": "werde gemacht haben",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": {
+            "title": "Fin de proyecto",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">werde</span> das Projekt bis Freitag <span class=\"r-verb\">fertig machen</span>.",
+                "es": "Terminaré el proyecto para el viernes."
+              },
+              {
+                "de": "Bis dahin <span class=\"r-verb\">werde</span> <span class=\"r-nom\">ich</span> alle Daten <span class=\"r-verb\">analysiert</span> <span class=\"r-verb\">haben</span>.",
+                "es": "Para entonces habré analizado todos los datos."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Chef</span> <span class=\"r-verb\">wird</span> jetzt wohl im Meeting <span class=\"r-verb\">sein</span>.",
+                "es": "El jefe estará ahora en la reunión, supongo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">wird</span> unsere Mail schon <span class=\"r-verb\">gelesen</span> <span class=\"r-verb\">haben</span>.",
+                "es": "Ya habrá leído nuestro correo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Promesa o intención firme",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">werde</span> dich nie <span class=\"r-verb\">vergessen</span>."
+              ],
+              "gloss": "Para planes normales basta el Präsens: <i>Morgen fahre ich</i>."
+            },
+            {
+              "title": "Suposición sobre el presente",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">wird</span> jetzt zu Hause <span class=\"r-verb\">sein</span>."
+              ],
+              "gloss": "«Estará en casa». Suele ir con <i>wohl</i>, <i>wahrscheinlich</i>, <i>schon</i>."
+            },
+            {
+              "title": "Futur II: acabado en el futuro",
+              "ex": [
+                "Morgen <span class=\"r-verb\">werde</span> <span class=\"r-nom\">ich</span> die Prüfung <span class=\"r-verb\">bestanden</span> <span class=\"r-verb\">haben</span>."
+              ]
+            },
+            {
+              "title": "Futur II: suposición sobre el pasado",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">wird</span> den Bus <span class=\"r-verb\">verpasst</span> <span class=\"r-verb\">haben</span>."
+              ],
+              "gloss": "«Habrá perdido el autobús»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: werden + infinitivo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "werden",
+              "Futur I",
+              "Futur II"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "<b>werde</b>",
+                "werde arbeiten",
+                "werde gearbeitet haben"
+              ],
+              [
+                "du",
+                "<b>wirst</b>",
+                "wirst kommen",
+                "wirst gekommen sein"
+              ],
+              [
+                "er/sie/es",
+                "<b>wird</b>",
+                "wird regnen",
+                "wird geregnet haben"
+              ],
+              [
+                "wir",
+                "<b>werden</b>",
+                "werden sehen",
+                "werden gesehen haben"
+              ],
+              [
+                "ihr",
+                "<b>werdet</b>",
+                "werdet lernen",
+                "werdet gelernt haben"
+              ],
+              [
+                "sie/Sie",
+                "<b>werden</b>",
+                "werden fahren",
+                "werden gefahren sein"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "werden",
+            "+",
+            "… centro …",
+            "+",
+            "INFINITIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de suposición",
+            "words": [
+              "wohl",
+              "wahrscheinlich",
+              "sicher",
+              "bestimmt",
+              "vermutlich",
+              "bis dahin"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>werden</i> tiene tres trabajos: verbo pleno «hacerse» (<i>Er wird Arzt</i>), futuro (<i>Er wird kommen</i>) y pasiva (<i>Es wird gebaut</i>). Fíjate en lo que va al final: nada, infinitivo o participio."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.1",
+              "label": "Präsens con valor de futuro"
+            },
+            {
+              "idx": "13.1",
+              "label": "werden en la pasiva"
+            },
+            {
+              "idx": "25.7",
+              "label": "Modales de suposición"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
