@@ -9,6 +9,164 @@
       "title": "Relativos avanzados: preposición, dessen/deren, was, wo(r)-",
       "level": "B2",
       "rule": "El pronombre relativo toma <b>género y número</b> del sustantivo al que se refiere, pero el <b>caso</b> de su función dentro de la subordinada. Con preposición, la preposición va <b>delante</b> del relativo (<i>der Freund, <b>mit dem</b> ich…</i>). En Genitivo: <b>dessen</b> (masc./neutro) y <b>deren</b> (fem./plural). Tras <i>alles, etwas, nichts, das</i> o una frase entera se usa <b>was</b>; para lugares, <b>wo</b>; y si la preposición se refiere a «algo» o a toda la frase, <b>wo(r)- + preposición</b> (<i>worüber, womit</i>).",
+      "lesson": [
+        {
+          "def": "Los <b>pronombres relativos</b> (<i>der, die, das</i>…) toman el <b>género y número</b> del sustantivo al que se refieren y el <b>caso</b> de su función dentro de la relativa. A nivel B2 se suman la preposición delante, el posesivo <b>dessen/deren</b> y los relativos <b>was</b>, <b>wo</b> y <b>wo(r)-</b>."
+        },
+        {
+          "scene": {
+            "title": "Buscando piso",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> die Wohnung, von der <span class=\"r-nom\">ich</span> dir <span class=\"r-verb\">erzählt</span> <span class=\"r-verb\">habe</span>.",
+                "es": "Este es el piso del que te hablé."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Vermieterin</span>, deren Sohn hier <span class=\"r-verb\">wohnt</span>, <span class=\"r-verb\">ist</span> sehr nett.",
+                "es": "La casera, cuyo hijo vive aquí, es muy amable."
+              },
+              {
+                "de": "Alles, was <span class=\"r-nom\">wir</span> <span class=\"r-verb\">brauchen</span>, <span class=\"r-verb\">ist</span> in der Nähe.",
+                "es": "Todo lo que necesitamos está cerca."
+              },
+              {
+                "de": "<span class=\"r-nom\">Das Viertel</span>, wo <span class=\"r-nom\">sie</span> <span class=\"r-verb\">liegt</span>, <span class=\"r-verb\">ist</span> ruhig — worüber <span class=\"r-nom\">ich</span> mich sehr <span class=\"r-verb\">freue</span>.",
+                "es": "El barrio donde está es tranquilo, de lo que me alegro mucho."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Preposición + relativo",
+              "ex": [
+                "der Kollege, mit dem <span class=\"r-nom\">ich</span> <span class=\"r-verb\">arbeite</span>",
+                "die Stadt, in der <span class=\"r-nom\">ich</span> <span class=\"r-verb\">wohne</span>"
+              ],
+              "gloss": "La preposición va <b>delante</b> del relativo, nunca al final como en inglés."
+            },
+            {
+              "title": "dessen / deren: «cuyo»",
+              "ex": [
+                "der Mann, dessen Auto hier <span class=\"r-verb\">steht</span>",
+                "die Frau, deren Kinder hier <span class=\"r-verb\">spielen</span>"
+              ],
+              "gloss": "<i>dessen</i> para masc./neutro, <i>deren</i> para femenino y plural; el sustantivo que sigue va sin artículo."
+            },
+            {
+              "title": "was: tras alles, nichts, etwas, das, superlativos",
+              "ex": [
+                "alles, was <span class=\"r-nom\">ich</span> <span class=\"r-verb\">weiß</span>",
+                "das Beste, was <span class=\"r-nom\">mir</span> <span class=\"r-verb\">passiert</span> <span class=\"r-verb\">ist</span>"
+              ],
+              "gloss": "También para retomar una frase entera: <i>Er kam zu spät, was mich ärgerte</i>."
+            },
+            {
+              "title": "wo y wo(r) + preposición",
+              "ex": [
+                "die Stadt, wo <span class=\"r-nom\">ich</span> <span class=\"r-verb\">geboren</span> <span class=\"r-verb\">bin</span>",
+                "Das ist etwas, worauf <span class=\"r-nom\">ich</span> mich <span class=\"r-verb\">freue</span>."
+              ],
+              "gloss": "<i>wo</i> para lugares; <i>worauf, womit…</i> cuando el antecedente es <i>was/etwas/alles</i> o una frase."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los pronombres relativos"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "der",
+                "die",
+                "das",
+                "die"
+              ],
+              [
+                "Akkusativ",
+                "den",
+                "die",
+                "das",
+                "die"
+              ],
+              [
+                "Dativ",
+                "dem",
+                "der",
+                "dem",
+                "<b>denen</b>"
+              ],
+              [
+                "Genitiv",
+                "<b>dessen</b>",
+                "<b>deren</b>",
+                "<b>dessen</b>",
+                "<b>deren</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ANTECEDENTE",
+            "+",
+            ", (preposición +) RELATIVO",
+            "+",
+            "… VERBO",
+            "+",
+            ","
+          ]
+        },
+        {
+          "signals": {
+            "title": "Relativos B2",
+            "words": [
+              "mit dem",
+              "in der",
+              "dessen",
+              "deren",
+              "denen",
+              "was",
+              "wo",
+              "worüber",
+              "womit"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El Dativo plural es <b>denen</b>, no <s>den</s>: <i>die Freunde, mit <b>denen</b> ich reise</i>. Y la preposición del verbo se mantiene: <i>sich freuen <b>auf</b></i> → <i>der Urlaub, <b>auf den</b> ich mich freue</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "19.18",
+              "label": "Tabla de relativos"
+            },
+            {
+              "idx": "25.6",
+              "label": "Verbos con preposición"
+            },
+            {
+              "idx": "9.5",
+              "label": "La subordinada en el modelo"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Das ist der Kollege, <b>mit dem</b> ich das Projekt leite.",
@@ -166,6 +324,143 @@
       "title": "Pasiva sin «werden»: las alternativas",
       "level": "B2",
       "rule": "Además de <i>werden + Partizip II</i>, el alemán expresa la idea pasiva con: <b>man</b> + verbo activo; <b>sich lassen + infinitivo</b> (= se puede hacer); <b>sein + zu + infinitivo</b> (= se puede o se debe hacer, según el contexto); y adjetivos en <b>-bar</b> (<i>machbar, lesbar</i>) o <b>-lich</b> (<i>verständlich</i>). Son muy frecuentes en textos formales, normas e instrucciones.",
+      "lesson": [
+        {
+          "def": "El alemán formal evita a menudo la pasiva con <i>werden</i>. Alternativas: <b>man</b> + activa, <b>sich lassen</b> + infinitivo, <b>sein + zu</b> + infinitivo, adjetivos en <b>-bar/-lich</b> y verbos reflexivos."
+        },
+        {
+          "scene": {
+            "title": "Instrucciones de un aparato",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Das Gerät</span> <span class=\"r-verb\">lässt</span> sich leicht <span class=\"r-verb\">reinigen</span>.",
+                "es": "El aparato se limpia fácilmente."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Filter</span> <span class=\"r-verb\">ist</span> jeden Monat zu <span class=\"r-verb\">wechseln</span>.",
+                "es": "El filtro hay que cambiarlo cada mes."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Teile</span> <span class=\"r-verb\">sind</span> waschbar.",
+                "es": "Las piezas se pueden lavar."
+              },
+              {
+                "de": "Bei Problemen <span class=\"r-verb\">wendet</span> <span class=\"r-nom\">man</span> sich an den Kundenservice.",
+                "es": "Si hay problemas, se acude al servicio de atención al cliente."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "man + activa",
+              "ex": [
+                "Hier <span class=\"r-verb\">spricht</span> <span class=\"r-nom\">man</span> Deutsch."
+              ],
+              "gloss": "La alternativa más neutra."
+            },
+            {
+              "title": "sich lassen + infinitivo = se puede",
+              "ex": [
+                "<span class=\"r-nom\">Das Problem</span> <span class=\"r-verb\">lässt</span> sich <span class=\"r-verb\">lösen</span>."
+              ],
+              "gloss": "= kann gelöst werden."
+            },
+            {
+              "title": "sein + zu + infinitivo = se puede / se debe",
+              "ex": [
+                "<span class=\"r-nom\">Die Rechnung</span> <span class=\"r-verb\">ist</span> bis Freitag zu <span class=\"r-verb\">bezahlen</span>.",
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> nicht zu <span class=\"r-verb\">glauben</span>."
+              ],
+              "gloss": "Posibilidad u obligación según el contexto."
+            },
+            {
+              "title": "-bar / -lich",
+              "ex": [
+                "<span class=\"r-nom\">Das Wasser</span> <span class=\"r-verb\">ist</span> trinkbar.",
+                "<span class=\"r-nom\">Die Schrift</span> <span class=\"r-verb\">ist</span> unleserlich."
+              ],
+              "gloss": "<i>trinkbar</i> = se puede beber."
+            }
+          ]
+        },
+        {
+          "h": "La forma: cinco maneras de decir lo mismo"
+        },
+        {
+          "table": {
+            "head": [
+              "estructura",
+              "ejemplo",
+              "= pasiva"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "man",
+                "Man kann das Fenster öffnen.",
+                "Das Fenster kann geöffnet werden."
+              ],
+              [
+                "sich lassen",
+                "Das Fenster lässt sich öffnen.",
+                "Das Fenster kann geöffnet werden."
+              ],
+              [
+                "sein + zu",
+                "Das Fenster ist zu öffnen.",
+                "kann / muss geöffnet werden"
+              ],
+              [
+                "-bar",
+                "Das Fenster ist öffenbar.",
+                "kann geöffnet werden"
+              ],
+              [
+                "reflexivo",
+                "Das Fenster öffnet sich.",
+                "wird (von selbst) geöffnet"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Sustitutos de la pasiva",
+            "words": [
+              "man",
+              "lässt sich",
+              "ist zu",
+              "-bar",
+              "-lich",
+              "sich"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>sein + zu</i> es ambiguo: <i>Die Aufgabe ist zu lösen</i> puede ser «se puede resolver» o «hay que resolverla». El contexto (normas, instrucciones) suele inclinarlo hacia la obligación."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.1",
+              "label": "Pasiva de proceso"
+            },
+            {
+              "idx": "13.2",
+              "label": "Pasiva de estado"
+            },
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Das Problem <b>lässt sich</b> leicht <b>lösen</b>.",
@@ -298,6 +593,161 @@
       "title": "Konjunktiv II en pasado: lo que habría pasado",
       "level": "B2",
       "rule": "Para hablar de algo <b>irreal en el pasado</b> (lo que habría pasado, lo que deberías haber hecho) se usa <b>hätte / wäre + Partizip II</b>, con el mismo auxiliar que en el Perfekt. Con verbos modales aparece el <b>doble infinitivo</b>: <i>Ich hätte früher kommen <b>sollen</b></i> (debería haber venido antes). En la subordinada, <i>hätte</i> va <b>delante</b> del doble infinitivo: <i>…, weil ich <b>hätte</b> lernen müssen</i>.",
+      "lesson": [
+        {
+          "def": "El <b>Konjunktiv II en pasado</b> habla de lo que <b>habría pasado</b> y no pasó: <b>hätte / wäre</b> + Partizip II. Con modales, <b>doble infinitivo</b>: <i>hätte kommen können</i>."
+        },
+        {
+          "timeline": {
+            "caption": "Lo que pudo pasar y no pasó",
+            "points": [
+              {
+                "at": -55,
+                "label": "verpasst"
+              },
+              {
+                "at": 0,
+                "label": "jetzt"
+              }
+            ],
+            "spans": [
+              {
+                "from": -55,
+                "to": -5,
+                "label": "hätte … gehabt",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": {
+            "title": "Arrepentimientos",
+            "lines": [
+              {
+                "de": "Wenn <span class=\"r-nom\">ich</span> früher <span class=\"r-verb\">aufgestanden</span> <span class=\"r-verb\">wäre</span>, <span class=\"r-verb\">hätte</span> <span class=\"r-nom\">ich</span> den Zug nicht <span class=\"r-verb\">verpasst</span>.",
+                "es": "Si me hubiera levantado antes, no habría perdido el tren."
+              },
+              {
+                "de": "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">hättest</span> mich <span class=\"r-verb\">anrufen</span> <span class=\"r-verb\">können</span>!",
+                "es": "¡Podrías haberme llamado!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hätte</span> das wirklich nicht <span class=\"r-verb\">machen</span> <span class=\"r-verb\">sollen</span>.",
+                "es": "De verdad no debería haberlo hecho."
+              },
+              {
+                "de": "Ohne deine Hilfe <span class=\"r-verb\">wäre</span> <span class=\"r-nom\">ich</span> nie <span class=\"r-verb\">angekommen</span>.",
+                "es": "Sin tu ayuda nunca habría llegado."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Condición irreal en pasado",
+              "ex": [
+                "Wenn <span class=\"r-nom\">es</span> nicht <span class=\"r-verb\">geregnet</span> <span class=\"r-verb\">hätte</span>, <span class=\"r-verb\">wären</span> <span class=\"r-nom\">wir</span> <span class=\"r-verb\">gewandert</span>."
+              ],
+              "gloss": "<i>hätte</i> o <i>wäre</i> según el auxiliar del Perfekt."
+            },
+            {
+              "title": "Reproche: hättest … sollen / können",
+              "ex": [
+                "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">hättest</span> früher <span class=\"r-verb\">kommen</span> <span class=\"r-verb\">sollen</span>."
+              ],
+              "gloss": "Doble infinitivo al final, auxiliar <i>hätte</i> siempre."
+            },
+            {
+              "title": "Deseo irreal pasado",
+              "ex": [
+                "Wenn <span class=\"r-nom\">ich</span> das nur <span class=\"r-verb\">gewusst</span> <span class=\"r-verb\">hätte</span>!"
+              ],
+              "gloss": "«¡Si lo hubiera sabido!»"
+            }
+          ]
+        },
+        {
+          "h": "La forma: presente y pasado irreal"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "presente / futuro",
+              "pasado"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "con haben",
+                "Ich hätte Zeit.",
+                "Ich <b>hätte</b> Zeit <b>gehabt</b>."
+              ],
+              [
+                "con sein",
+                "Ich wäre da.",
+                "Ich <b>wäre</b> da <b>gewesen</b>."
+              ],
+              [
+                "otros verbos",
+                "Ich würde kommen.",
+                "Ich <b>wäre gekommen</b>."
+              ],
+              [
+                "modal",
+                "Ich könnte kommen.",
+                "Ich <b>hätte kommen können</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "hätte / wäre",
+            "+",
+            "… centro …",
+            "+",
+            "PARTIZIP II"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales",
+            "words": [
+              "hätte … gemacht",
+              "wäre … gekommen",
+              "hätte … können",
+              "beinahe",
+              "fast",
+              "an deiner Stelle"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En subordinada con doble infinitivo, <i>hätte</i> va <b>delante</b> de los dos infinitivos, no al final: <i>…, dass ich <b>hätte</b> kommen können</i> (no <s>kommen können hätte</s>)."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.3",
+              "label": "Konjunktiv II"
+            },
+            {
+              "idx": "10.4",
+              "label": "Plusquamperfekt"
+            },
+            {
+              "idx": "25.7",
+              "label": "Modales subjetivos"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Wenn ich mehr gelernt <b>hätte</b>, <b>hätte</b> ich die Prüfung bestanden.",
@@ -415,6 +865,140 @@
       "title": "La n-Deklination: masculinos que añaden -n",
       "level": "B2",
       "rule": "Un grupo de sustantivos <b>masculinos</b> añade <b>-(e)n</b> en todos los casos menos el Nominativo singular: <i>der Student → den / dem / des Student<b>en</b></i>. Son sobre todo: seres vivos acabados en <b>-e</b> (<i>der Junge, der Kunde, der Kollege</i>); profesiones y nacionalidades en <b>-ent, -ant, -ist, -oge, -at</b> (<i>der Präsident, der Polizist, der Biologe, der Soldat</i>); y unos pocos más (<i>der Mensch, der Herr, der Nachbar, der Bär</i>).",
+      "lesson": [
+        {
+          "def": "La <b>n-Deklination</b> es un grupo de sustantivos <b>masculinos</b> que añaden <b>-n</b> o <b>-en</b> en todos los casos menos el Nominativo singular: <i>der Student → den Student<b>en</b>, dem Student<b>en</b>, des Student<b>en</b></i>."
+        },
+        {
+          "scene": {
+            "title": "En la universidad",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kenne</span> den neuen Studenten aus Chile.",
+                "es": "Conozco al nuevo estudiante de Chile."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">hat</span> mit dem Präsidenten der Uni <span class=\"r-verb\">gesprochen</span>.",
+                "es": "Ha hablado con el rector de la universidad."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">sein Nachbar</span>? — Den Nachbarn <span class=\"r-verb\">habe</span> <span class=\"r-nom\">ich</span> noch nicht <span class=\"r-verb\">getroffen</span>.",
+                "es": "¿Y su vecino? — Al vecino aún no lo he visto."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> einen Herrn mit einem Hund <span class=\"r-verb\">gesehen</span>.",
+                "es": "He visto a un señor con un perro."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Masculinos en -e (personas y animales)",
+              "ex": [
+                "der Kollege → den Kollegen",
+                "der Junge, der Kunde, der Löwe, der Franzose"
+              ]
+            },
+            {
+              "title": "Masculinos extranjeros en -ent, -ant, -ist, -at, -oge",
+              "ex": [
+                "der Student, der Präsident, der Polizist, der Soldat, der Biologe"
+              ]
+            },
+            {
+              "title": "Algunos monosílabos",
+              "ex": [
+                "der Mensch, der Herr (Herrn), der Bär, der Nachbar, der Held"
+              ],
+              "gloss": "<i>Herr</i> hace <i>Herrn</i> en singular y <i>Herren</i> en plural."
+            },
+            {
+              "title": "Casos especiales con Genitiv -ns",
+              "ex": [
+                "der Name → des Namens",
+                "der Gedanke, der Glaube, der Buchstabe"
+              ],
+              "gloss": "Y el neutro <i>das Herz → des Herzens, dem Herzen</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: un ejemplo completo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "singular",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "der Kollege",
+                "die Kolleg<b>en</b>"
+              ],
+              [
+                "Akkusativ",
+                "den Kolleg<b>en</b>",
+                "die Kolleg<b>en</b>"
+              ],
+              [
+                "Dativ",
+                "dem Kolleg<b>en</b>",
+                "den Kolleg<b>en</b>"
+              ],
+              [
+                "Genitiv",
+                "des Kolleg<b>en</b>",
+                "der Kolleg<b>en</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "n-Deklination frecuente",
+            "words": [
+              "Kollege",
+              "Kunde",
+              "Junge",
+              "Student",
+              "Präsident",
+              "Mensch",
+              "Herr",
+              "Nachbar",
+              "Name",
+              "Journalist"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El error típico es olvidar la <i>-n</i> en Acusativo y Dativo: <s>Ich frage den Kunde</s> → <i>Ich frage den Kunde<b>n</b></i>; <s>mit dem Student</s> → <i>mit dem Studente<b>n</b></i>. Y en el Genitivo no añadas <i>-s</i>: <i>des Studenten</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "19.28",
+              "label": "Lista de n-Deklination"
+            },
+            {
+              "idx": "3.4",
+              "label": "El Genitivo"
+            },
+            {
+              "idx": "1.2",
+              "label": "Género"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Ich habe den Kunde<b>n</b> angerufen.",
@@ -554,6 +1138,140 @@
       "title": "Conectores de dos partes",
       "level": "B2",
       "rule": "Algunos conectores van en <b>pareja</b> y unen dos elementos o frases: <b>nicht nur … sondern auch</b> (no solo… sino también), <b>sowohl … als auch</b> (tanto… como), <b>weder … noch</b> (ni… ni), <b>zwar … aber</b> (es verdad que…, pero). <i>entweder … oder</i> y <i>je … desto</i> ya los viste en 14.4. Ojo: <i>weder … noch</i> ya es negativo y no lleva <i>nicht</i>.",
+      "lesson": [
+        {
+          "def": "En B2 los conectores de dos partes sirven para <b>argumentar</b>: <b>einerseits … andererseits</b> (por un lado… por otro), <b>nicht nur … sondern auch</b>, <b>zwar … aber</b>, <b>weder … noch</b>, <b>je … desto/umso</b>."
+        },
+        {
+          "scene": {
+            "title": "Debate: ¿teletrabajo?",
+            "lines": [
+              {
+                "de": "Einerseits <span class=\"r-verb\">spart</span> <span class=\"r-nom\">man</span> Zeit, andererseits <span class=\"r-verb\">fehlt</span> <span class=\"r-nom\">der Kontakt</span> zu den Kollegen.",
+                "es": "Por un lado se ahorra tiempo; por otro, falta el contacto con los compañeros."
+              },
+              {
+                "de": "<span class=\"r-nom\">Das Homeoffice</span> <span class=\"r-verb\">ist</span> zwar bequem, aber manchmal einsam.",
+                "es": "El teletrabajo es cómodo, sí, pero a veces solitario."
+              },
+              {
+                "de": "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">bringt</span> nicht nur Vorteile, sondern auch Risiken.",
+                "es": "No solo trae ventajas, sino también riesgos."
+              },
+              {
+                "de": "Je länger <span class=\"r-nom\">ich</span> zu Hause <span class=\"r-verb\">arbeite</span>, umso mehr <span class=\"r-verb\">vermisse</span> <span class=\"r-nom\">ich</span> das Büro.",
+                "es": "Cuanto más tiempo trabajo en casa, más echo de menos la oficina."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "einerseits … andererseits",
+              "ex": [
+                "Einerseits <span class=\"r-verb\">ist</span> <span class=\"r-nom\">die Stadt</span> teuer, andererseits <span class=\"r-verb\">bietet</span> <span class=\"r-nom\">sie</span> viel."
+              ],
+              "gloss": "Ocupan la posición 1: invierten."
+            },
+            {
+              "title": "zwar … aber: conceder y rebatir",
+              "ex": [
+                "<span class=\"r-nom\">Das Auto</span> <span class=\"r-verb\">ist</span> zwar alt, aber zuverlässig."
+              ],
+              "gloss": "Muy útil en la Erörterung."
+            },
+            {
+              "title": "je … umso",
+              "ex": [
+                "Je mehr man liest, umso besser schreibt man."
+              ],
+              "gloss": "<i>umso</i> = <i>desto</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: posición de cada parte"
+        },
+        {
+          "table": {
+            "head": [
+              "conector",
+              "parte 1",
+              "parte 2"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "einerseits … andererseits",
+                "posición 1 (invierte)",
+                "posición 1 (invierte)"
+              ],
+              [
+                "zwar … aber",
+                "en el centro de la frase",
+                "posición 0"
+              ],
+              [
+                "nicht nur … sondern auch",
+                "delante del elemento",
+                "delante del elemento"
+              ],
+              [
+                "entweder … oder",
+                "posición 1 o 0",
+                "posición 0"
+              ],
+              [
+                "je … desto/umso",
+                "verbo al final",
+                "invierte"
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "Para argumentar",
+            "items": [
+              [
+                "Einerseits ist das praktisch, andererseits ist es teuer.",
+                "Por un lado es práctico, por otro es caro."
+              ],
+              [
+                "Das stimmt zwar, aber man muss auch bedenken, dass …",
+                "Eso es cierto, pero también hay que tener en cuenta que…"
+              ],
+              [
+                "Je früher man anfängt, desto leichter wird es.",
+                "Cuanto antes se empieza, más fácil resulta."
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>einerseits</i> y <i>andererseits</i> ocupan la posición 1, así que invierten: <s>Andererseits es ist teuer</s> → <i>Andererseits <b>ist es</b> teuer</i>. Y no mezcles parejas: <s>einerseits … aber</s>; usa <i>einerseits … andererseits</i> o <i>zwar … aber</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.4",
+              "label": "Pares básicos"
+            },
+            {
+              "idx": "26.5",
+              "label": "Conectores avanzados"
+            },
+            {
+              "idx": "27.2",
+              "label": "La Erörterung"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Sie spricht <b>nicht nur</b> Deutsch, <b>sondern auch</b> Japanisch.",
@@ -651,6 +1369,171 @@
       "title": "Verbos con preposición y el correlato da(r)-",
       "level": "B2",
       "rule": "Muchos verbos rigen una preposición fija (<i>sich freuen <b>auf</b>, warten <b>auf</b>, denken <b>an</b>, abhängen <b>von</b></i>). Cuando lo que sigue es una <b>frase entera</b> (con <i>dass</i>, <i>ob</i> o <i>zu</i> + infinitivo), la preposición se convierte en <b>da(r)- + preposición</b> dentro de la principal: <i>Ich freue mich <b>darauf</b>, dich zu sehen</i>. Para preguntar por cosas: <b>wo(r)- + preposición</b> (<i>Worauf wartest du?</i>); por personas: preposición + pronombre (<i>Auf wen wartest du?</i>).",
+      "lesson": [
+        {
+          "def": "Muchos verbos llevan una <b>preposición fija</b> (<i>warten auf, sich freuen über, denken an</i>). Para referirse a una <b>cosa</b> se usa <b>da(r) + preposición</b> (<i>darauf, daran</i>) y para preguntar <b>wo(r) + preposición</b>. Ese <i>da-</i> también anuncia una subordinada: es el <b>correlato</b>."
+        },
+        {
+          "scene": {
+            "title": "Esperando noticias",
+            "lines": [
+              {
+                "de": "Worauf <span class=\"r-verb\">wartest</span> <span class=\"r-nom\">du</span>? — Auf die Antwort der Firma.",
+                "es": "¿A qué esperas? — A la respuesta de la empresa."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">warte</span> schon seit Tagen darauf.",
+                "es": "Llevo días esperándola."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">freue</span> mich darauf, dass <span class=\"r-nom\">du</span> bald <span class=\"r-verb\">anfängst</span>.",
+                "es": "Me alegro de que empieces pronto."
+              },
+              {
+                "de": "Und an wen <span class=\"r-verb\">denkst</span> <span class=\"r-nom\">du</span>? — An meine Familie in Bogotá.",
+                "es": "¿Y en quién piensas? — En mi familia de Bogotá."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Cosa: da(r) + preposición",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">denke</span> oft daran.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">sprechen</span> später darüber."
+              ],
+              "gloss": "<i>dar-</i> ante vocal: <i>darauf, darüber, daran</i>."
+            },
+            {
+              "title": "Persona: preposición + pronombre",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">denke</span> oft an sie.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">sprechen</span> über ihn."
+              ],
+              "gloss": "Con personas no se usa <i>da-</i>."
+            },
+            {
+              "title": "Preguntar: wo(r)- o preposición + wen/wem",
+              "ex": [
+                "Worüber <span class=\"r-verb\">sprecht</span> <span class=\"r-nom\">ihr</span>?",
+                "Mit wem <span class=\"r-verb\">sprichst</span> <span class=\"r-nom\">du</span>?"
+              ]
+            },
+            {
+              "title": "Correlato: da(r)- + dass / zu",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> daran <span class=\"r-verb\">gewöhnt</span>, früh <span class=\"r-verb\">aufzustehen</span>.",
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">hängt</span> davon <span class=\"r-sep\">ab</span>, ob <span class=\"r-nom\">es</span> <span class=\"r-verb\">regnet</span>."
+              ],
+              "gloss": "<i>darauf, dass…</i> = «de que…»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: verbos con preposición frecuentes"
+        },
+        {
+          "table": {
+            "head": [
+              "verbo",
+              "caso",
+              "cosa",
+              "pregunta"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "warten auf",
+                "Akk",
+                "darauf",
+                "worauf?"
+              ],
+              [
+                "sich freuen auf / über",
+                "Akk",
+                "darauf / darüber",
+                "worauf? / worüber?"
+              ],
+              [
+                "denken an",
+                "Akk",
+                "daran",
+                "woran?"
+              ],
+              [
+                "sich interessieren für",
+                "Akk",
+                "dafür",
+                "wofür?"
+              ],
+              [
+                "sprechen mit / über",
+                "Dat / Akk",
+                "damit / darüber",
+                "womit? / worüber?"
+              ],
+              [
+                "abhängen von",
+                "Dat",
+                "davon",
+                "wovon?"
+              ],
+              [
+                "teilnehmen an",
+                "Dat",
+                "daran",
+                "woran?"
+              ],
+              [
+                "sich kümmern um",
+                "Akk",
+                "darum",
+                "worum?"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Pronombres preposicionales",
+            "words": [
+              "darauf",
+              "daran",
+              "darüber",
+              "dafür",
+              "davon",
+              "damit",
+              "worauf",
+              "woran",
+              "worüber"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>sich freuen <b>auf</b></i> = algo futuro (tener ganas); <i>sich freuen <b>über</b></i> = algo presente o pasado (alegrarse de). Y no traduzcas la preposición del español: «pensar <b>en</b>» → <i>denken <b>an</b></i>, «depender <b>de</b>» → <i>abhängen <b>von</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "19.13",
+              "label": "Verbos + prep. + Akk"
+            },
+            {
+              "idx": "19.14",
+              "label": "Verbos + prep. + Dat"
+            },
+            {
+              "idx": "26.5",
+              "label": "Präpositionaladverbien"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Ich freue mich <b>darauf</b>, dass du kommst.",
@@ -793,6 +1676,177 @@
       "title": "Modales subjetivos: suposición y rumor",
       "level": "B2",
       "rule": "Los modales tienen un segundo uso, <b>subjetivo</b>: no hablan de obligación o capacidad, sino de <b>lo seguro que está el hablante</b> o de <b>quién lo afirma</b>. <b>muss</b> (seguro que), <b>dürfte</b> (probablemente), <b>kann / könnte</b> (puede que), <b>soll</b> (dicen que: rumor o noticia), <b>will</b> (lo afirma él mismo, y yo lo dudo). Para el pasado: modal + <b>infinitivo perfecto</b> (<i>gemacht haben / gekommen sein</i>).",
+      "lesson": [
+        {
+          "def": "Los modales también expresan <b>grado de certeza</b> o <b>lo que dicen otros</b> (uso subjetivo): <i>muss</i> (seguro que), <i>dürfte</i> (probablemente), <i>kann/könnte</i> (puede que), <i>soll</i> (según dicen), <i>will</i> (él/ella afirma)."
+        },
+        {
+          "bars": {
+            "caption": "De más a menos seguro",
+            "unit": "",
+            "items": [
+              [
+                "muss",
+                95
+              ],
+              [
+                "dürfte",
+                75
+              ],
+              [
+                "wird wohl",
+                70
+              ],
+              [
+                "kann",
+                50
+              ],
+              [
+                "könnte",
+                35
+              ],
+              [
+                "kann nicht",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "scene": {
+            "title": "¿Dónde está Tom?",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Tom</span> <span class=\"r-verb\">ist</span> nicht da. <span class=\"r-nom\">Er</span> <span class=\"r-verb\">muss</span> krank <span class=\"r-verb\">sein</span>.",
+                "es": "Tom no está. Seguro que está enfermo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">könnte</span> auch im Stau <span class=\"r-verb\">stehen</span>.",
+                "es": "También podría estar en un atasco."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">soll</span> gestern mit dem Chef <span class=\"r-verb\">gestritten</span> <span class=\"r-verb\">haben</span>.",
+                "es": "Dicen que ayer discutió con el jefe."
+              },
+              {
+                "de": "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">will</span> das nicht <span class=\"r-verb\">gewusst</span> <span class=\"r-verb\">haben</span>.",
+                "es": "Él asegura que no lo sabía."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Certeza: muss / kann nicht",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">muss</span> ein Fehler <span class=\"r-verb\">sein</span>.",
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">kann</span> nicht <span class=\"r-verb\">stimmen</span>."
+              ],
+              "gloss": "«Tiene que ser», «no puede ser»."
+            },
+            {
+              "title": "Probabilidad: dürfte",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">dürfte</span> jetzt zu Hause <span class=\"r-verb\">sein</span>."
+              ],
+              "gloss": "Muy usado en prensa y registro formal."
+            },
+            {
+              "title": "Rumor: sollen",
+              "ex": [
+                "<span class=\"r-nom\">Der Film</span> <span class=\"r-verb\">soll</span> sehr gut <span class=\"r-verb\">sein</span>."
+              ],
+              "gloss": "«Dicen que», «al parecer»."
+            },
+            {
+              "title": "Afirmación dudosa del propio sujeto: wollen",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">will</span> ihn nie <span class=\"r-verb\">gesehen</span> <span class=\"r-verb\">haben</span>."
+              ],
+              "gloss": "«Ella dice (que) no lo ha visto nunca», con escepticismo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: presente y pasado"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "sobre el presente",
+              "sobre el pasado"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "seguro",
+                "Er <b>muss</b> krank <b>sein</b>.",
+                "Er <b>muss</b> krank <b>gewesen sein</b>."
+              ],
+              [
+                "probable",
+                "Er <b>dürfte</b> da <b>sein</b>.",
+                "Er <b>dürfte</b> da <b>gewesen sein</b>."
+              ],
+              [
+                "rumor",
+                "Er <b>soll</b> reich <b>sein</b>.",
+                "Er <b>soll</b> reich <b>gewesen sein</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "MODAL",
+            "+",
+            "… centro …",
+            "+",
+            "PARTIZIP II",
+            "+",
+            "haben / sein"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Modales subjetivos",
+            "words": [
+              "muss",
+              "dürfte",
+              "kann",
+              "könnte",
+              "soll",
+              "will",
+              "kann nicht",
+              "wird wohl"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>Er soll krank sein</i> no significa «debe estar enfermo» (obligación), sino «dicen que está enfermo». Para suponer con seguridad, <i>muss</i>; con duda, <i>könnte</i> o <i>dürfte</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "12.3",
+              "label": "Modales objetivos"
+            },
+            {
+              "idx": "10.5",
+              "label": "werden + wohl"
+            },
+            {
+              "idx": "26.1",
+              "label": "Konjunktiv I"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Er antwortet nicht. Er <b>muss</b> schon schlafen.",

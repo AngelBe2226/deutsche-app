@@ -21,6 +21,159 @@
       "title": "Schwache Verben: los regulares",
       "level": "A1",
       "rule": "Raíz + terminaciones fijas: <b>-e, -st, -t, -en, -t, -en</b>. <i>machen → ich mach<b>e</b>, du mach<b>st</b>, er mach<b>t</b>, wir mach<b>en</b>, ihr mach<b>t</b>, sie mach<b>en</b></i>. Präteritum con <b>-te</b> (<i>machte</i>), Partizip II con <b>ge-…-t</b> (<i>gemacht</i>).",
+      "lesson": [
+        {
+          "def": "Los <b>verbos débiles</b> (schwache Verben) son los regulares: la raíz <b>no cambia</b>. Präteritum con <b>-te</b> y Partizip II con <b>ge- … -t</b>: <i>machen – machte – gemacht</i>. Son la mayoría y todos los verbos nuevos."
+        },
+        {
+          "scene": {
+            "title": "Una tarde normal",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">arbeite</span> bis fünf, dann <span class=\"r-verb\">kaufe</span> <span class=\"r-nom\">ich</span> <span class=\"r-sep\">ein</span>.",
+                "es": "Trabajo hasta las cinco y luego hago la compra."
+              },
+              {
+                "de": "Gestern <span class=\"r-verb\">habe</span> <span class=\"r-nom\">ich</span> lange <span class=\"r-verb\">gearbeitet</span>.",
+                "es": "Ayer trabajé mucho tiempo."
+              },
+              {
+                "de": "Früher <span class=\"r-verb\">spielte</span> <span class=\"r-nom\">ich</span> jeden Abend Gitarre.",
+                "es": "Antes tocaba la guitarra todas las noches."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> zusammen <span class=\"r-verb\">gekocht</span> und <span class=\"r-verb\">getanzt</span>.",
+                "es": "Cocinamos y bailamos juntos."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Presente: raíz + terminación",
+              "ex": [
+                "<span class=\"r-nom\">ich</span> <span class=\"r-verb\">lerne</span>, <span class=\"r-nom\">du</span> <span class=\"r-verb\">lernst</span>, <span class=\"r-nom\">sie</span> <span class=\"r-verb\">lernt</span>"
+              ]
+            },
+            {
+              "title": "Raíz en -t, -d, -m, -n: e de apoyo",
+              "ex": [
+                "<span class=\"r-nom\">du</span> <span class=\"r-verb\">arbeitest</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">findet</span>… <span class=\"r-nom\">sie</span> <span class=\"r-verb\">öffnet</span>"
+              ],
+              "gloss": "Para poder pronunciarlo: <i>arbeit-e-st</i>, <i>arbeit-e-te</i>, <i>ge-arbeit-e-t</i>."
+            },
+            {
+              "title": "Raíz en -s, -ß, -z: du solo -t",
+              "ex": [
+                "<span class=\"r-nom\">du</span> <span class=\"r-verb\">tanzt</span>, <span class=\"r-nom\">du</span> <span class=\"r-verb\">heißt</span>"
+              ],
+              "gloss": "<s>du tanzst</s>."
+            },
+            {
+              "title": "-ieren: sin ge-",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> in Wien <span class=\"r-verb\">studiert</span>.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">hat</span> <span class=\"r-verb\">telefoniert</span>."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: las tres formas de un verbo débil"
+        },
+        {
+          "table": {
+            "head": [
+              "infinitivo",
+              "presente (er)",
+              "Präteritum (er)",
+              "Partizip II"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "machen",
+                "macht",
+                "mach<b>te</b>",
+                "<b>ge</b>mach<b>t</b>"
+              ],
+              [
+                "arbeiten",
+                "arbeit<b>e</b>t",
+                "arbeit<b>ete</b>",
+                "<b>ge</b>arbeit<b>et</b>"
+              ],
+              [
+                "kaufen",
+                "kauft",
+                "kauf<b>te</b>",
+                "<b>ge</b>kauf<b>t</b>"
+              ],
+              [
+                "reisen",
+                "reist",
+                "reis<b>te</b>",
+                "<b>ge</b>reis<b>t</b>"
+              ],
+              [
+                "studieren",
+                "studiert",
+                "studier<b>te</b>",
+                "studier<b>t</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ge-",
+            "+",
+            "RAÍZ sin cambios",
+            "+",
+            "-t"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Débiles frecuentes",
+            "words": [
+              "machen",
+              "kaufen",
+              "lernen",
+              "spielen",
+              "arbeiten",
+              "wohnen",
+              "fragen",
+              "sagen",
+              "kochen",
+              "reisen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No todos los verbos «regulares» del español lo son en alemán: <i>helfen, sprechen, essen</i> son fuertes. Ante la duda, busca las tres formas en la tabla del anexo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "15.2",
+              "label": "Verbos fuertes"
+            },
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            },
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -346,6 +499,170 @@
       "title": "Starke Verben: cambio de vocal y las 3 formas",
       "level": "A2",
       "rule": "Los fuertes cambian la vocal. En presente, solo en <b>du</b> y <b>er/sie/es</b>: <b>e→i</b> (sprechen → du sprichst), <b>e→ie</b> (sehen → du siehst), <b>a→ä</b> (fahren → du fährst). Y cada fuerte tiene sus <b>3 formas principales</b> (Stammformen) que hay que memorizar: <i>Infinitiv – Präteritum – Partizip II</i>: <b>sprechen – sprach – gesprochen</b>.",
+      "lesson": [
+        {
+          "def": "Los <b>verbos fuertes</b> (starke Verben) <b>cambian la vocal</b> de la raíz en Präteritum y a menudo en el Partizip II, que termina en <b>-en</b>: <i>fahren – fuhr – gefahren</i>, <i>trinken – trank – getrunken</i>. Son unos 200 y muy frecuentes."
+        },
+        {
+          "scene": {
+            "title": "Un viaje en tren",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fuhren</span> um sechs Uhr <span class=\"r-sep\">los</span>.",
+                "es": "Salimos a las seis."
+              },
+              {
+                "de": "Im Zug <span class=\"r-verb\">las</span> <span class=\"r-nom\">ich</span> ein Buch und <span class=\"r-verb\">trank</span> Kaffee.",
+                "es": "En el tren leí un libro y tomé café."
+              },
+              {
+                "de": "<span class=\"r-nom\">Mein Bruder</span> <span class=\"r-verb\">schlief</span> die ganze Fahrt.",
+                "es": "Mi hermano durmió todo el viaje."
+              },
+              {
+                "de": "Am Abend <span class=\"r-verb\">sind</span> <span class=\"r-nom\">wir</span> in Zürich <span class=\"r-verb\">angekommen</span> und <span class=\"r-verb\">haben</span> Fondue <span class=\"r-verb\">gegessen</span>.",
+                "es": "Por la noche llegamos a Zúrich y comimos fondue."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Presente: a → ä, e → i/ie (solo du y er)",
+              "ex": [
+                "<span class=\"r-nom\">du</span> <span class=\"r-verb\">fährst</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">liest</span>, <span class=\"r-nom\">sie</span> <span class=\"r-verb\">nimmt</span>"
+              ],
+              "gloss": "<i>fahren → fährt</i>, <i>lesen → liest</i>, <i>nehmen → nimmt</i>."
+            },
+            {
+              "title": "Präteritum: vocal nueva, sin -te",
+              "ex": [
+                "<span class=\"r-nom\">ich</span> <span class=\"r-verb\">ging</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">kam</span>, <span class=\"r-nom\">wir</span> <span class=\"r-verb\">sahen</span>"
+              ],
+              "gloss": "ich y er sin terminación."
+            },
+            {
+              "title": "Partizip II: ge- … -en",
+              "ex": [
+                "<span class=\"r-verb\">gegangen</span>, <span class=\"r-verb\">gekommen</span>, <span class=\"r-verb\">geschrieben</span>"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: grupos de vocales"
+        },
+        {
+          "table": {
+            "head": [
+              "serie",
+              "infinitivo",
+              "Präteritum",
+              "Partizip II"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ei – ie – ie",
+                "schreiben, bleiben",
+                "schr<b>ie</b>b, bl<b>ie</b>b",
+                "geschr<b>ie</b>ben, gebl<b>ie</b>ben"
+              ],
+              [
+                "ei – i – i",
+                "reiten, schneiden",
+                "r<b>i</b>tt, schn<b>i</b>tt",
+                "ger<b>i</b>tten, geschn<b>i</b>tten"
+              ],
+              [
+                "i – a – u",
+                "trinken, finden",
+                "tr<b>a</b>nk, f<b>a</b>nd",
+                "getr<b>u</b>nken, gef<b>u</b>nden"
+              ],
+              [
+                "e – a – o",
+                "sprechen, helfen",
+                "spr<b>a</b>ch, h<b>a</b>lf",
+                "gespr<b>o</b>chen, geh<b>o</b>lfen"
+              ],
+              [
+                "e – a – e",
+                "lesen, sehen, essen",
+                "l<b>a</b>s, s<b>a</b>h, <b>a</b>ß",
+                "gel<b>e</b>sen, ges<b>e</b>hen, gegessen"
+              ],
+              [
+                "a – u – a",
+                "fahren, tragen",
+                "f<b>u</b>hr, tr<b>u</b>g",
+                "gef<b>a</b>hren, getr<b>a</b>gen"
+              ],
+              [
+                "a – ie – a",
+                "schlafen, fallen",
+                "schl<b>ie</b>f, f<b>ie</b>l",
+                "geschl<b>a</b>fen, gef<b>a</b>llen"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ge-",
+            "+",
+            "RAÍZ (vocal cambiada)",
+            "+",
+            "-en"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Fuertes imprescindibles",
+            "words": [
+              "gehen",
+              "kommen",
+              "sehen",
+              "essen",
+              "trinken",
+              "nehmen",
+              "geben",
+              "fahren",
+              "schreiben",
+              "sprechen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "truco",
+            "html": "Apréndelos en series de vocales (<i>i – a – u</i>: <i>singen, trinken, finden</i>) y siempre las <b>tres formas</b> + auxiliar: <i>fahren – fuhr – ist gefahren</i>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>essen</i> hace <i>ge<b>g</b>essen</i> (con una <i>g</i> extra) y <i>gehen</i> hace <i>ging – gegangen</i>, con cambio total. No digas <s>gegeht</s> ni <s>geesst</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "15.1",
+              "label": "Verbos débiles"
+            },
+            {
+              "idx": "15.3",
+              "label": "Mixtos e irregulares"
+            },
+            {
+              "idx": "19.5",
+              "label": "Tabla de verbos fuertes"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -676,6 +993,214 @@
       "title": "Mixtos e irregulares de verdad: sein, haben, werden, wissen",
       "level": "A2",
       "rule": "Los <b>gemischte Verben</b> combinan cambio de vocal con terminaciones débiles: <b>denken – dachte – gedacht</b>, <b>bringen – brachte – gebracht</b>, <b>wissen – wusste – gewusst</b>, <b>kennen – kannte – gekannt</b>. Y los tres pilares totalmente irregulares que hay que dominar en todas sus formas: <b>sein</b> (bin, bist, ist, sind, seid), <b>haben</b> (habe, hast, hat) y <b>werden</b> (werde, wirst, wird).",
+      "lesson": [
+        {
+          "def": "Los <b>verbos mixtos</b> cambian la vocal como los fuertes pero llevan <b>-te</b> y <b>-t</b> como los débiles (<i>bringen – brachte – gebracht</i>). Y hay cuatro <b>irregulares de verdad</b> que conviene dominar: <b>sein, haben, werden, wissen</b>."
+        },
+        {
+          "scene": {
+            "title": "¿Sabías que…?",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Weißt</span> <span class=\"r-nom\">du</span>, wer das <span class=\"r-verb\">gebracht</span> <span class=\"r-verb\">hat</span>?",
+                "es": "¿Sabes quién ha traído esto?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">weiß</span> es nicht. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">war</span> nicht da.",
+                "es": "No, no lo sé. No estaba."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">dachte</span>, <span class=\"r-nom\">du</span> <span class=\"r-verb\">hattest</span> heute frei.",
+                "es": "Pensaba que hoy tenías el día libre."
+              },
+              {
+                "de": "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">ist</span> spät <span class=\"r-verb\">geworden</span>, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">kenne</span> den Weg nicht mehr.",
+                "es": "Se ha hecho tarde, ya no reconozco el camino."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Mixtos: vocal nueva + -te / -t",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">dachte</span> an dich.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">hat</span> Blumen <span class=\"r-verb\">mitgebracht</span>."
+              ],
+              "gloss": "<i>denken, bringen, kennen, nennen, rennen, wissen</i>."
+            },
+            {
+              "title": "wissen: saber un dato",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">weiß</span> die Antwort.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">weiß</span> nicht, wo <span class=\"r-nom\">sie</span> <span class=\"r-verb\">wohnt</span>."
+              ],
+              "gloss": "Singular irregular: <i>ich weiß, du weißt, er weiß</i>."
+            },
+            {
+              "title": "kennen: conocer",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kenne</span> Berlin.",
+                "<span class=\"r-verb\">Kennst</span> <span class=\"r-nom\">du</span> meinen Bruder?"
+              ],
+              "gloss": "Personas, lugares, obras: <i>kennen</i>. Datos: <i>wissen</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los cuatro imprescindibles"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "sein",
+              "haben",
+              "werden",
+              "wissen"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "bin",
+                "habe",
+                "werde",
+                "<b>weiß</b>"
+              ],
+              [
+                "du",
+                "bist",
+                "<b>hast</b>",
+                "<b>wirst</b>",
+                "<b>weißt</b>"
+              ],
+              [
+                "er/sie/es",
+                "ist",
+                "<b>hat</b>",
+                "<b>wird</b>",
+                "<b>weiß</b>"
+              ],
+              [
+                "wir",
+                "sind",
+                "haben",
+                "werden",
+                "wissen"
+              ],
+              [
+                "ihr",
+                "seid",
+                "habt",
+                "werdet",
+                "wisst"
+              ],
+              [
+                "sie/Sie",
+                "sind",
+                "haben",
+                "werden",
+                "wissen"
+              ],
+              [
+                "Präteritum",
+                "war",
+                "hatte",
+                "wurde",
+                "wusste"
+              ],
+              [
+                "Partizip II",
+                "(ist) gewesen",
+                "(hat) gehabt",
+                "(ist) geworden",
+                "(hat) gewusst"
+              ]
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "infinitivo",
+              "Präteritum",
+              "Partizip II"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "bringen",
+                "br<b>ach</b>te",
+                "gebr<b>ach</b>t"
+              ],
+              [
+                "denken",
+                "d<b>ach</b>te",
+                "ged<b>ach</b>t"
+              ],
+              [
+                "kennen",
+                "k<b>a</b>nnte",
+                "gek<b>a</b>nnt"
+              ],
+              [
+                "nennen",
+                "n<b>a</b>nnte",
+                "gen<b>a</b>nnt"
+              ],
+              [
+                "rennen",
+                "r<b>a</b>nnte",
+                "(ist) ger<b>a</b>nnt"
+              ],
+              [
+                "wissen",
+                "w<b>u</b>sste",
+                "gew<b>u</b>sst"
+              ]
+            ],
+            "caption": "Verbos mixtos"
+          }
+        },
+        {
+          "signals": {
+            "title": "Mixtos",
+            "words": [
+              "bringen",
+              "denken",
+              "kennen",
+              "nennen",
+              "rennen",
+              "brennen",
+              "wissen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "«Saber» y «conocer»: <i>Ich <b>weiß</b>, wo er wohnt</i> (un dato), pero <i>Ich <b>kenne</b> ihn</i> (a una persona). <s>Ich weiß Berlin</s> es incorrecto."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "15.2",
+              "label": "Verbos fuertes"
+            },
+            {
+              "idx": "19.8",
+              "label": "sein, haben, werden"
+            },
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -1021,6 +1546,168 @@
       "title": "El imperativo",
       "level": "A2",
       "rule": "Tres formas según a quién ordenas: <b>du</b> → raíz sin -st y sin pronombre (<i>Komm! Sprich!</i> — los e→i mantienen el cambio, los a→ä lo pierden: <i>Fahr!</i>); <b>ihr</b> → forma normal sin pronombre (<i>Kommt!</i>); <b>Sie</b> → verbo + Sie con inversión (<i>Kommen Sie bitte!</i>). El de <i>sein</i> es irregular: <i>Sei ruhig! Seid ruhig! Seien Sie ruhig!</i>",
+      "lesson": [
+        {
+          "def": "El <b>imperativo</b> da órdenes, instrucciones o consejos. Tiene tres formas: <b>du</b> (raíz, sin pronombre), <b>ihr</b> (forma de presente, sin pronombre) y <b>Sie</b> (verbo + <i>Sie</i>). El verbo va en <b>posición 1</b>."
+        },
+        {
+          "scene": {
+            "title": "Instrucciones en la cocina",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Wasch</span> bitte das Gemüse!",
+                "es": "¡Lava la verdura, por favor!"
+              },
+              {
+                "de": "<span class=\"r-verb\">Schneidet</span> <span class=\"r-nom\">ihr</span> die Zwiebeln? — Ja, <span class=\"r-verb\">gebt</span> uns ein Messer!",
+                "es": "¿Cortáis la cebolla? — ¡Sí, dadnos un cuchillo!"
+              },
+              {
+                "de": "<span class=\"r-verb\">Nimm</span> nicht so viel Salz!",
+                "es": "¡No eches tanta sal!"
+              },
+              {
+                "de": "Frau Weber, <span class=\"r-verb\">probieren</span> <span class=\"r-nom\">Sie</span> mal die Soße!",
+                "es": "Señora Weber, ¡pruebe la salsa!"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "du: raíz del verbo",
+              "ex": [
+                "<span class=\"r-verb\">Komm</span>!",
+                "<span class=\"r-verb\">Mach</span> das Fenster <span class=\"r-sep\">zu</span>!",
+                "<span class=\"r-verb\">Warte</span> kurz!"
+              ],
+              "gloss": "Raíces en <i>-t, -d</i> añaden <i>-e</i>: <i>Warte!</i>, <i>Finde…!</i>"
+            },
+            {
+              "title": "du con e → i: también en el imperativo",
+              "ex": [
+                "<span class=\"r-verb\">Nimm</span>!",
+                "<span class=\"r-verb\">Lies</span> das!",
+                "<span class=\"r-verb\">Hilf</span> mir!"
+              ],
+              "gloss": "Pero a → ä no: <i>Fahr!</i>, no <s>Fähr!</s>"
+            },
+            {
+              "title": "ihr: presente sin pronombre",
+              "ex": [
+                "<span class=\"r-verb\">Kommt</span> herein!",
+                "<span class=\"r-verb\">Seid</span> leise!"
+              ]
+            },
+            {
+              "title": "Sie: verbo + Sie",
+              "ex": [
+                "<span class=\"r-verb\">Kommen</span> <span class=\"r-nom\">Sie</span> bitte herein!",
+                "<span class=\"r-verb\">Seien</span> <span class=\"r-nom\">Sie</span> vorsichtig!"
+              ],
+              "gloss": "Con <i>bitte</i>, <i>mal</i> o <i>doch</i> suena más suave."
+            }
+          ]
+        },
+        {
+          "h": "La forma: tres imperativos"
+        },
+        {
+          "table": {
+            "head": [
+              "infinitivo",
+              "du",
+              "ihr",
+              "Sie"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "kommen",
+                "Komm!",
+                "Kommt!",
+                "Kommen Sie!"
+              ],
+              [
+                "warten",
+                "Wart<b>e</b>!",
+                "Wartet!",
+                "Warten Sie!"
+              ],
+              [
+                "nehmen",
+                "N<b>i</b>mm!",
+                "Nehmt!",
+                "Nehmen Sie!"
+              ],
+              [
+                "fahren",
+                "Fahr!",
+                "Fahrt!",
+                "Fahren Sie!"
+              ],
+              [
+                "anrufen",
+                "Ruf … an!",
+                "Ruft … an!",
+                "Rufen Sie … an!"
+              ],
+              [
+                "sein",
+                "<b>Sei</b>!",
+                "<b>Seid</b>!",
+                "<b>Seien</b> Sie!"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "VERBO",
+            "+",
+            "(Sie)",
+            "+",
+            "… resto …",
+            "+",
+            "!"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Suavizan una orden",
+            "words": [
+              "bitte",
+              "mal",
+              "doch",
+              "doch mal",
+              "einfach"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En la forma <i>du</i> no se dice el pronombre ni se añade <i>-st</i>: <s>Kommst!</s> / <s>Komm du!</s> → <i>Komm!</i>. Y el imperativo a secas puede sonar brusco: <i>Komm doch mal vorbei!</i> es mucho más amable."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.4",
+              "label": "Cortesía con Konjunktiv II"
+            },
+            {
+              "idx": "11.1",
+              "label": "Separables"
+            },
+            {
+              "idx": "19.10",
+              "label": "Tabla del imperativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
