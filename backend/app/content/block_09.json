@@ -26,6 +26,167 @@
       "title": "weil, dass, wenn: la mecánica básica",
       "level": "B1",
       "rule": "Tras un conector subordinante, el verbo conjugado se va <b>al final de la subordinada</b>: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b></i>. Los tres imprescindibles: <b>weil</b> (porque), <b>dass</b> (que), <b>wenn</b> (si/cuando). La subordinada siempre se separa con <b>coma</b>.",
+      "lesson": [
+        {
+          "def": "En una <b>oración subordinada</b> (introducida por <i>weil, dass, wenn, ob, obwohl</i>…) el verbo conjugado se va al <b>final</b>. La subordinada se separa siempre con <b>coma</b>."
+        },
+        {
+          "scene": {
+            "title": "Excusas",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">komme</span> heute nicht, <span class=\"r-sub\">weil</span> <span class=\"r-nom\">ich</span> krank <span class=\"r-verb\">bin</span>.",
+                "es": "Hoy no vengo porque estoy enfermo."
+              },
+              {
+                "de": "Schade! <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hoffe</span>, <span class=\"r-sub\">dass</span> <span class=\"r-nom\">es</span> dir bald besser <span class=\"r-verb\">geht</span>.",
+                "es": "¡Qué pena! Espero que te mejores pronto."
+              },
+              {
+                "de": "Danke. <span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">ich</span> wieder fit <span class=\"r-verb\">bin</span>, <span class=\"r-verb\">rufe</span> <span class=\"r-nom\">ich</span> dich <span class=\"r-sep\">an</span>.",
+                "es": "Gracias. Cuando esté bien, te llamo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">weiß</span> nicht, <span class=\"r-sub\">ob</span> <span class=\"r-nom\">ich</span> morgen <span class=\"r-verb\">arbeiten</span> <span class=\"r-verb\">kann</span>.",
+                "es": "No sé si mañana puedo trabajar."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "weil: causa",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lerne</span> Deutsch, <span class=\"r-sub\">weil</span> <span class=\"r-nom\">ich</span> in Wien <span class=\"r-verb\">arbeite</span>."
+              ],
+              "gloss": "«Porque». Responde a <i>warum?</i>"
+            },
+            {
+              "title": "dass: contenido",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">glaube</span>, <span class=\"r-sub\">dass</span> <span class=\"r-nom\">er</span> recht <span class=\"r-verb\">hat</span>."
+              ],
+              "gloss": "«Que» tras verbos de decir, pensar, saber, esperar…"
+            },
+            {
+              "title": "wenn: condición o repetición",
+              "ex": [
+                "<span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">es</span> <span class=\"r-verb\">regnet</span>, <span class=\"r-verb\">nehme</span> <span class=\"r-nom\">ich</span> den Bus."
+              ],
+              "gloss": "«Si» o «cuando» (cada vez que)."
+            },
+            {
+              "title": "ob: pregunta indirecta de sí/no",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">frage</span>, <span class=\"r-sub\">ob</span> <span class=\"r-nom\">du</span> Zeit <span class=\"r-verb\">hast</span>."
+              ],
+              "gloss": "«Si» en preguntas indirectas: nunca <i>wenn</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el verbo, al final"
+        },
+        {
+          "table": {
+            "head": [
+              "principal",
+              "conector",
+              "sujeto",
+              "centro",
+              "verbo(s)"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Ich bleibe zu Hause,",
+                "<b>weil</b>",
+                "ich",
+                "müde",
+                "<b>bin</b>."
+              ],
+              [
+                "Sie sagt,",
+                "<b>dass</b>",
+                "sie",
+                "morgen",
+                "<b>kommt</b>."
+              ],
+              [
+                "Ich weiß nicht,",
+                "<b>ob</b>",
+                "er",
+                "das",
+                "<b>gemacht hat</b>."
+              ],
+              [
+                "Er ruft an,",
+                "<b>wenn</b>",
+                "er",
+                "in Bern",
+                "<b>ankommt</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "…,",
+            "+",
+            "CONECTOR",
+            "+",
+            "SUJETO",
+            "+",
+            "centro",
+            "+",
+            "VERBO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Conectores subordinantes",
+            "words": [
+              "weil",
+              "dass",
+              "wenn",
+              "ob",
+              "als",
+              "obwohl",
+              "damit",
+              "bevor",
+              "nachdem",
+              "während"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>denn</i> también significa «porque», pero <b>no</b> manda el verbo al final: <i>…, <b>denn</b> ich <b>bin</b> krank</i> frente a <i>…, <b>weil</b> ich krank <b>bin</b></i>. Y los separables se juntan al final: <i>weil er morgen <b>ankommt</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "9.2",
+              "label": "wenn / als / wann"
+            },
+            {
+              "idx": "9.3",
+              "label": "obwohl, damit, um … zu"
+            },
+            {
+              "idx": "14.1",
+              "label": "denn y ADUSO"
+            },
+            {
+              "idx": "8.5",
+              "label": "Modelo de campos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -319,6 +480,144 @@
       "title": "wenn vs. als vs. wann",
       "level": "B1",
       "rule": "Tres «cuandos» que el español no distingue: <b>wenn</b> = condición («si») o hecho <b>repetido</b> en presente/pasado («cada vez que»); <b>als</b> = un hecho <b>único del pasado</b> («cuando era niño…»); <b>wann</b> = solo <b>pregunta</b> («¿cuándo?»), directa o indirecta.",
+      "lesson": [
+        {
+          "def": "El español «cuando» se dice de tres formas: <b>wenn</b> (presente, futuro o pasado repetido), <b>als</b> (una sola vez en el pasado) y <b>wann</b> (pregunta, directa o indirecta)."
+        },
+        {
+          "scene": {
+            "title": "Recuerdos de infancia",
+            "lines": [
+              {
+                "de": "<span class=\"r-sub\">Als</span> <span class=\"r-nom\">ich</span> ein Kind <span class=\"r-verb\">war</span>, <span class=\"r-verb\">wohnten</span> <span class=\"r-nom\">wir</span> auf dem Land.",
+                "es": "Cuando era niño, vivíamos en el campo."
+              },
+              {
+                "de": "<span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">es</span> <span class=\"r-verb\">schneite</span>, <span class=\"r-verb\">bauten</span> <span class=\"r-nom\">wir</span> immer einen Schneemann.",
+                "es": "Cuando nevaba, siempre hacíamos un muñeco de nieve."
+              },
+              {
+                "de": "<span class=\"r-sub\">Wann</span> <span class=\"r-verb\">bist</span> <span class=\"r-nom\">du</span> in die Stadt <span class=\"r-verb\">gezogen</span>?",
+                "es": "¿Cuándo te mudaste a la ciudad?"
+              },
+              {
+                "de": "<span class=\"r-sub\">Als</span> <span class=\"r-nom\">ich</span> 18 <span class=\"r-verb\">wurde</span>. <span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">ich</span> heute dorthin <span class=\"r-verb\">fahre</span>, <span class=\"r-verb\">bin</span> <span class=\"r-nom\">ich</span> immer glücklich.",
+                "es": "Cuando cumplí 18. Cuando voy allí hoy, siempre soy feliz."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "als: una vez en el pasado",
+              "ex": [
+                "<span class=\"r-sub\">Als</span> <span class=\"r-nom\">ich</span> in Rom <span class=\"r-verb\">war</span>, <span class=\"r-verb\">habe</span> <span class=\"r-nom\">ich</span> Paolo <span class=\"r-verb\">kennengelernt</span>."
+              ],
+              "gloss": "Un momento o periodo único: una vez, un viaje, la infancia."
+            },
+            {
+              "title": "wenn: repetición o futuro",
+              "ex": [
+                "Immer <span class=\"r-sub\">wenn</span> <span class=\"r-nom\">er</span> <span class=\"r-verb\">kam</span>, <span class=\"r-verb\">brachte</span> <span class=\"r-nom\">er</span> Blumen <span class=\"r-sep\">mit</span>.",
+                "<span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">du</span> <span class=\"r-verb\">ankommst</span>, <span class=\"r-verb\">ruf</span> mich <span class=\"r-sep\">an</span>."
+              ],
+              "gloss": "«Cada vez que» en pasado, y todo lo presente o futuro."
+            },
+            {
+              "title": "wann: pregunta",
+              "ex": [
+                "<span class=\"r-sub\">Wann</span> <span class=\"r-verb\">kommst</span> <span class=\"r-nom\">du</span>?",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">weiß</span> nicht, <span class=\"r-sub\">wann</span> <span class=\"r-nom\">der Zug</span> <span class=\"r-verb\">fährt</span>."
+              ],
+              "gloss": "Solo para preguntar, también de forma indirecta."
+            }
+          ]
+        },
+        {
+          "h": "La forma: ¿qué «cuando»?"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "pasado",
+              "presente / futuro"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "una sola vez",
+                "<b>als</b>",
+                "<b>wenn</b>"
+              ],
+              [
+                "repetido",
+                "<b>wenn</b> (immer wenn)",
+                "<b>wenn</b>"
+              ],
+              [
+                "pregunta",
+                "<b>wann</b>",
+                "<b>wann</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "timeline": {
+            "caption": "als frente a wenn en el pasado",
+            "points": [
+              {
+                "at": -60,
+                "label": "als: una vez"
+              }
+            ],
+            "spans": [
+              {
+                "from": -95,
+                "to": -20,
+                "label": "wenn: cada vez que…",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Pistas",
+            "words": [
+              "immer wenn",
+              "jedes Mal wenn",
+              "damals, als",
+              "an dem Tag, als",
+              "wann?"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>wenn</i> también es «si» condicional: <i>Wenn ich Zeit habe, komme ich</i>. Pero «si» en preguntas indirectas es <b>ob</b>: <i>Ich weiß nicht, <b>ob</b> ich Zeit habe</i>, nunca <s>wenn ich Zeit habe</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "9.1",
+              "label": "weil, dass, wenn"
+            },
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            },
+            {
+              "idx": "8.3",
+              "label": "Preguntas"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -637,6 +936,150 @@
       "title": "obwohl, damit y um … zu",
       "level": "B1",
       "rule": "<b>obwohl</b> (aunque) expresa contraste; <b>damit</b> (para que) expresa finalidad con sujetos distintos; <b>um … zu</b> + infinitivo expresa finalidad cuando el sujeto es <b>el mismo</b>: <i>Ich lerne Deutsch, <b>um</b> in Berlin <b>zu arbeiten</b></i>.",
+      "lesson": [
+        {
+          "def": "<b>obwohl</b> expresa una concesión («aunque»); <b>damit</b> y <b>um … zu</b> expresan finalidad («para que», «para»). <i>um … zu</i> se usa con infinitivo cuando el sujeto de las dos frases es el mismo."
+        },
+        {
+          "scene": {
+            "title": "Decisiones",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gehe</span> joggen, <span class=\"r-sub\">obwohl</span> <span class=\"r-nom\">es</span> <span class=\"r-verb\">regnet</span>.",
+                "es": "Salgo a correr aunque llueve."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trainiere</span> viel, <span class=\"r-sub\">um</span> beim Marathon fit <span class=\"r-sub\">zu</span> <span class=\"r-verb\">sein</span>.",
+                "es": "Entreno mucho para estar en forma en el maratón."
+              },
+              {
+                "de": "<span class=\"r-nom\">Meine Frau</span> <span class=\"r-verb\">kocht</span> gesund, <span class=\"r-sub\">damit</span> <span class=\"r-nom\">ich</span> genug Energie <span class=\"r-verb\">habe</span>.",
+                "es": "Mi mujer cocina sano para que yo tenga energía suficiente."
+              },
+              {
+                "de": "<span class=\"r-sub\">Obwohl</span> <span class=\"r-nom\">ich</span> müde <span class=\"r-verb\">bin</span>, <span class=\"r-verb\">laufe</span> <span class=\"r-nom\">ich</span> weiter.",
+                "es": "Aunque estoy cansado, sigo corriendo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "obwohl: a pesar de que",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">kommt</span>, <span class=\"r-sub\">obwohl</span> <span class=\"r-nom\">er</span> keine Zeit <span class=\"r-verb\">hat</span>."
+              ],
+              "gloss": "Verbo al final. Su pareja en la principal es <i>trotzdem</i> (→ 14.3)."
+            },
+            {
+              "title": "um … zu: mismo sujeto",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">spare</span>, <span class=\"r-sub\">um</span> ein Auto <span class=\"r-sub\">zu</span> <span class=\"r-verb\">kaufen</span>."
+              ],
+              "gloss": "Yo ahorro, yo compro: infinitivo con <i>zu</i> al final."
+            },
+            {
+              "title": "damit: sujetos distintos",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">spare</span>, <span class=\"r-sub\">damit</span> <span class=\"r-nom\">meine Tochter</span> <span class=\"r-verb\">studieren</span> <span class=\"r-verb\">kann</span>."
+              ],
+              "gloss": "Yo ahorro, ella estudia: frase completa con verbo al final."
+            },
+            {
+              "title": "Separables con zu",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">stehe</span> früh <span class=\"r-sep\">auf</span>, <span class=\"r-sub\">um</span> den Zug <span class=\"r-verb\">mitzunehmen</span>."
+              ],
+              "gloss": "<i>zu</i> se mete entre prefijo y verbo: <i>an<b>zu</b>rufen</i>, <i>auf<b>zu</b>stehen</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: finalidad y concesión"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "conector",
+              "estructura",
+              "ejemplo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "finalidad, mismo sujeto",
+                "um … zu",
+                "infinitivo con zu al final",
+                "…, um Deutsch zu lernen."
+              ],
+              [
+                "finalidad, distinto sujeto",
+                "damit",
+                "verbo conjugado al final",
+                "…, damit du Deutsch lernst."
+              ],
+              [
+                "concesión",
+                "obwohl",
+                "verbo conjugado al final",
+                "…, obwohl es schwer ist."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "…,",
+            "+",
+            "um",
+            "+",
+            "complementos",
+            "+",
+            "zu + INFINITIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Finalidad y concesión",
+            "words": [
+              "um … zu",
+              "damit",
+              "obwohl",
+              "trotzdem",
+              "ohne … zu",
+              "statt … zu"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "«Para» + infinitivo no es <s>für</s> + infinitivo: <s>Ich lerne für arbeiten</s> → <i>Ich lerne, <b>um</b> zu arbeiten</i>. <i>für</i> va solo con sustantivos: <i>für die Arbeit</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "9.1",
+              "label": "weil, dass, wenn"
+            },
+            {
+              "idx": "14.3",
+              "label": "trotzdem"
+            },
+            {
+              "idx": "4.1",
+              "label": "für + Acusativo"
+            },
+            {
+              "idx": "11.2",
+              "label": "Separables con zu"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -921,6 +1364,149 @@
       "title": "Subordinada primero y el clúster de verbos",
       "level": "B1",
       "rule": "Si la subordinada va <b>delante</b>, cuenta entera como posición 1 → la principal empieza con su verbo: <i><b>Weil ich krank bin</b>, <b>bleibe</b> ich zu Hause</i> (patrón «…verbo <b>, verbo</b>…»). Y cuando la subordinada lleva Perfekt o modal, los verbos se apilan al final en <b>clúster</b>: primero el participio/infinitivo, último el conjugado: <i>…weil ich viel <b>gearbeitet habe</b></i>, <i>…weil er nicht <b>kommen kann</b></i>.",
+      "lesson": [
+        {
+          "def": "Si la subordinada va <b>delante</b>, cuenta como posición 1: la principal empieza <b>directamente con el verbo</b> (verbo, coma, verbo). Si en la subordinada hay varios verbos, el <b>conjugado va el último</b>."
+        },
+        {
+          "scene": {
+            "title": "Después del trabajo",
+            "lines": [
+              {
+                "de": "<span class=\"r-sub\">Nachdem</span> <span class=\"r-nom\">ich</span> <span class=\"r-verb\">gegessen</span> <span class=\"r-verb\">habe</span>, <span class=\"r-verb\">rufe</span> <span class=\"r-nom\">ich</span> dich <span class=\"r-sep\">an</span>.",
+                "es": "Después de haber comido, te llamo."
+              },
+              {
+                "de": "<span class=\"r-sub\">Weil</span> <span class=\"r-nom\">ich</span> heute länger <span class=\"r-verb\">arbeiten</span> <span class=\"r-verb\">muss</span>, <span class=\"r-verb\">komme</span> <span class=\"r-nom\">ich</span> später.",
+                "es": "Como hoy tengo que trabajar más, llego más tarde."
+              },
+              {
+                "de": "<span class=\"r-sub\">Dass</span> <span class=\"r-nom\">du</span> so viel <span class=\"r-verb\">arbeitest</span>, <span class=\"r-verb\">finde</span> <span class=\"r-nom\">ich</span> nicht gut.",
+                "es": "Que trabajes tanto no me parece bien."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">weiß</span>, <span class=\"r-sub\">dass</span> <span class=\"r-nom\">ich</span> mehr Pausen <span class=\"r-verb\">machen</span> <span class=\"r-verb\">sollte</span>.",
+                "es": "Sé que debería hacer más pausas."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Subordinada primero: verbo, verbo",
+              "ex": [
+                "<span class=\"r-sub\">Wenn</span> <span class=\"r-nom\">ich</span> Zeit <span class=\"r-verb\">habe</span>, <span class=\"r-verb\">lese</span> <span class=\"r-nom\">ich</span>."
+              ],
+              "gloss": "Detrás de la coma, verbo conjugado y después el sujeto."
+            },
+            {
+              "title": "Perfekt en subordinada: participio + haben",
+              "ex": [
+                "…, <span class=\"r-sub\">weil</span> <span class=\"r-nom\">ich</span> den Bus <span class=\"r-verb\">verpasst</span> <span class=\"r-verb\">habe</span>."
+              ],
+              "gloss": "El auxiliar conjugado cierra la frase."
+            },
+            {
+              "title": "Modal en subordinada: infinitivo + modal",
+              "ex": [
+                "…, <span class=\"r-sub\">dass</span> <span class=\"r-nom\">er</span> morgen <span class=\"r-verb\">kommen</span> <span class=\"r-verb\">kann</span>."
+              ],
+              "gloss": "El modal conjugado, último."
+            },
+            {
+              "title": "Separable en subordinada: junto",
+              "ex": [
+                "…, <span class=\"r-sub\">wenn</span> <span class=\"r-nom\">der Film</span> <span class=\"r-verb\">anfängt</span>."
+              ],
+              "gloss": "El prefijo vuelve a pegarse al verbo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el clúster de verbos al final"
+        },
+        {
+          "table": {
+            "head": [
+              "tipo",
+              "principal",
+              "subordinada"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Perfekt",
+                "Er <b>hat</b> angerufen.",
+                "…, weil er angerufen <b>hat</b>."
+              ],
+              [
+                "Modal",
+                "Sie <b>muss</b> arbeiten.",
+                "…, weil sie arbeiten <b>muss</b>."
+              ],
+              [
+                "Pasiva",
+                "Es <b>wird</b> gebaut.",
+                "…, weil es gebaut <b>wird</b>."
+              ],
+              [
+                "Separable",
+                "Er <b>ruft</b> an.",
+                "…, weil er <b>anruft</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUBORDINADA (… VERBO)",
+            "+",
+            ",",
+            "+",
+            "VERBO",
+            "+",
+            "SUJETO",
+            "+",
+            "resto"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Conectores de tiempo",
+            "words": [
+              "nachdem",
+              "bevor",
+              "während",
+              "sobald",
+              "seitdem",
+              "bis"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Error típico: mantener el orden normal tras la subordinada: <s>Wenn ich Zeit habe, ich lese</s> → <i>Wenn ich Zeit habe, <b>lese ich</b></i>. La subordinada ya ocupa la posición 1."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.2",
+              "label": "La inversión"
+            },
+            {
+              "idx": "9.5",
+              "label": "Modelo de campos"
+            },
+            {
+              "idx": "9.1",
+              "label": "Mecánica básica"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -1210,6 +1796,147 @@
       "title": "Análisis visual: la subordinada en el modelo de campos",
       "level": "B1",
       "rule": "En la <b>subordinada</b> el modelo de campos cambia: el <b>conector</b> (<i>weil, dass, ob, wenn…</i>) ocupa la <b>linke Klammer</b>, el Vorfeld queda vacío y <b>todo el verbo</b> se va a la <b>rechte Klammer</b>, con el conjugado al final. Y una subordinada entera puede ocupar el <b>Vorfeld</b> de la principal (<i>Wenn es regnet, bleiben…</i>) o su <b>Nachfeld</b> (<i>…, weil er krank ist</i>).",
+      "lesson": [
+        {
+          "def": "En el modelo de campos, la subordinada tiene el <b>Vorfeld vacío</b>: la <b>conjunción</b> ocupa la linke Klammer y <b>todos los verbos</b> se acumulan en la rechte Klammer."
+        },
+        {
+          "scene": {
+            "title": "Frases para analizar",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">glaube</span>, <span class=\"r-sub\">dass</span> <span class=\"r-nom\">sie</span> gestern <span class=\"r-verb\">angerufen</span> <span class=\"r-verb\">hat</span>.",
+                "es": "Creo que ayer llamó."
+              },
+              {
+                "de": "<span class=\"r-sub\">Ob</span> <span class=\"r-nom\">er</span> <span class=\"r-verb\">kommen</span> <span class=\"r-verb\">wird</span>, <span class=\"r-verb\">weiß</span> <span class=\"r-nom\">ich</span> nicht.",
+                "es": "No sé si vendrá."
+              },
+              {
+                "de": "<span class=\"r-nom\">Das ist der Mann</span>, <span class=\"r-sub\">der</span> neben uns <span class=\"r-verb\">wohnt</span>.",
+                "es": "Ese es el hombre que vive a nuestro lado."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Conjunción en la linke Klammer",
+              "ex": [
+                "<span class=\"r-sub\">weil</span> <span class=\"r-nom\">ich</span> müde <span class=\"r-verb\">bin</span>"
+              ],
+              "gloss": "Donde en la principal estaría el verbo, aquí está <i>weil</i>."
+            },
+            {
+              "title": "Relativo: el pronombre abre",
+              "ex": [
+                "…, <span class=\"r-sub\">die</span> <span class=\"r-nom\">ich</span> gestern <span class=\"r-verb\">getroffen</span> <span class=\"r-verb\">habe</span>"
+              ],
+              "gloss": "El pronombre relativo (y su preposición) hacen de conector."
+            },
+            {
+              "title": "La subordinada como bloque de la principal",
+              "ex": [
+                "<span class=\"r-sub\">Dass</span> <span class=\"r-nom\">du</span> <span class=\"r-verb\">kommst</span>, <span class=\"r-verb\">freut</span> mich."
+              ],
+              "gloss": "Toda la subordinada ocupa el Vorfeld de la principal."
+            }
+          ]
+        },
+        {
+          "h": "La forma: principal y subordinada en el mismo esquema"
+        },
+        {
+          "table": {
+            "head": [
+              "Vorfeld",
+              "linke Klammer",
+              "Mittelfeld",
+              "rechte Klammer",
+              "Nachfeld"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Ich",
+                "<b>glaube</b>",
+                "—",
+                "—",
+                "dass sie angerufen hat."
+              ],
+              [
+                "—",
+                "<b>dass</b>",
+                "sie gestern",
+                "<b>angerufen hat</b>",
+                ""
+              ],
+              [
+                "Ob er kommt,",
+                "<b>weiß</b>",
+                "ich nicht.",
+                "",
+                ""
+              ],
+              [
+                "—",
+                "<b>der</b>",
+                "neben uns",
+                "<b>wohnt</b>",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "(vacío)",
+            "+",
+            "CONJUNCIÓN",
+            "+",
+            "Mittelfeld",
+            "+",
+            "VERBOS"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Ocupan la linke Klammer en la subordinada",
+            "words": [
+              "dass",
+              "weil",
+              "ob",
+              "wenn",
+              "als",
+              "der/die/das (relativo)",
+              "wer/was/wo"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "Por eso la regla «el verbo al final» no es arbitraria: es el mismo paréntesis de la principal, solo que el hueco del verbo lo ocupa la conjunción."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.5",
+              "label": "Modelo de campos"
+            },
+            {
+              "idx": "9.4",
+              "label": "El clúster de verbos"
+            },
+            {
+              "idx": "19.18",
+              "label": "Pronombres relativos"
+            }
+          ]
+        }
+      ],
       "syntax": {
         "id": "b09-syn",
         "sentences": [

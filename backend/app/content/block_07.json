@@ -21,6 +21,142 @@
       "title": "La regla TeKaMoLo",
       "level": "B1",
       "rule": "Orden neutro de los complementos en el «medio» de la frase: <b>Te</b>mporal (gestern, um 8 Uhr) → <b>Ka</b>usal (wegen des Regens) → <b>Mo</b>dal (mit dem Auto, schnell) → <b>Lo</b>kal (nach Berlin, im Park). Es lo contrario del español, que suele acabar con el tiempo: «voy a Berlín mañana» = <i>Ich fahre <b>morgen nach Berlin</b></i>.",
+      "lesson": [
+        {
+          "def": "Cuando en el centro de la frase hay varios complementos circunstanciales, el orden habitual es <b>TeKaMoLo</b>: <b>Te</b>mporal (cuándo) → <b>Ka</b>usal (por qué) → <b>Mo</b>dal (cómo) → <b>Lo</b>kal (dónde, adónde)."
+        },
+        {
+          "scene": {
+            "title": "Contando el día",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">fahre</span> morgen wegen des Streiks mit dem Rad zur Arbeit.",
+                "es": "Mañana, por la huelga, voy en bici al trabajo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">waren</span> gestern trotz des Regens lange im Park.",
+                "es": "Ayer, a pesar de la lluvia, estuvimos mucho tiempo en el parque."
+              },
+              {
+                "de": "<span class=\"r-verb\">Kommst</span> <span class=\"r-nom\">du</span> heute Abend mit dem Auto zu mir?",
+                "es": "¿Vienes esta noche en coche a mi casa?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">komme</span> heute Abend zu Fuß.",
+                "es": "No, esta noche voy andando."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Te → Lo: lo más básico",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gehe</span> am Montag ins Kino."
+              ],
+              "gloss": "Primero cuándo, al final dónde. <s>Ich gehe ins Kino am Montag</s> suena extranjero."
+            },
+            {
+              "title": "Te → Mo → Lo",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">fährt</span> jeden Tag mit dem Bus zur Uni."
+              ],
+              "gloss": "Tiempo, manera, lugar."
+            },
+            {
+              "title": "Con los cuatro",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">bleibt</span> heute wegen der Grippe allein zu Hause."
+              ],
+              "gloss": "Cuándo → por qué → cómo → dónde."
+            },
+            {
+              "title": "Cualquiera puede ir a la posición 1",
+              "ex": [
+                "Morgen <span class=\"r-verb\">fahre</span> <span class=\"r-nom\">ich</span> mit dem Rad zur Arbeit."
+              ],
+              "gloss": "Si un complemento abre la frase, el sujeto pasa detrás del verbo (→ 8.2) y el resto conserva su orden."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el orden del centro de la frase"
+        },
+        {
+          "table": {
+            "head": [
+              "Te · wann?",
+              "Ka · warum?",
+              "Mo · wie?",
+              "Lo · wo? wohin?"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "heute, um acht, am Montag",
+                "wegen …, deshalb",
+                "mit dem Zug, schnell, gern",
+                "in Wien, nach Hause, hier"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "Sujeto",
+            "+",
+            "Verbo",
+            "+",
+            "Te",
+            "+",
+            "Ka",
+            "+",
+            "Mo",
+            "+",
+            "Lo"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Preguntas de TeKaMoLo",
+            "words": [
+              "wann?",
+              "warum?",
+              "wie?",
+              "wo?",
+              "wohin?",
+              "woher?"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Es una tendencia, no una ley: lo que quieres <b>destacar</b> suele ir al final. Y los pronombres van antes que todo esto: <i>Ich gebe <b>es dir</b> morgen</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.1",
+              "label": "V2"
+            },
+            {
+              "idx": "8.2",
+              "label": "La inversión"
+            },
+            {
+              "idx": "3.2",
+              "label": "Orden de los objetos"
+            },
+            {
+              "idx": "7.3",
+              "label": "Dónde va nicht"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -327,6 +463,172 @@
       "title": "Adverbios de frecuencia y tiempo",
       "level": "A2",
       "rule": "Los de frecuencia — <b>immer</b> (siempre), <b>oft</b> (a menudo), <b>manchmal</b> (a veces), <b>selten</b> (rara vez), <b>nie</b> (nunca) — van normalmente <b>justo después del verbo conjugado</b> (o del sujeto si hay inversión). Los de tiempo — <i>heute, morgen, gestern, jetzt, bald, schon, noch</i> — pueden abrir la frase en posición 1, provocando inversión.",
+      "lesson": [
+        {
+          "def": "Los <b>adverbios de frecuencia</b> (<i>immer, oft, manchmal, selten, nie</i>) y de <b>tiempo</b> (<i>heute, jetzt, bald, schon, noch</i>) van normalmente justo <b>detrás del verbo conjugado</b> o al principio de la frase."
+        },
+        {
+          "scene": {
+            "title": "Hábitos",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Gehst</span> <span class=\"r-nom\">du</span> oft ins Fitnessstudio?",
+                "es": "¿Vas a menudo al gimnasio?"
+              },
+              {
+                "de": "Nein, nur manchmal. Aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">gehe</span> jeden Tag spazieren.",
+                "es": "No, solo a veces. Pero salgo a pasear todos los días."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> noch nie Yoga <span class=\"r-verb\">gemacht</span>.",
+                "es": "Nunca he hecho yoga."
+              },
+              {
+                "de": "Wirklich? <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">mache</span> das schon seit Jahren!",
+                "es": "¿De verdad? ¡Yo lo hago desde hace años!"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Frecuencia detrás del verbo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trinke</span> immer Kaffee.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">kommt</span> nie zu spät."
+              ],
+              "gloss": "Nunca entre sujeto y verbo: <s>Ich immer trinke</s>."
+            },
+            {
+              "title": "Al principio para destacar",
+              "ex": [
+                "Manchmal <span class=\"r-verb\">arbeite</span> <span class=\"r-nom\">ich</span> am Wochenende."
+              ],
+              "gloss": "Entonces se invierte sujeto y verbo."
+            },
+            {
+              "title": "schon, noch, erst",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> schon fertig.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">schläft</span> noch.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ist</span> erst drei Jahre alt."
+              ],
+              "gloss": "<i>schon</i> = ya; <i>noch</i> = todavía; <i>erst</i> = solo (menos de lo esperado), no hasta."
+            }
+          ]
+        },
+        {
+          "h": "La forma: la escala de frecuencia"
+        },
+        {
+          "bars": {
+            "caption": "¿Con qué frecuencia?",
+            "unit": " %",
+            "items": [
+              [
+                "immer",
+                100
+              ],
+              [
+                "fast immer",
+                90
+              ],
+              [
+                "meistens",
+                75
+              ],
+              [
+                "oft",
+                60
+              ],
+              [
+                "manchmal",
+                35
+              ],
+              [
+                "selten",
+                15
+              ],
+              [
+                "fast nie",
+                5
+              ],
+              [
+                "nie",
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "positivo",
+              "negativo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ya / todavía",
+                "schon (ya)",
+                "noch nicht (todavía no)"
+              ],
+              [
+                "todavía / ya no",
+                "noch (aún)",
+                "nicht mehr (ya no)"
+              ],
+              [
+                "alguna vez / nunca",
+                "schon einmal",
+                "noch nie"
+              ]
+            ],
+            "caption": "Parejas con schon y noch"
+          }
+        },
+        {
+          "signals": {
+            "title": "Frecuencia y tiempo",
+            "words": [
+              "immer",
+              "oft",
+              "manchmal",
+              "selten",
+              "nie",
+              "schon",
+              "noch",
+              "erst",
+              "bald",
+              "jetzt"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "«Ya no» no es <s>schon nicht</s>, sino <i>nicht mehr</i>: <i>Ich rauche <b>nicht mehr</b></i>. Y «todavía no» es <i>noch nicht</i>: <i>Er ist <b>noch nicht</b> da</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "7.1",
+              "label": "TeKaMoLo"
+            },
+            {
+              "idx": "7.3",
+              "label": "Dónde va nicht"
+            },
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -649,6 +951,154 @@
       "title": "Dónde va nicht",
       "level": "B1",
       "rule": "Para negar <b>toda la frase</b>, <b>nicht</b> va lo más al final posible — pero <b>delante</b> de: la parte no conjugada del verbo (participio, infinitivo, prefijo separable), los adjetivos tras <i>sein</i>, y los complementos de lugar/dirección. Para negar <b>un elemento concreto</b>, nicht va justo delante de ese elemento: <i>Ich komme <b>nicht heute</b>, sondern morgen</i>.",
+      "lesson": [
+        {
+          "def": "<b>nicht</b> niega. Si niega <b>toda la frase</b>, va lo más al <b>final</b> posible, pero <b>antes</b> de la segunda parte del verbo y de los complementos muy ligados al verbo. Si niega <b>una sola palabra</b>, va justo delante de ella."
+        },
+        {
+          "scene": {
+            "title": "Un mal día",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">finde</span> meinen Schlüssel nicht.",
+                "es": "No encuentro mi llave."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kann</span> heute nicht <span class=\"r-verb\">kommen</span>. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> nicht gesund.",
+                "es": "Hoy no puedo venir. No estoy bien."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">fahre</span> nicht nach Hause, sondern zum Arzt.",
+                "es": "No voy a casa, sino al médico."
+              },
+              {
+                "de": "Und morgen <span class=\"r-verb\">arbeite</span> <span class=\"r-nom\">ich</span> auch nicht.",
+                "es": "Y mañana tampoco trabajo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Al final de la frase simple",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">kenne</span> den Mann nicht.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">kommt</span> heute nicht."
+              ],
+              "gloss": "Detrás de objetos y de expresiones de tiempo concreto."
+            },
+            {
+              "title": "Antes de la segunda parte del verbo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> das nicht <span class=\"r-verb\">gewusst</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ruft</span> mich nicht <span class=\"r-sep\">an</span>."
+              ],
+              "gloss": "Antes del participio, del infinitivo y del prefijo separable."
+            },
+            {
+              "title": "Antes de adjetivos y de lugares de destino",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> nicht teuer.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fahren</span> nicht nach Berlin."
+              ],
+              "gloss": "Antes del predicado con <i>sein</i> y de los complementos de lugar con preposición."
+            },
+            {
+              "title": "Negación de una palabra (+ sondern)",
+              "ex": [
+                "Nicht <span class=\"r-nom\">ich</span>, sondern <span class=\"r-nom\">mein Bruder</span> <span class=\"r-verb\">hat</span> angerufen."
+              ],
+              "gloss": "Delante de lo que niegas, y lo corregido con <i>sondern</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: dónde va nicht"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "nicht va…",
+              "ejemplo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "verbo simple + objeto",
+                "al final",
+                "Ich verstehe das <b>nicht</b>."
+              ],
+              [
+                "verbo compuesto",
+                "antes del participio / infinitivo",
+                "Ich habe <b>nicht</b> geschlafen."
+              ],
+              [
+                "separable",
+                "antes del prefijo",
+                "Sie kommt <b>nicht</b> mit."
+              ],
+              [
+                "sein + adjetivo",
+                "antes del adjetivo",
+                "Er ist <b>nicht</b> müde."
+              ],
+              [
+                "lugar / dirección",
+                "antes de la preposición",
+                "Ich gehe <b>nicht</b> ins Kino."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "… objeto / tiempo",
+            "+",
+            "nicht",
+            "+",
+            "adjetivo / lugar / participio / prefijo"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Para negar",
+            "words": [
+              "nicht",
+              "kein",
+              "nie",
+              "nichts",
+              "niemand",
+              "nirgends",
+              "sondern"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Con sustantivo sin artículo o con <i>ein</i>, se niega con <b>kein</b>, no con <i>nicht</i>: <i>Ich habe <b>keine</b> Zeit</i>, no <s>Ich habe nicht Zeit</s>. Y la doble negación del español («no viene nadie») no existe: <i>Es kommt <b>niemand</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "1.3",
+              "label": "kein"
+            },
+            {
+              "idx": "14.2",
+              "label": "aber vs. sondern"
+            },
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",

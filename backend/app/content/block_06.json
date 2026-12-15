@@ -21,6 +21,138 @@
       "title": "El comparativo: -er + als",
       "level": "A2",
       "rule": "Se forma <b>siempre</b> con <b>-er</b>: <i>klein → klein<b>er</b></i>, <i>interessant → interessant<b>er</b></i> — da igual lo largo que sea el adjetivo. Los monosílabos con a/o/u suelen añadir <b>Umlaut</b>: <i>alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger</i>. «Que» comparativo = <b>als</b>: <i>Er ist älter <b>als</b> ich</i>.",
+      "lesson": [
+        {
+          "def": "El <b>comparativo</b> se forma añadiendo <b>-er</b> al adjetivo (<i>schnell → schneller</i>). Muchos adjetivos cortos llevan además <b>Umlaut</b> (<i>alt → älter</i>). El segundo término se introduce con <b>als</b> («que»)."
+        },
+        {
+          "scene": {
+            "title": "Comparando pisos",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Die Wohnung</span> in der Altstadt <span class=\"r-verb\">ist</span> <span class=\"r-adj\">schöner</span>, aber <span class=\"r-adj\">teurer</span>.",
+                "es": "El piso del casco antiguo es más bonito, pero más caro."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die andere</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">größer</span> als <span class=\"r-nom\">diese</span> und <span class=\"r-adj\">näher</span> am Büro.",
+                "es": "El otro es más grande que este y está más cerca de la oficina."
+              },
+              {
+                "de": "Dann <span class=\"r-verb\">nehmen</span> <span class=\"r-nom\">wir</span> <span class=\"r-akk\">die größere</span>!",
+                "es": "¡Entonces cogemos el más grande!"
+              },
+              {
+                "de": "Ja, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">fahre</span> lieber <span class=\"r-adj\">kürzer</span> zur Arbeit.",
+                "es": "Sí, prefiero tardar menos en llegar al trabajo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Comparar dos cosas: -er + als",
+              "ex": [
+                "<span class=\"r-nom\">Berlin</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">größer</span> als München.",
+                "<span class=\"r-nom\">Mein Bruder</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">älter</span> als <span class=\"r-nom\">ich</span>."
+              ],
+              "gloss": "Detrás de <i>als</i> va el mismo caso que en el primer término: <i>als ich</i>, no <s>als mich</s>."
+            },
+            {
+              "title": "Delante del sustantivo: -er + terminación",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">suche</span> <span class=\"r-akk\">eine</span> <span class=\"r-adj\">billigere</span> Wohnung.",
+                "<span class=\"r-nom\">ein</span> <span class=\"r-adj\">schnellerer</span> Zug"
+              ],
+              "gloss": "El comparativo se declina como cualquier adjetivo."
+            },
+            {
+              "title": "Cada vez más: immer + comparativo",
+              "ex": [
+                "Es wird immer kälter.",
+                "Die Mieten werden immer teurer."
+              ],
+              "gloss": "«Cada vez más frío» → <i>immer kälter</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el comparativo"
+        },
+        {
+          "table": {
+            "head": [
+              "tipo",
+              "positivo",
+              "comparativo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "regular",
+                "schnell, klein, billig",
+                "schnell<b>er</b>, klein<b>er</b>, billig<b>er</b>"
+              ],
+              [
+                "con Umlaut (cortos con a, o, u)",
+                "alt, groß, jung, kurz",
+                "<b>ä</b>lt<b>er</b>, gr<b>ö</b>ß<b>er</b>, j<b>ü</b>ng<b>er</b>, k<b>ü</b>rz<b>er</b>"
+              ],
+              [
+                "-el / -er pierden la e",
+                "dunkel, teuer",
+                "dunk<b>ler</b>, teu<b>rer</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ADJETIVO + -er",
+            "+",
+            "als",
+            "+",
+            "segundo término"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Comparativos con Umlaut",
+            "words": [
+              "älter",
+              "größer",
+              "jünger",
+              "kürzer",
+              "länger",
+              "wärmer",
+              "kälter",
+              "stärker"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No digas <s>mehr schnell</s> como «más rápido»: el alemán no usa <i>mehr</i> + adjetivo, añade <i>-er</i>. Y «que» en comparaciones es <b>als</b>, no <s>wie</s> ni <s>dass</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "6.2",
+              "label": "El superlativo"
+            },
+            {
+              "idx": "6.3",
+              "label": "Irregulares e igualdad"
+            },
+            {
+              "idx": "5.1",
+              "label": "Declinación del adjetivo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "exception",
@@ -310,6 +442,139 @@
       "title": "El superlativo: am -sten / der -ste",
       "level": "A2",
       "rule": "Dos formas: <b>am + -sten</b> cuando va tras el verbo, sin sustantivo (<i>Dieser Weg ist <b>am kürzesten</b></i>), y <b>der/die/das + -ste</b> delante de sustantivo o como «el más…» (<i><b>der kürzeste</b> Weg</i>). Adjetivos en -t, -d, -s, -z añaden <b>-esten</b>: <i>am ält<b>esten</b>, am kürz<b>esten</b></i>. El Umlaut del comparativo se mantiene.",
+      "lesson": [
+        {
+          "def": "El <b>superlativo</b> tiene dos formas: <b>am + -sten</b> (detrás del verbo o como adverbio) y <b>der/die/das + -ste</b> (delante del sustantivo, declinado)."
+        },
+        {
+          "scene": {
+            "title": "Viaje por Austria",
+            "lines": [
+              {
+                "de": "Welcher Berg <span class=\"r-verb\">ist</span> <span class=\"r-nom\">der höchste</span> in Österreich?",
+                "es": "¿Qué montaña es la más alta de Austria?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Großglockner</span>. Aber <span class=\"r-adj\">am schönsten</span> <span class=\"r-verb\">finde</span> <span class=\"r-nom\">ich</span> den Dachstein.",
+                "es": "El Großglockner. Pero el que más bonito me parece es el Dachstein."
+              },
+              {
+                "de": "Und welche Stadt <span class=\"r-verb\">magst</span> <span class=\"r-nom\">du</span> <span class=\"r-adj\">am liebsten</span>?",
+                "es": "¿Y qué ciudad te gusta más?"
+              },
+              {
+                "de": "Salzburg. <span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">die schönste</span> Altstadt, die <span class=\"r-nom\">ich</span> <span class=\"r-verb\">kenne</span>.",
+                "es": "Salzburgo. Es el casco antiguo más bonito que conozco."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "am …sten: detrás de sein y con verbos",
+              "ex": [
+                "<span class=\"r-nom\">Dieser Zug</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">am schnellsten</span>.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">läuft</span> <span class=\"r-adj\">am schnellsten</span>."
+              ],
+              "gloss": "Es la forma que sirve siempre como predicado y como adverbio."
+            },
+            {
+              "title": "der/die/das …ste: delante del sustantivo",
+              "ex": [
+                "<span class=\"r-nom\">der</span> <span class=\"r-adj\">schnellste</span> Zug",
+                "mit <span class=\"r-dat\">dem</span> <span class=\"r-adj\">besten</span> Freund"
+              ],
+              "gloss": "Se declina como un adjetivo tras <i>der</i> (débil)."
+            },
+            {
+              "title": "-esten después de -d, -t, -s, -ß, -z",
+              "ex": [
+                "am ältesten, am kürzesten, am heißesten"
+              ],
+              "gloss": "Se añade una <i>e</i> para poder pronunciarlo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: dos superlativos"
+        },
+        {
+          "table": {
+            "head": [
+              "positivo",
+              "comparativo",
+              "am …sten",
+              "der/die/das …ste"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "klein",
+                "kleiner",
+                "am klein<b>sten</b>",
+                "der klein<b>ste</b>"
+              ],
+              [
+                "alt",
+                "älter",
+                "am ält<b>esten</b>",
+                "der ält<b>este</b>"
+              ],
+              [
+                "groß",
+                "größer",
+                "am größ<b>ten</b>",
+                "der größ<b>te</b>"
+              ],
+              [
+                "kurz",
+                "kürzer",
+                "am kürz<b>esten</b>",
+                "der kürz<b>este</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "am",
+            "+",
+            "ADJETIVO + -sten"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Superlativos frecuentes",
+            "words": [
+              "am besten",
+              "am liebsten",
+              "am meisten",
+              "am größten",
+              "am höchsten",
+              "der/die/das erste"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>groß</i> hace <i>am größ<b>t</b>en</i> (sin <i>e</i>, aunque acabe en <i>-ß</i>). Y «el más interesante de todos» → <i>der interessanteste von allen</i>, no <s>der meiste interessant</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "6.1",
+              "label": "El comparativo"
+            },
+            {
+              "idx": "6.3",
+              "label": "Irregulares e igualdad"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -629,6 +894,157 @@
       "title": "Irregulares y comparación de igualdad",
       "level": "A2",
       "rule": "Irregulares imprescindibles: <b>gut → besser → am besten</b>, <b>viel → mehr → am meisten</b>, <b>gern → lieber → am liebsten</b> (para preferencias con verbos), <b>hoch → höher → am höchsten</b>, <b>nah → näher → am nächsten</b>. Igualdad: <b>so … wie</b> (<i>Er ist <b>so</b> groß <b>wie</b> ich</i>); desigualdad con <b>als</b>.",
+      "lesson": [
+        {
+          "def": "Unos pocos adjetivos y adverbios muy usados tienen <b>formas irregulares</b> (<i>gut – besser – am besten</i>). Para decir que dos cosas son <b>iguales</b> se usa <b>so … wie</b> («tan … como»)."
+        },
+        {
+          "scene": {
+            "title": "En la cafetería",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Der Kuchen</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">gut</span>, aber <span class=\"r-nom\">die Torte</span> <span class=\"r-verb\">ist</span> <span class=\"r-adj\">besser</span>.",
+                "es": "La tarta está buena, pero la torta está mejor."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trinke</span> <span class=\"r-adj\">lieber</span> Tee als Kaffee.",
+                "es": "Prefiero el té al café."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">ich</span> <span class=\"r-verb\">trinke</span> <span class=\"r-adj\">am liebsten</span> heiße Schokolade!",
+                "es": "¡Y lo que más me gusta beber es chocolate caliente!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ist</span> hier so <span class=\"r-adj\">gut</span> wie in Wien.",
+                "es": "Aquí es tan bueno como en Viena."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Preferencias: gern – lieber – am liebsten",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lese</span> gern.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lese</span> lieber Romane.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lese</span> am liebsten Krimis."
+              ],
+              "gloss": "«Me gusta», «prefiero», «lo que más me gusta»."
+            },
+            {
+              "title": "Igualdad: so … wie",
+              "ex": [
+                "<span class=\"r-nom\">Anna</span> <span class=\"r-verb\">ist</span> so <span class=\"r-adj\">groß</span> wie <span class=\"r-nom\">ihr Vater</span>."
+              ],
+              "gloss": "Con el adjetivo en positivo, sin <i>-er</i>."
+            },
+            {
+              "title": "Desigualdad negativa: nicht so … wie",
+              "ex": [
+                "<span class=\"r-nom\">Der Film</span> <span class=\"r-verb\">ist</span> nicht so <span class=\"r-adj\">gut</span> wie das Buch."
+              ],
+              "gloss": "Más natural que «menos bueno que»."
+            },
+            {
+              "title": "Doble comparación: je … desto",
+              "ex": [
+                "Je mehr ich übe, desto besser spreche ich."
+              ],
+              "gloss": "«Cuanto más…, mejor…» (→ 14.4)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los irregulares"
+        },
+        {
+          "table": {
+            "head": [
+              "positivo",
+              "comparativo",
+              "superlativo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "gut",
+                "<b>besser</b>",
+                "am <b>besten</b>"
+              ],
+              [
+                "viel",
+                "<b>mehr</b>",
+                "am <b>meisten</b>"
+              ],
+              [
+                "gern",
+                "<b>lieber</b>",
+                "am <b>liebsten</b>"
+              ],
+              [
+                "hoch",
+                "<b>höher</b>",
+                "am <b>höchsten</b>"
+              ],
+              [
+                "nah",
+                "<b>näher</b>",
+                "am <b>nächsten</b>"
+              ],
+              [
+                "bald",
+                "<b>eher</b>",
+                "am <b>ehesten</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "so",
+            "+",
+            "ADJETIVO (positivo)",
+            "+",
+            "wie"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Comparar",
+            "words": [
+              "als",
+              "so … wie",
+              "nicht so … wie",
+              "genauso … wie",
+              "immer + -er",
+              "je … desto"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<b>als</b> con comparativo, <b>wie</b> con igualdad: <i>größer <b>als</b></i>, pero <i>so groß <b>wie</b></i>. Mezclarlos (<s>größer wie</s>) es frecuente en el habla regional, pero en estándar es un error."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "6.1",
+              "label": "El comparativo"
+            },
+            {
+              "idx": "6.2",
+              "label": "El superlativo"
+            },
+            {
+              "idx": "14.4",
+              "label": "je … desto"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",

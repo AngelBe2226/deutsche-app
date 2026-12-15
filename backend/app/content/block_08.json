@@ -26,6 +26,150 @@
       "title": "V2: el verbo, clavado en la posición 2",
       "level": "A1",
       "rule": "En una frase declarativa el verbo conjugado va en la <b>posición 2</b>. La posición 1 la ocupa <b>un solo elemento</b> — normalmente el sujeto, pero puede ser cualquier otra cosa (un adverbio, un complemento…). «Posición» = bloque de sentido completo: <i>Meine beste Freundin aus Wien</i> entero es UNA posición.",
+      "lesson": [
+        {
+          "def": "En la oración principal alemana, el <b>verbo conjugado</b> ocupa siempre la <b>posición 2</b>. No la palabra 2, sino el segundo <b>bloque</b> (Satzglied): lo que haya delante puede ser largo, pero es uno solo."
+        },
+        {
+          "scene": {
+            "title": "Presentándose en clase",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">heiße</span> Carla.",
+                "es": "Me llamo Carla."
+              },
+              {
+                "de": "<span class=\"r-nom\">Meine Familie und ich</span> <span class=\"r-verb\">wohnen</span> seit März in Leipzig.",
+                "es": "Mi familia y yo vivimos en Leipzig desde marzo."
+              },
+              {
+                "de": "Seit März <span class=\"r-verb\">lerne</span> <span class=\"r-nom\">ich</span> Deutsch.",
+                "es": "Desde marzo aprendo alemán."
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Kurs</span> <span class=\"r-verb\">macht</span> mir viel Spaß.",
+                "es": "El curso me gusta mucho."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "El bloque 1 puede ser largo",
+              "ex": [
+                "<span class=\"r-nom\">Die neue Kollegin aus Hamburg</span> <span class=\"r-verb\">spricht</span> fünf Sprachen."
+              ],
+              "gloss": "Todo «La nueva compañera de Hamburgo» es un bloque: el verbo va justo detrás."
+            },
+            {
+              "title": "Con verbo compuesto, solo la parte conjugada va en 2",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> gestern lange <span class=\"r-verb\">gearbeitet</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">müssen</span> jetzt <span class=\"r-verb\">gehen</span>."
+              ],
+              "gloss": "El resto del verbo se va al final (→ 8.4)."
+            },
+            {
+              "title": "Los conectores ADUSO no cuentan",
+              "ex": [
+                "Aber <span class=\"r-nom\">ich</span> <span class=\"r-verb\">habe</span> keine Zeit.",
+                "Und dann <span class=\"r-verb\">gehen</span> <span class=\"r-nom\">wir</span> essen."
+              ],
+              "gloss": "<i>und, aber, oder, denn, sondern</i> están en la «posición 0» (→ 14.1)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el esquema de la oración principal"
+        },
+        {
+          "table": {
+            "head": [
+              "posición 1",
+              "posición 2",
+              "centro",
+              "final"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Ich",
+                "<b>trinke</b>",
+                "morgens einen Kaffee.",
+                ""
+              ],
+              [
+                "Morgens",
+                "<b>trinke</b>",
+                "ich einen Kaffee.",
+                ""
+              ],
+              [
+                "Ich",
+                "<b>habe</b>",
+                "heute keinen Kaffee",
+                "getrunken."
+              ],
+              [
+                "Heute",
+                "<b>will</b>",
+                "ich keinen Kaffee",
+                "trinken."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "BLOQUE 1",
+            "+",
+            "VERBO conjugado",
+            "+",
+            "centro",
+            "+",
+            "(verbo 2)"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Ocupan la posición 0",
+            "words": [
+              "und",
+              "aber",
+              "oder",
+              "denn",
+              "sondern"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En español el verbo puede ir en cualquier sitio («mañana yo voy»); en alemán, si el verbo no está en la posición 2, la frase suena rota: <s>Morgen ich gehe</s> → <i>Morgen <b>gehe</b> ich</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.2",
+              "label": "La inversión"
+            },
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            },
+            {
+              "idx": "9.1",
+              "label": "Verbo al final en subordinadas"
+            },
+            {
+              "idx": "14.1",
+              "label": "ADUSO"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "why",
@@ -310,6 +454,155 @@
       "title": "La inversión: si algo abre la frase, el sujeto salta",
       "level": "A2",
       "rule": "Si la posición 1 la ocupa <b>otro elemento</b> (tiempo, lugar, objeto…), el verbo se queda en la 2 y el sujeto pasa <b>detrás del verbo</b>: <i>Heute <b>gehe ich</b> ins Kino</i>. Nunca «Heute ich gehe» — eso rompe V2. Se usa muchísimo para empezar por el tiempo o para enfatizar.",
+      "lesson": [
+        {
+          "def": "Si la frase empieza con algo que <b>no es el sujeto</b> (tiempo, lugar, objeto, una subordinada…), el verbo sigue en posición 2 y el <b>sujeto pasa detrás del verbo</b>. Es la <b>inversión</b>."
+        },
+        {
+          "scene": {
+            "title": "Un fin de semana en Hamburgo",
+            "lines": [
+              {
+                "de": "Am Samstag <span class=\"r-verb\">waren</span> <span class=\"r-nom\">wir</span> in Hamburg.",
+                "es": "El sábado estuvimos en Hamburgo."
+              },
+              {
+                "de": "Zuerst <span class=\"r-verb\">haben</span> <span class=\"r-nom\">wir</span> den Hafen <span class=\"r-verb\">besucht</span>.",
+                "es": "Primero visitamos el puerto."
+              },
+              {
+                "de": "Den Fischmarkt <span class=\"r-verb\">fand</span> <span class=\"r-nom\">ich</span> am besten.",
+                "es": "El mercado de pescado fue lo que más me gustó."
+              },
+              {
+                "de": "Leider <span class=\"r-verb\">hat</span> <span class=\"r-nom\">es</span> am Sonntag <span class=\"r-verb\">geregnet</span>.",
+                "es": "Por desgracia, el domingo llovió."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Tiempo o lugar delante",
+              "ex": [
+                "Heute <span class=\"r-verb\">arbeite</span> <span class=\"r-nom\">ich</span> zu Hause.",
+                "In Wien <span class=\"r-verb\">gibt</span> <span class=\"r-nom\">es</span> viele Cafés."
+              ],
+              "gloss": "Es la forma más natural de empezar una frase en alemán."
+            },
+            {
+              "title": "Objeto delante, para destacar",
+              "ex": [
+                "Diesen Film <span class=\"r-verb\">kenne</span> <span class=\"r-nom\">ich</span> schon."
+              ],
+              "gloss": "El artículo en Acusativo deja claro que <i>diesen Film</i> no es el sujeto."
+            },
+            {
+              "title": "Subordinada delante: verbo, verbo",
+              "ex": [
+                "Wenn es regnet, <span class=\"r-verb\">bleibe</span> <span class=\"r-nom\">ich</span> zu Hause."
+              ],
+              "gloss": "La subordinada entera es el bloque 1; detrás viene directamente el verbo (→ 9.4)."
+            },
+            {
+              "title": "Adverbios de opinión",
+              "ex": [
+                "Leider <span class=\"r-verb\">kann</span> <span class=\"r-nom\">ich</span> nicht <span class=\"r-verb\">kommen</span>.",
+                "Vielleicht <span class=\"r-verb\">regnet</span> <span class=\"r-nom\">es</span> morgen."
+              ],
+              "gloss": "<i>leider, vielleicht, zum Glück, natürlich</i> ocupan la posición 1."
+            }
+          ]
+        },
+        {
+          "h": "La forma: sujeto delante o detrás"
+        },
+        {
+          "table": {
+            "head": [
+              "posición 1",
+              "posición 2",
+              "sujeto",
+              "resto"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Ich",
+                "<b>fahre</b>",
+                "—",
+                "morgen nach Bern."
+              ],
+              [
+                "Morgen",
+                "<b>fahre</b>",
+                "<b>ich</b>",
+                "nach Bern."
+              ],
+              [
+                "Nach Bern",
+                "<b>fahre</b>",
+                "<b>ich</b>",
+                "morgen."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "OTRO BLOQUE",
+            "+",
+            "VERBO",
+            "+",
+            "SUJETO",
+            "+",
+            "resto"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Provocan inversión",
+            "words": [
+              "heute",
+              "morgen",
+              "dann",
+              "danach",
+              "leider",
+              "vielleicht",
+              "deshalb",
+              "trotzdem",
+              "zuerst"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El error más común en hispanohablantes: <s>Dann ich gehe nach Hause</s> → <i>Dann <b>gehe ich</b> nach Hause</i>. Tras <i>dann, deshalb, trotzdem</i> hay que invertir siempre."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.1",
+              "label": "V2"
+            },
+            {
+              "idx": "14.3",
+              "label": "Conectores que invierten"
+            },
+            {
+              "idx": "9.4",
+              "label": "Subordinada primero"
+            },
+            {
+              "idx": "7.1",
+              "label": "TeKaMoLo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -603,6 +896,156 @@
       "title": "Preguntas: W-Fragen y Ja/Nein-Fragen",
       "level": "A1",
       "rule": "Dos patrones: las <b>W-Fragen</b> (wer, was, wo, wann, wie, warum, wohin, woher…) llevan la palabra interrogativa en posición 1 y el verbo en la 2, con sujeto detrás: <i>Wo <b>wohnst du</b>?</i>. Las preguntas de <b>sí/no</b> ponen el <b>verbo en posición 1</b>: <i><b>Kommst</b> du morgen?</i>",
+      "lesson": [
+        {
+          "def": "Hay dos tipos de pregunta: con <b>palabra interrogativa</b> (W-Frage), donde el verbo va en posición 2, y de <b>sí o no</b> (Ja/Nein-Frage), donde el verbo va en <b>posición 1</b>."
+        },
+        {
+          "scene": {
+            "title": "En la recepción del hotel",
+            "lines": [
+              {
+                "de": "Wie <span class=\"r-verb\">kann</span> <span class=\"r-nom\">ich</span> Ihnen <span class=\"r-verb\">helfen</span>?",
+                "es": "¿En qué puedo ayudarle?"
+              },
+              {
+                "de": "<span class=\"r-verb\">Haben</span> <span class=\"r-nom\">Sie</span> noch ein Zimmer frei?",
+                "es": "¿Le queda una habitación libre?"
+              },
+              {
+                "de": "Ja. Wie lange <span class=\"r-verb\">bleiben</span> <span class=\"r-nom\">Sie</span>?",
+                "es": "Sí. ¿Cuánto tiempo se queda?"
+              },
+              {
+                "de": "Zwei Nächte. <span class=\"r-verb\">Ist</span> <span class=\"r-nom\">das Frühstück</span> inklusive?",
+                "es": "Dos noches. ¿El desayuno está incluido?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "W-Frage: W-palabra + verbo + sujeto",
+              "ex": [
+                "Wo <span class=\"r-verb\">wohnst</span> <span class=\"r-nom\">du</span>?",
+                "Wann <span class=\"r-verb\">beginnt</span> <span class=\"r-nom\">der Film</span>?"
+              ],
+              "gloss": "La palabra interrogativa ocupa la posición 1."
+            },
+            {
+              "title": "Ja/Nein-Frage: verbo primero",
+              "ex": [
+                "<span class=\"r-verb\">Kommst</span> <span class=\"r-nom\">du</span> mit?",
+                "<span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> das <span class=\"r-verb\">gesehen</span>?"
+              ],
+              "gloss": "La entonación sube al final."
+            },
+            {
+              "title": "Respuesta a una pregunta negativa: doch",
+              "ex": [
+                "<span class=\"r-verb\">Kommst</span> <span class=\"r-nom\">du</span> nicht? — Doch, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">komme</span>!"
+              ],
+              "gloss": "Para contradecir una pregunta negativa se responde <b>doch</b>, no <i>ja</i>."
+            },
+            {
+              "title": "Preguntas indirectas",
+              "ex": [
+                "Weißt du, wo <span class=\"r-nom\">er</span> <span class=\"r-verb\">wohnt</span>?",
+                "Ich frage, ob <span class=\"r-nom\">sie</span> <span class=\"r-verb\">kommt</span>."
+              ],
+              "gloss": "Dentro de otra frase, el verbo se va al final; la de sí/no lleva <i>ob</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: dos tipos de pregunta"
+        },
+        {
+          "table": {
+            "head": [
+              "tipo",
+              "posición 1",
+              "posición 2",
+              "resto"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "W-Frage",
+                "<b>Was</b>",
+                "machst",
+                "du heute?"
+              ],
+              [
+                "W-Frage",
+                "<b>Mit wem</b>",
+                "sprichst",
+                "du?"
+              ],
+              [
+                "Ja/Nein",
+                "<b>Machst</b>",
+                "du",
+                "heute Sport?"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "W-palabra",
+            "+",
+            "VERBO",
+            "+",
+            "SUJETO",
+            "/",
+            "VERBO",
+            "+",
+            "SUJETO",
+            "…?"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Palabras interrogativas",
+            "words": [
+              "wer",
+              "was",
+              "wo",
+              "wohin",
+              "woher",
+              "wann",
+              "warum",
+              "wie",
+              "welcher",
+              "wie viel"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>wo</i> = dónde (posición), <i>wohin</i> = adónde, <i>woher</i> = de dónde. Y <i>wer</i> = quién (no «dónde»): es un falso amigo muy frecuente al principio."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.1",
+              "label": "V2"
+            },
+            {
+              "idx": "19.20",
+              "label": "Palabras interrogativas"
+            },
+            {
+              "idx": "9.1",
+              "label": "Subordinadas"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -891,6 +1334,158 @@
       "title": "La Satzklammer: la frase-paréntesis",
       "level": "A2",
       "rule": "Cuando el verbo tiene dos partes, forman un <b>paréntesis</b> (Satzklammer): la parte conjugada en posición 2 y el resto <b>al final</b>. Pasa con modales + infinitivo (<i>Ich <b>will</b> heute Pizza <b>essen</b></i>), con el Perfekt (<i>Ich <b>habe</b> viel <b>gearbeitet</b></i>) y con verbos separables (<i>Ich <b>stehe</b> um 7 Uhr <b>auf</b></i>). Todo lo demás vive dentro del paréntesis.",
+      "lesson": [
+        {
+          "def": "Cuando el verbo tiene dos partes, el alemán las <b>separa</b>: la conjugada en posición 2 y la otra al <b>final</b>. Entre las dos queda todo lo demás, como dentro de un paréntesis: la <b>Satzklammer</b> (frase-paréntesis)."
+        },
+        {
+          "scene": {
+            "title": "Planes de mudanza",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> gestern endlich eine Wohnung <span class=\"r-verb\">gefunden</span>.",
+                "es": "Ayer por fin encontramos un piso."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">ziehen</span> am ersten Mai <span class=\"r-sep\">um</span>.",
+                "es": "Nos mudamos el uno de mayo."
+              },
+              {
+                "de": "<span class=\"r-verb\">Kannst</span> <span class=\"r-nom\">du</span> uns am Samstag mit dem Auto <span class=\"r-verb\">helfen</span>?",
+                "es": "¿Nos puedes ayudar el sábado con el coche?"
+              },
+              {
+                "de": "Klar, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">werde</span> um neun Uhr bei euch <span class=\"r-verb\">sein</span>.",
+                "es": "Claro, estaré en vuestra casa a las nueve."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Perfekt: haben/sein … participio",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> das Buch schon <span class=\"r-verb\">gelesen</span>."
+              ],
+              "gloss": "El participio, al final."
+            },
+            {
+              "title": "Modal … infinitivo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">muss</span> morgen früh <span class=\"r-verb\">aufstehen</span>."
+              ],
+              "gloss": "El infinitivo, al final."
+            },
+            {
+              "title": "Verbo separable … prefijo",
+              "ex": [
+                "<span class=\"r-nom\">Der Zug</span> <span class=\"r-verb\">kommt</span> um 8 Uhr in Bern <span class=\"r-sep\">an</span>."
+              ],
+              "gloss": "El prefijo, al final."
+            },
+            {
+              "title": "Futur y pasiva: werden … infinitivo / participio",
+              "ex": [
+                "<span class=\"r-nom\">Das Haus</span> <span class=\"r-verb\">wird</span> im Sommer <span class=\"r-verb\">renoviert</span>."
+              ],
+              "gloss": "Mismo esquema."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el paréntesis verbal"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "verbo 1 (pos. 2)",
+              "centro",
+              "verbo 2 (final)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Perfekt",
+                "Ich <b>habe</b>",
+                "gestern lange",
+                "<b>geschlafen</b>."
+              ],
+              [
+                "Modal",
+                "Ich <b>will</b>",
+                "nächstes Jahr in Wien",
+                "<b>studieren</b>."
+              ],
+              [
+                "Separable",
+                "Ich <b>rufe</b>",
+                "dich morgen",
+                "<b>an</b>."
+              ],
+              [
+                "Futur I",
+                "Es <b>wird</b>",
+                "morgen bestimmt",
+                "<b>regnen</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "VERBO 1",
+            "+",
+            "… centro …",
+            "+",
+            "VERBO 2"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Abren paréntesis",
+            "words": [
+              "haben / sein",
+              "werden",
+              "können",
+              "müssen",
+              "wollen",
+              "an-",
+              "auf-",
+              "mit-"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El español junta los verbos («he comido una pizza»); el alemán los separa: <i>Ich <b>habe</b> eine Pizza <b>gegessen</b></i>, no <s>Ich habe gegessen eine Pizza</s>. Por largo que sea el centro, el participio espera al final."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.5",
+              "label": "Modelo de campos"
+            },
+            {
+              "idx": "10.2",
+              "label": "Perfekt"
+            },
+            {
+              "idx": "11.1",
+              "label": "Separables"
+            },
+            {
+              "idx": "12.1",
+              "label": "Modales"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -1204,6 +1799,150 @@
       "title": "Análisis visual: Satzglieder y modelo de campos",
       "level": "A2",
       "rule": "Toda frase alemana encaja en <b>5 casillas</b> (el <i>Feldermodell</i>): <b>Vorfeld</b> (lo que abre la frase, un solo elemento) · <b>linke Klammer</b> (el verbo conjugado) · <b>Mittelfeld</b> (casi todo lo demás) · <b>rechte Klammer</b> (participio, infinitivo o prefijo) · <b>Nachfeld</b> (lo que va detrás, a menudo una subordinada). Dentro de esas casillas, cada bloque cumple una <b>función</b> (<i>Satzglied</i>): sujeto, predicado, objetos y complementos. Los colores son los mismos de los casos.",
+      "lesson": [
+        {
+          "def": "El <b>modelo de campos</b> (Feldermodell) divide toda frase alemana en zonas: <b>Vorfeld</b> (antes del verbo), <b>linke Klammer</b> (verbo conjugado), <b>Mittelfeld</b> (centro), <b>rechte Klammer</b> (resto del verbo) y <b>Nachfeld</b> (lo que queda fuera)."
+        },
+        {
+          "scene": {
+            "title": "Analizando frases",
+            "lines": [
+              {
+                "de": "Gestern <span class=\"r-verb\">hat</span> <span class=\"r-nom\">mein Kollege</span> mir einen Witz <span class=\"r-verb\">erzählt</span>.",
+                "es": "Ayer mi compañero me contó un chiste."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> lange <span class=\"r-verb\">gelacht</span>, weil er so gut <span class=\"r-verb\">erzählt</span>.",
+                "es": "Me reí mucho porque cuenta muy bien."
+              },
+              {
+                "de": "<span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> schon den neuen Chef <span class=\"r-verb\">kennengelernt</span>?",
+                "es": "¿Ya has conocido al nuevo jefe?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Vorfeld: un solo bloque o vacío",
+              "ex": [
+                "Gestern <span class=\"r-verb\">hat</span> <span class=\"r-nom\">er</span> angerufen.",
+                "<span class=\"r-verb\">Hat</span> <span class=\"r-nom\">er</span> angerufen?"
+              ],
+              "gloss": "En las preguntas de sí/no el Vorfeld queda vacío."
+            },
+            {
+              "title": "Mittelfeld: pronombres antes, luego TeKaMoLo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> ihm gestern im Büro das Geld <span class=\"r-verb\">gegeben</span>."
+              ],
+              "gloss": "Sujeto (si no está en el Vorfeld) → pronombres → resto."
+            },
+            {
+              "title": "Nachfeld: comparaciones y subordinadas",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ist</span> schneller <span class=\"r-verb\">gelaufen</span> als ich.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-verb\">gehört</span>, dass er kommt."
+              ],
+              "gloss": "Detrás de la rechte Klammer solo va lo que «sobra»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los cinco campos"
+        },
+        {
+          "table": {
+            "head": [
+              "Vorfeld",
+              "linke Klammer",
+              "Mittelfeld",
+              "rechte Klammer",
+              "Nachfeld"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Gestern",
+                "<b>hat</b>",
+                "mein Kollege mir einen Witz",
+                "<b>erzählt</b>.",
+                ""
+              ],
+              [
+                "—",
+                "<b>Hast</b>",
+                "du den Chef schon",
+                "<b>kennengelernt</b>?",
+                ""
+              ],
+              [
+                "Ich",
+                "<b>habe</b>",
+                "lange",
+                "<b>gelacht</b>,",
+                "weil er gut erzählt."
+              ],
+              [
+                "—",
+                "<b>weil</b>",
+                "er so gut",
+                "<b>erzählt</b>",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "Vorfeld",
+            "+",
+            "linke Klammer",
+            "+",
+            "Mittelfeld",
+            "+",
+            "rechte Klammer",
+            "+",
+            "Nachfeld"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Términos del modelo",
+            "words": [
+              "Vorfeld",
+              "linke Klammer",
+              "Mittelfeld",
+              "rechte Klammer",
+              "Nachfeld",
+              "Satzglied"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "En la subordinada, la <b>conjunción</b> (<i>weil, dass, ob</i>) ocupa la linke Klammer y <b>todo</b> el verbo va a la rechte Klammer. Por eso el verbo «se va al final»."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.4",
+              "label": "La Satzklammer"
+            },
+            {
+              "idx": "9.5",
+              "label": "La subordinada en el modelo"
+            },
+            {
+              "idx": "7.1",
+              "label": "TeKaMoLo"
+            }
+          ]
+        }
+      ],
       "syntax": {
         "id": "b08-syn",
         "sentences": [
