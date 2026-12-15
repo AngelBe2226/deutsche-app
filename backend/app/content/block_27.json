@@ -9,6 +9,149 @@
       "title": "Registro: el mismo mensaje en cuatro tonos",
       "level": "C2",
       "rule": "En C2 no basta con decir algo correctamente: hay que decirlo en el <b>registro</b> adecuado. El mismo mensaje cambia de vocabulario, sintaxis y longitud según sea <b>coloquial</b> (amigos), <b>neutral</b>, <b>formal</b> (trabajo, clientes) o <b>burocrático</b> (administración). Además, el alemán usa mucho la <b>ironía</b> y los <b>eufemismos</b>, sobre todo en el mundo laboral.",
+      "lesson": [
+        {
+          "def": "El <b>registro</b> es el tono de un texto: <b>coloquial</b>, <b>neutral</b>, <b>formal</b> o <b>burocrático</b>. Cambian el vocabulario, la longitud de la frase, el trato (<i>du/Sie</i>) y la cantidad de Konjunktiv, pasiva y Nominalstil."
+        },
+        {
+          "cards": [
+            {
+              "title": "Coloquial",
+              "sub": "amigos, chat",
+              "ex": "Sorry, ich schaff's heute nicht, bin total k.o."
+            },
+            {
+              "title": "Neutral",
+              "sub": "compañeros, conocidos",
+              "ex": "Leider kann ich heute nicht kommen, ich bin sehr müde."
+            },
+            {
+              "title": "Formal",
+              "sub": "trabajo, clientes",
+              "ex": "Leider ist es mir heute nicht möglich, an dem Termin teilzunehmen."
+            },
+            {
+              "title": "Burocrático",
+              "sub": "administración",
+              "ex": "Eine Teilnahme am Termin ist mir aus gesundheitlichen Gründen nicht möglich."
+            }
+          ]
+        },
+        {
+          "uses": [
+            {
+              "title": "Coloquial: frases cortas, partículas, elisiones",
+              "ex": [
+                "Hast du mal 'ne Minute?",
+                "Passt schon!"
+              ],
+              "gloss": "<i>'ne</i> = <i>eine</i>; <i>hab</i> = <i>habe</i>."
+            },
+            {
+              "title": "Formal: Konjunktiv II y Funktionsverbgefüge",
+              "ex": [
+                "Wir würden uns freuen, wenn Sie teilnehmen könnten.",
+                "Wir bitten um Ihr Verständnis."
+              ]
+            },
+            {
+              "title": "Burocrático: Nominalstil, pasiva, sin persona",
+              "ex": [
+                "Die Antragstellung erfolgt online.",
+                "Eine Erstattung ist ausgeschlossen."
+              ]
+            },
+            {
+              "title": "Eufemismos laborales",
+              "ex": [
+                "Er hat sich stets bemüht.",
+                "Wir haben uns entschieden, andere Wege zu gehen."
+              ],
+              "gloss": "En un certificado de trabajo, «siempre se esforzó» significa que no lo consiguió."
+            }
+          ]
+        },
+        {
+          "h": "La forma: qué cambia de un registro a otro"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "coloquial",
+              "formal"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "trato",
+                "du, ihr",
+                "Sie"
+              ],
+              [
+                "saludo",
+                "Hi! / Hallo!",
+                "Sehr geehrte Frau …"
+              ],
+              [
+                "peticiones",
+                "Kannst du …?",
+                "Könnten Sie bitte …? / Wir bitten Sie, …"
+              ],
+              [
+                "verbos",
+                "machen, kriegen, kapieren",
+                "durchführen, erhalten, verstehen"
+              ],
+              [
+                "sintaxis",
+                "frases cortas, partículas",
+                "Nominalstil, subordinadas, pasiva"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Marcas de registro alto",
+            "words": [
+              "erfolgen",
+              "erhalten",
+              "bezüglich",
+              "hinsichtlich",
+              "seitens",
+              "gemäß",
+              "zwecks"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El error típico de nivel alto es <b>mezclar</b> registros: un correo que empieza con <i>Sehr geehrte Damen und Herren</i> y luego dice <i>Ich kriege das nicht hin</i>. Elige un tono y mantenlo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            },
+            {
+              "idx": "26.6",
+              "label": "Partículas (coloquial)"
+            },
+            {
+              "idx": "27.2",
+              "label": "Tipos de texto"
+            },
+            {
+              "idx": "13.4",
+              "label": "Cortesía"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -137,6 +280,115 @@
       "title": "Tipos de texto: Erörterung, resumen, carta y gráficos",
       "level": "C1",
       "rule": "Cada tipo de texto tiene su <b>estructura</b> y sus <b>Redemittel</b> fijos, y los exámenes C1/C2 (Goethe, TestDaF, telc) los evalúan expresamente. Domina cuatro: la <b>Erörterung</b> (argumentar a favor y en contra), la <b>Zusammenfassung</b> (resumir con distancia), la <b>carta formal</b> y la <b>descripción de gráficos</b>.",
+      "lesson": [
+        {
+          "def": "Los exámenes C1/C2 piden cuatro tipos de texto con estructura fija: la <b>Erörterung</b> (argumentar a favor y en contra), la <b>Zusammenfassung</b> (resumir con distancia), la <b>carta formal</b> y la <b>descripción de gráficos</b>. Cada uno tiene sus <b>Redemittel</b>."
+        },
+        {
+          "model": {
+            "title": "Erörterung en miniatura: ¿prohibir los coches en el centro?",
+            "parts": [
+              {
+                "label": "Einleitung",
+                "text": "In vielen Städten wird derzeit diskutiert, ob Autos aus der Innenstadt verbannt werden sollten."
+              },
+              {
+                "label": "Pro",
+                "text": "Einerseits würde die Luftqualität deutlich steigen, und die Straßen wären sicherer."
+              },
+              {
+                "label": "Contra",
+                "text": "Andererseits wären Geschäfte für ältere Menschen schwerer zu erreichen."
+              },
+              {
+                "label": "Abwägung",
+                "text": "Wägt man beide Seiten ab, so überwiegen meines Erachtens die Vorteile."
+              },
+              {
+                "label": "Schluss",
+                "text": "Voraussetzung ist allerdings ein gut ausgebauter Nahverkehr."
+              }
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "tipo",
+              "estructura",
+              "Redemittel"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Erörterung",
+                "introducción → pro → contra → valoración → conclusión",
+                "Einerseits … andererseits · Dafür spricht, dass … · Meines Erachtens …"
+              ],
+              [
+                "Zusammenfassung",
+                "fuente y tema → ideas principales → conclusión del autor",
+                "Der Text behandelt … · Der Autor vertritt die Ansicht, … · K I"
+              ],
+              [
+                "Carta formal",
+                "asunto → saludo → motivo → petición → despedida",
+                "Betreff: … · Sehr geehrte … · Ich wende mich an Sie, weil … · Mit freundlichen Grüßen"
+              ],
+              [
+                "Gráfico",
+                "título y fuente → tendencia general → detalles → interpretación",
+                "Die Grafik zeigt … · Der Anteil stieg von … auf … · Auffällig ist, dass …"
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "Redemittel clave",
+            "items": [
+              [
+                "Dafür spricht, dass …",
+                "A favor habla el hecho de que…"
+              ],
+              [
+                "Dagegen lässt sich einwenden, dass …",
+                "En contra se puede objetar que…"
+              ],
+              [
+                "Die Grafik gibt Auskunft über …",
+                "El gráfico informa sobre…"
+              ],
+              [
+                "Zusammenfassend lässt sich sagen, dass …",
+                "En resumen, se puede decir que…"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En la <b>Zusammenfassung</b> no opines ni copies frases: reformula con tus palabras y usa estilo indirecto (<i>Der Autor meint, die Lage sei …</i>). La opinión va solo en la Erörterung."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "25.5",
+              "label": "Conectores para argumentar"
+            },
+            {
+              "idx": "26.1",
+              "label": "Konjunktiv I"
+            },
+            {
+              "idx": "27.1",
+              "label": "Registro"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -288,6 +540,153 @@
       "title": "Sinonimia fina y colocaciones formales",
       "level": "C2",
       "rule": "En C2 el reto ya no es qué significa una palabra, sino <b>qué sinónimo encaja</b> y <b>con qué palabras se combina</b>. <i>sagen, meinen, behaupten, äußern, betonen</i> no son intercambiables: cada uno añade una actitud. Y las <b>colocaciones</b> del bloque 17.2 se amplían al registro formal: <i>einen Antrag <b>stellen</b>, Maßnahmen <b>ergreifen</b>, Bedenken <b>äußern</b></i>.",
+      "lesson": [
+        {
+          "def": "En C2 importa la <b>sinonimia fina</b>: verbos parecidos expresan actitudes distintas (<i>sagen</i> es neutro; <i>behaupten</i> sugiere duda; <i>betonen</i>, énfasis). Y las <b>colocaciones</b>: qué verbo «va» con cada sustantivo (<i>Maßnahmen ergreifen</i>, no <s>Maßnahmen nehmen</s>)."
+        },
+        {
+          "cards": [
+            {
+              "title": "sagen",
+              "sub": "neutro",
+              "ex": "Sie sagt, dass sie kommt."
+            },
+            {
+              "title": "behaupten",
+              "sub": "afirmar (con duda del que informa)",
+              "ex": "Er behauptet, er habe nichts gewusst."
+            },
+            {
+              "title": "betonen",
+              "sub": "subrayar",
+              "ex": "Die Ministerin betonte die Bedeutung der Bildung."
+            },
+            {
+              "title": "einräumen",
+              "sub": "admitir, conceder",
+              "ex": "Der Chef räumte Fehler ein."
+            },
+            {
+              "title": "äußern",
+              "sub": "expresar (formal)",
+              "ex": "Mehrere Kollegen äußerten Bedenken."
+            }
+          ]
+        },
+        {
+          "h": "La forma: colocaciones del registro formal"
+        },
+        {
+          "table": {
+            "head": [
+              "sustantivo",
+              "verbo",
+              "español"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Maßnahmen",
+                "ergreifen",
+                "tomar medidas"
+              ],
+              [
+                "einen Antrag",
+                "stellen",
+                "presentar una solicitud"
+              ],
+              [
+                "Bedenken",
+                "äußern",
+                "expresar reservas"
+              ],
+              [
+                "eine Rolle",
+                "spielen",
+                "desempeñar un papel"
+              ],
+              [
+                "Verantwortung",
+                "übernehmen",
+                "asumir la responsabilidad"
+              ],
+              [
+                "einen Beitrag",
+                "leisten",
+                "contribuir"
+              ],
+              [
+                "Kritik",
+                "üben",
+                "criticar"
+              ],
+              [
+                "Rücksicht",
+                "nehmen auf",
+                "tener consideración con"
+              ]
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Sinónimos de «cambiar»",
+              "ex": [
+                "ändern (algo), sich ändern (cambiar uno mismo)",
+                "wechseln (sustituir: den Job wechseln)",
+                "tauschen (intercambiar)"
+              ]
+            },
+            {
+              "title": "Sinónimos de «importante»",
+              "ex": [
+                "wichtig (general)",
+                "wesentlich (esencial)",
+                "entscheidend (decisivo)",
+                "erheblich (considerable)"
+              ]
+            }
+          ]
+        },
+        {
+          "signals": {
+            "title": "Verbos de decir con matiz",
+            "words": [
+              "behaupten",
+              "betonen",
+              "einräumen",
+              "bestreiten",
+              "erwähnen",
+              "hervorheben",
+              "andeuten",
+              "zugeben"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>behaupten</i> no es neutro: si escribes <i>Der Minister behauptet, …</i> estás dando a entender que no te lo crees. Para informar sin juzgar, usa <i>sagen, erklären, mitteilen</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.3",
+              "label": "Funktionsverbgefüge"
+            },
+            {
+              "idx": "26.1",
+              "label": "Estilo indirecto"
+            },
+            {
+              "idx": "27.1",
+              "label": "Registro"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -585,6 +984,81 @@
       "title": "Literatura: Kafka, «Die Verwandlung» (1915)",
       "level": "C2",
       "rule": "Fragmento original del comienzo de <i>La metamorfosis</i> de Franz Kafka (texto de <b>dominio público</b>). Léelo primero sin ayuda; después pasa el ratón por las palabras subrayadas y lee las notas de estilo. Fíjate en cómo cuenta lo imposible con la calma de un informe.",
+      "lesson": [
+        {
+          "def": "<i>Die Verwandlung</i> (1915), de <b>Franz Kafka</b>, cuenta en tono sobrio cómo Gregor Samsa amanece convertido en un insecto. Es dominio público. La clave de estilo: narrar lo <b>imposible</b> con la precisión de un <b>informe</b>."
+        },
+        {
+          "cards": [
+            {
+              "title": "Präteritum narrativo",
+              "sub": "el tiempo del relato",
+              "html": "Todo el texto está en Präteritum: <i>erwachte, fand, lag</i>.",
+              "ex": "Er lag auf seinem panzerartig harten Rücken."
+            },
+            {
+              "title": "Atributos largos",
+              "sub": "información condensada",
+              "html": "Adjetivos compuestos y participios delante del sustantivo.",
+              "ex": "panzerartig hart, gewölbt, braun"
+            },
+            {
+              "title": "Konjunktiv II",
+              "sub": "la duda de Gregor",
+              "html": "Las preguntas internas usan formas irreales.",
+              "ex": "Wie wäre es, wenn ich noch ein wenig weiterschliefe?"
+            }
+          ]
+        },
+        {
+          "h": "Claves de lectura"
+        },
+        {
+          "table": {
+            "head": [
+              "recurso",
+              "efecto"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "frase larga y subordinada",
+                "calma, precisión casi burocrática"
+              ],
+              [
+                "vocabulario corporal exacto",
+                "lo absurdo se vuelve concreto"
+              ],
+              [
+                "ausencia de sorpresa del narrador",
+                "inquietud: nadie se escandaliza"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "Lee primero sin glosas y pregúntate: ¿qué le preocupa a Gregor en las primeras líneas? (Pista: no es su cuerpo, sino llegar tarde al trabajo.)"
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "10.3",
+              "label": "Präteritum"
+            },
+            {
+              "idx": "26.4",
+              "label": "Atributos de participio"
+            },
+            {
+              "idx": "13.3",
+              "label": "Konjunktiv II"
+            }
+          ]
+        }
+      ],
       "reading": {
         "id": "kafka-verwandlung",
         "kind": "Literatura · Franz Kafka, 1915",
@@ -673,6 +1147,106 @@
       "title": "Prensa: un comentario sobre la semana de cuatro días",
       "level": "C1",
       "rule": "Comentario <b>redactado al estilo</b> de la prensa alemana (no es un artículo real). Concentra casi todo el C1: estilo indirecto, alternativas a la pasiva, conectores finos y partículas. Léelo, usa las glosas y fíjate en las notas de estilo.",
+      "lesson": [
+        {
+          "def": "Un <b>comentario de prensa</b> (Kommentar) mezcla información y opinión. Este, redactado para la app, sobre la semana laboral de cuatro días, concentra el C1: <b>Konjunktiv I</b> para citar, <b>alternativas a la pasiva</b>, conectores finos y alguna partícula."
+        },
+        {
+          "cards": [
+            {
+              "title": "Citar con distancia",
+              "sub": "Konjunktiv I",
+              "ex": "Die Gewerkschaft betont, die Produktivität sei gestiegen."
+            },
+            {
+              "title": "Matizar",
+              "sub": "Konjunktiv II y modales",
+              "ex": "Das dürfte nicht für alle Branchen gelten."
+            },
+            {
+              "title": "Conceder y rebatir",
+              "sub": "zwar … aber, allerdings",
+              "ex": "Das Modell klingt zwar verlockend, allerdings bleiben Fragen offen."
+            }
+          ]
+        },
+        {
+          "h": "Estructura de un comentario"
+        },
+        {
+          "table": {
+            "head": [
+              "parte",
+              "función",
+              "fórmula típica"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "entrada",
+                "gancho o dato llamativo",
+                "Vier Tage arbeiten, drei Tage frei: Was nach Utopie klingt, …"
+              ],
+              [
+                "tesis",
+                "la opinión del autor",
+                "Doch die Rechnung geht nicht für alle auf."
+              ],
+              [
+                "argumentos",
+                "datos y citas",
+                "Laut einer Studie … · Kritiker wenden ein, …"
+              ],
+              [
+                "conclusión",
+                "valoración y perspectiva",
+                "Am Ende wird es darauf ankommen, ob …"
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "Fórmulas de prensa",
+            "items": [
+              [
+                "Was nach Utopie klingt, ist längst Realität.",
+                "Lo que suena a utopía es ya una realidad."
+              ],
+              [
+                "Kritiker wenden ein, das Modell sei zu teuer.",
+                "Los críticos objetan que el modelo es demasiado caro."
+              ],
+              [
+                "Am Ende wird es darauf ankommen, ob …",
+                "Al final, todo dependerá de si…"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No confundas la voz del periodista (indicativo, opinión) con la de las fuentes (Konjunktiv I). Si al resumir el texto dices <i>Die Produktivität ist gestiegen</i>, lo das por hecho; <i>sei gestiegen</i> lo atribuye."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.1",
+              "label": "Konjunktiv I"
+            },
+            {
+              "idx": "25.2",
+              "label": "Alternativas a la pasiva"
+            },
+            {
+              "idx": "27.2",
+              "label": "Tipos de texto"
+            }
+          ]
+        }
+      ],
       "reading": {
         "id": "kommentar-4-tage",
         "kind": "Prensa · comentario (texto modelo)",
@@ -762,6 +1336,90 @@
       "title": "Ensayo: Kant, «Beantwortung der Frage: Was ist Aufklärung?» (1784)",
       "level": "C2",
       "rule": "Comienzo original del ensayo de Immanuel Kant (texto de <b>dominio público</b>, en ortografía actual). Es uno de los párrafos más citados de la lengua alemana y un modelo de prosa argumentativa: <b>define</b>, <b>matiza</b> y <b>concluye</b> en tres pasos.",
+      "lesson": [
+        {
+          "def": "En <i>Beantwortung der Frage: Was ist Aufklärung?</i> (1784), <b>Immanuel Kant</b> define la Ilustración como la salida del ser humano de su «minoría de edad» culpable. Es dominio público y un modelo de prosa argumentativa: <b>define</b>, <b>matiza</b> y <b>concluye</b>."
+        },
+        {
+          "model": {
+            "title": "La arquitectura del primer párrafo",
+            "parts": [
+              {
+                "label": "Definición",
+                "text": "Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit."
+              },
+              {
+                "label": "Matiz",
+                "text": "Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen."
+              },
+              {
+                "label": "Lema",
+                "text": "Sapere aude! Habe Mut, dich deines eigenen Verstandes zu bedienen!"
+              }
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "rasgo",
+              "ejemplo",
+              "por qué importa"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "definición con sein + Nominativo",
+                "Aufklärung <b>ist</b> der Ausgang …",
+                "fórmula clásica de definir"
+              ],
+              [
+                "sustantivos abstractos",
+                "Unmündigkeit, Unvermögen, Verstand",
+                "Nominalstil del siglo XVIII"
+              ],
+              [
+                "verbo con Genitivo",
+                "sich <b>seines</b> Verstandes bedienen",
+                "rección rara hoy, típica del registro alto"
+              ],
+              [
+                "imperativo final",
+                "Habe Mut, …!",
+                "cierre retórico que apela al lector"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "<i>sich bedienen</i> + Genitivo («servirse de») es hoy muy formal; en la lengua actual diríamos <i>seinen Verstand benutzen</i>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>mündig</i> = mayor de edad, con capacidad de decidir; <i>unmündig</i> = menor, tutelado. Kant no habla de edad física, sino de <b>pensar por uno mismo</b>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            },
+            {
+              "idx": "3.4",
+              "label": "El Genitivo"
+            },
+            {
+              "idx": "15.4",
+              "label": "El imperativo"
+            }
+          ]
+        }
+      ],
       "reading": {
         "id": "kant-aufklaerung",
         "kind": "Ensayo · Immanuel Kant, 1784",

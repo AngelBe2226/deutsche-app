@@ -9,6 +9,172 @@
       "title": "Konjunktiv I: el estilo indirecto",
       "level": "C1",
       "rule": "La prensa, los informes y los textos académicos reproducen lo que dijo otra persona con el <b>Konjunktiv I</b>, para marcar <b>distancia</b> («según él…»). Se forma con la raíz del infinitivo + <b>-e, -est, -e, -en, -et, -en</b>. En la práctica casi solo se usa la <b>3.ª persona</b>: <i>er habe, er sei, er komme, er könne, er werde</i>. Si la forma coincide con el indicativo (<i>sie haben</i>), se sustituye por el <b>Konjunktiv II</b> (<i>sie hätten</i>).",
+      "lesson": [
+        {
+          "def": "El <b>Konjunktiv I</b> marca el <b>estilo indirecto</b>: reproduce lo que otro dijo sin hacerlo propio. Se forma con la raíz del infinitivo + <b>-e</b> (<i>er komme, sie habe, es sei</i>). Es típico de la prensa, los informes y el registro formal."
+        },
+        {
+          "scene": {
+            "title": "Las noticias",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Der Minister</span> <span class=\"r-verb\">sagte</span>, <span class=\"r-nom\">die Lage</span> <span class=\"r-verb\">sei</span> unter Kontrolle.",
+                "es": "El ministro dijo que la situación estaba bajo control."
+              },
+              {
+                "de": "<span class=\"r-nom\">Man</span> <span class=\"r-verb\">habe</span> alle nötigen Maßnahmen <span class=\"r-verb\">ergriffen</span>.",
+                "es": "Afirmó que se habían tomado todas las medidas necesarias."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Opposition</span> <span class=\"r-verb\">erklärte</span> dagegen, <span class=\"r-nom\">die Regierung</span> <span class=\"r-verb\">handle</span> zu spät.",
+                "es": "La oposición, en cambio, declaró que el Gobierno actuaba demasiado tarde."
+              },
+              {
+                "de": "Laut Sprecher <span class=\"r-verb\">würden</span> <span class=\"r-nom\">die Ergebnisse</span> nächste Woche <span class=\"r-verb\">veröffentlicht</span>.",
+                "es": "Según el portavoz, los resultados se publicarán la semana que viene."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Presente: raíz + e",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">sagt</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">komme</span> später."
+              ],
+              "gloss": "Se nota sobre todo en la 3.ª persona singular: <i>er komme</i> ≠ <i>er kommt</i>."
+            },
+            {
+              "title": "Pasado: habe / sei + Partizip II",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">erklärte</span>, <span class=\"r-nom\">sie</span> <span class=\"r-verb\">habe</span> nichts <span class=\"r-verb\">gewusst</span>."
+              ]
+            },
+            {
+              "title": "Futuro: werde + infinitivo",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">versprach</span>, <span class=\"r-nom\">er</span> <span class=\"r-verb\">werde</span> das Problem <span class=\"r-verb\">lösen</span>."
+              ]
+            },
+            {
+              "title": "Si coincide con el indicativo: Konjunktiv II",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">sagen</span>, <span class=\"r-nom\">sie</span> <span class=\"r-verb\">hätten</span> keine Zeit."
+              ],
+              "gloss": "<i>sie haben</i> (K I) = indicativo → se cambia a <i>hätten</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el Konjunktiv I"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "sein",
+              "haben",
+              "werden",
+              "können",
+              "kommen"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "sei",
+                "(hätte)",
+                "(würde)",
+                "könne",
+                "(käme)"
+              ],
+              [
+                "du",
+                "sei(e)st",
+                "habest",
+                "werdest",
+                "könnest",
+                "kommest"
+              ],
+              [
+                "er/sie/es",
+                "<b>sei</b>",
+                "<b>habe</b>",
+                "<b>werde</b>",
+                "<b>könne</b>",
+                "<b>komme</b>"
+              ],
+              [
+                "wir",
+                "seien",
+                "(hätten)",
+                "(würden)",
+                "(könnten)",
+                "(kämen)"
+              ],
+              [
+                "ihr",
+                "seiet",
+                "habet",
+                "werdet",
+                "könnet",
+                "kommet"
+              ],
+              [
+                "sie/Sie",
+                "seien",
+                "(hätten)",
+                "(würden)",
+                "(könnten)",
+                "(kämen)"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "info",
+            "html": "Entre paréntesis: formas que coinciden con el indicativo y se sustituyen por Konjunktiv II. En la práctica, casi solo se usa la 3.ª persona."
+          }
+        },
+        {
+          "signals": {
+            "title": "Introducen estilo indirecto",
+            "words": [
+              "sagen",
+              "erklären",
+              "behaupten",
+              "betonen",
+              "laut",
+              "zufolge",
+              "nach Angaben"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El Konjunktiv I no indica tiempo pasado: <i>Er sagte, er <b>sei</b> krank</i> = «dijo que <b>estaba</b> enfermo». El español cambia el tiempo; el alemán solo cambia el modo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "13.3",
+              "label": "Konjunktiv II"
+            },
+            {
+              "idx": "25.7",
+              "label": "sollen: rumor"
+            },
+            {
+              "idx": "27.5",
+              "label": "Prensa"
+            }
+          ]
+        }
+      ],
       "examples": [
         {
           "en": "Der Minister sagt, er <b>sei</b> mit dem Ergebnis zufrieden.",
@@ -167,6 +333,159 @@
       "title": "Nominalstil: de verbo a sustantivo",
       "level": "C1",
       "rule": "Los textos formales (informes, ciencia, administración) prefieren el <b>Nominalstil</b>: lo que en el habla sería un verbo o una subordinada se convierte en <b>sustantivo + preposición</b>. <i>Weil die Preise steigen</i> → <b>wegen des Anstiegs der Preise</b>. Saber pasar de un estilo a otro (<i>Verbalstil ↔ Nominalstil</i>) es una destreza típica de C1.",
+      "lesson": [
+        {
+          "def": "El <b>Nominalstil</b> convierte verbos en sustantivos (<i>entscheiden → die Entscheidung</i>) para condensar información. Es el estilo de la ciencia, la administración y la prensa. Su contrario, el <b>Verbalstil</b>, es más claro y propio de lo oral."
+        },
+        {
+          "scene": {
+            "title": "Informe de empresa",
+            "lines": [
+              {
+                "de": "Nach der Prüfung der Unterlagen <span class=\"r-verb\">erfolgt</span> <span class=\"r-nom\">die Entscheidung</span>.",
+                "es": "Tras examinar los documentos se toma la decisión."
+              },
+              {
+                "de": "Wegen der Erhöhung der Preise <span class=\"r-verb\">sank</span> <span class=\"r-nom\">die Nachfrage</span>.",
+                "es": "Debido a la subida de precios, bajó la demanda."
+              },
+              {
+                "de": "Zur Verbesserung der Qualität <span class=\"r-verb\">wurden</span> neue Tests <span class=\"r-verb\">eingeführt</span>.",
+                "es": "Para mejorar la calidad se introdujeron nuevas pruebas."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Subordinada → preposición + sustantivo",
+              "ex": [
+                "Weil die Preise steigen → wegen der Preissteigerung",
+                "Nachdem er angekommen war → nach seiner Ankunft"
+              ],
+              "gloss": "<i>weil → wegen</i>, <i>nachdem → nach</i>, <i>obwohl → trotz</i>, <i>um … zu → zur/zum</i>, <i>wenn → bei</i>."
+            },
+            {
+              "title": "Sujeto y objeto → Genitivo o von",
+              "ex": [
+                "Die Firma investiert → die Investition der Firma",
+                "Man analysiert die Daten → die Analyse der Daten"
+              ]
+            },
+            {
+              "title": "Adverbio → adjetivo",
+              "ex": [
+                "schnell reagieren → die schnelle Reaktion"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: de verbo a sustantivo"
+        },
+        {
+          "table": {
+            "head": [
+              "Verbalstil",
+              "Nominalstil"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "Weil es stark regnete, …",
+                "<b>Wegen</b> des starken Regen<b>s</b> …"
+              ],
+              [
+                "Obwohl er krank war, …",
+                "<b>Trotz</b> seiner Krankheit …"
+              ],
+              [
+                "Wenn man die Maschine benutzt, …",
+                "<b>Bei</b> der Benutzung der Maschine …"
+              ],
+              [
+                "Um die Kosten zu senken, …",
+                "<b>Zur</b> Senkung der Kosten …"
+              ],
+              [
+                "Nachdem sie das Studium beendet hatte, …",
+                "<b>Nach</b> Beendigung ihres Studiums …"
+              ]
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "sufijo",
+              "género",
+              "ejemplos"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "-ung",
+                "die",
+                "entscheiden → die Entscheidung"
+              ],
+              [
+                "infinitivo",
+                "das",
+                "lesen → das Lesen"
+              ],
+              [
+                "raíz sin -en",
+                "der",
+                "besuchen → der Besuch, anfangen → der Anfang"
+              ],
+              [
+                "-tion",
+                "die",
+                "reagieren → die Reaktion"
+              ]
+            ],
+            "caption": "Cómo se nominaliza"
+          }
+        },
+        {
+          "signals": {
+            "title": "Preposiciones del Nominalstil",
+            "words": [
+              "wegen",
+              "trotz",
+              "bei",
+              "nach",
+              "vor",
+              "zur / zum",
+              "durch",
+              "infolge"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No abuses: una frase con cuatro sustantivos en Genitivo encadenados (<i>die Analyse der Ergebnisse der Untersuchung der Kommission</i>) se lee mal. En C1 se valora saber pasar de un estilo a otro según el texto."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.3",
+              "label": "Funktionsverbgefüge"
+            },
+            {
+              "idx": "3.4",
+              "label": "El Genitivo"
+            },
+            {
+              "idx": "27.1",
+              "label": "Registro"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -307,6 +626,177 @@
       "title": "Funktionsverbgefüge: verbo vacío + sustantivo",
       "level": "C1",
       "rule": "Un <b>Funktionsverbgefüge</b> combina un verbo casi «vacío» (<i>bringen, kommen, stellen, stehen, nehmen, treffen, finden…</i>) con un sustantivo que aporta el significado: <i>eine Entscheidung <b>treffen</b></i> = <i>entscheiden</i>. Son típicos del lenguaje formal y de la prensa, muchos no se traducen palabra por palabra y se aprenden como <b>bloques fijos</b>.",
+      "lesson": [
+        {
+          "def": "Un <b>Funktionsverbgefüge</b> combina un verbo casi vacío (<i>bringen, kommen, nehmen, stellen, treffen</i>) con un sustantivo que lleva el significado: <i>eine Entscheidung treffen</i> = <i>entscheiden</i>. Son típicos del alemán formal."
+        },
+        {
+          "scene": {
+            "title": "Reunión de dirección",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">müssen</span> heute eine Entscheidung <span class=\"r-verb\">treffen</span>.",
+                "es": "Hoy tenemos que tomar una decisión."
+              },
+              {
+                "de": "<span class=\"r-nom\">Das Projekt</span> <span class=\"r-verb\">kommt</span> bald zum Abschluss.",
+                "es": "El proyecto se terminará pronto."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">möchte</span> einen Antrag auf mehr Personal <span class=\"r-verb\">stellen</span>.",
+                "es": "Quiero presentar una solicitud de más personal."
+              },
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">nehmen</span> Ihre Kritik gern in Kauf.",
+                "es": "Aceptamos de buen grado sus críticas."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Más formal que el verbo simple",
+              "ex": [
+                "Fragen stellen = fragen",
+                "Kritik üben = kritisieren"
+              ]
+            },
+            {
+              "title": "Matiz de inicio o proceso",
+              "ex": [
+                "in Gang bringen (poner en marcha)",
+                "zur Sprache kommen (salir a colación)"
+              ],
+              "gloss": "A menudo añaden aspecto: empezar, estar en curso, terminar."
+            },
+            {
+              "title": "Valor pasivo con kommen / finden",
+              "ex": [
+                "zur Anwendung kommen = angewendet werden",
+                "Zustimmung finden = zugestimmt werden"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: los más útiles"
+        },
+        {
+          "table": {
+            "head": [
+              "Funktionsverbgefüge",
+              "verbo simple",
+              "español"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "eine Entscheidung treffen",
+                "entscheiden",
+                "tomar una decisión"
+              ],
+              [
+                "einen Antrag stellen",
+                "beantragen",
+                "presentar una solicitud"
+              ],
+              [
+                "in Frage stellen",
+                "bezweifeln",
+                "poner en duda"
+              ],
+              [
+                "zur Verfügung stellen",
+                "bereitstellen",
+                "poner a disposición"
+              ],
+              [
+                "Abschied nehmen",
+                "sich verabschieden",
+                "despedirse"
+              ],
+              [
+                "in Anspruch nehmen",
+                "beanspruchen",
+                "hacer uso de"
+              ],
+              [
+                "zum Ausdruck bringen",
+                "ausdrücken",
+                "expresar"
+              ],
+              [
+                "zur Sprache kommen",
+                "besprochen werden",
+                "salir a colación"
+              ],
+              [
+                "Kritik üben",
+                "kritisieren",
+                "criticar"
+              ],
+              [
+                "Bescheid geben",
+                "informieren",
+                "avisar"
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "En el trabajo",
+            "items": [
+              [
+                "Könnten Sie mir bitte Bescheid geben?",
+                "¿Me podría avisar, por favor?"
+              ],
+              [
+                "Wir stellen Ihnen die Unterlagen zur Verfügung.",
+                "Le ponemos a disposición los documentos."
+              ],
+              [
+                "Ich möchte meinen Dank zum Ausdruck bringen.",
+                "Quiero expresar mi agradecimiento."
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Verbos funcionales",
+            "words": [
+              "treffen",
+              "stellen",
+              "nehmen",
+              "bringen",
+              "kommen",
+              "finden",
+              "üben",
+              "geben"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El verbo no se puede cambiar: <s>eine Entscheidung machen</s> (calco del inglés) → <i>eine Entscheidung <b>treffen</b></i>. Apréndelos como bloque fijo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            },
+            {
+              "idx": "27.3",
+              "label": "Colocaciones formales"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -477,6 +967,137 @@
       "title": "Atributos de participio: «der gestern angekommene Gast»",
       "level": "C1",
       "rule": "En lugar de una relativa, el alemán escrito puede poner toda la información <b>delante</b> del sustantivo, en un <b>atributo de participio</b> (<i>erweitertes Partizipialattribut</i>): <i>der Gast, der gestern angekommen ist</i> → <i>der <b>gestern angekommene</b> Gast</i>. Con <b>Partizip I</b> (infinitivo + <b>-d</b>) la acción es simultánea y activa (<i>der lachende Junge</i>); con <b>Partizip II</b>, terminada o pasiva (<i>das reparierte Auto</i>); con <b>zu + Partizip I</b>, algo que se puede o se debe hacer (<i>die zu lösende Aufgabe</i>). El participio lleva la terminación del adjetivo.",
+      "lesson": [
+        {
+          "def": "Un <b>atributo de participio</b> (erweitertes Partizipialattribut) mete una relativa entera <b>entre el artículo y el sustantivo</b>: <i>der Gast, <b>der gestern angekommen ist</b></i> → <i>der <b>gestern angekommene</b> Gast</i>."
+        },
+        {
+          "scene": {
+            "title": "Un artículo de prensa",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Die seit Jahren geplante</span> Brücke <span class=\"r-verb\">wird</span> endlich <span class=\"r-verb\">gebaut</span>.",
+                "es": "El puente planeado desde hace años se construye por fin."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die von der Stadt beauftragte</span> Firma <span class=\"r-verb\">beginnt</span> im März.",
+                "es": "La empresa contratada por la ciudad empieza en marzo."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die schnell wachsende</span> Bevölkerung <span class=\"r-verb\">braucht</span> bessere Verbindungen.",
+                "es": "La población, que crece rápidamente, necesita mejores conexiones."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Partizip I (-end): acción simultánea, activa",
+              "ex": [
+                "das schlafende Kind (que duerme)",
+                "die steigenden Preise (que suben)"
+              ]
+            },
+            {
+              "title": "Partizip II: acción terminada o pasiva",
+              "ex": [
+                "das gestohlene Auto (que fue robado)",
+                "die angekommenen Gäste (que han llegado)"
+              ]
+            },
+            {
+              "title": "zu + Partizip I: lo que hay que hacer",
+              "ex": [
+                "die zu lösende Aufgabe (que hay que resolver)"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "La forma: cómo se lee un atributo largo"
+        },
+        {
+          "table": {
+            "head": [
+              "paso",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "1. Artículo … sustantivo (salta el medio)",
+                "<b>die</b> … <b>Firma</b>"
+              ],
+              [
+                "2. El participio, justo antes del sustantivo",
+                "die … <b>beauftragte</b> Firma"
+              ],
+              [
+                "3. Lee el medio como relativa",
+                "die Firma, die <b>von der Stadt</b> beauftragt wurde"
+              ]
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "relativa",
+              "atributo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "der Zug, der aus Wien kommt",
+                "der aus Wien kommend<b>e</b> Zug"
+              ],
+              [
+                "das Buch, das 1915 erschienen ist",
+                "das 1915 erschienen<b>e</b> Buch"
+              ],
+              [
+                "die Frage, die geklärt werden muss",
+                "die zu klärend<b>e</b> Frage"
+              ]
+            ],
+            "caption": "Transformaciones"
+          }
+        },
+        {
+          "formula": [
+            "ARTÍCULO",
+            "+",
+            "complementos",
+            "+",
+            "PARTICIPIO + terminación",
+            "+",
+            "SUSTANTIVO"
+          ]
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El participio se <b>declina</b> como un adjetivo: <i>mit dem gestern angekommen<b>en</b> Gast</i>. Y al leer, no te pierdas: si tras un artículo ves preposiciones antes del sustantivo, busca el participio."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "5.1",
+              "label": "Declinación del adjetivo"
+            },
+            {
+              "idx": "25.1",
+              "label": "Relativos"
+            },
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -596,6 +1217,145 @@
       "title": "Conectores avanzados y Präpositionaladverbien",
       "level": "C1",
       "rule": "Escribir con precisión en C1 exige conectores más finos que <i>aber</i> o <i>deshalb</i>. Muchos son <b>adverbios</b> (en posición 1 provocan inversión): <b>dennoch</b>, <b>folglich</b>, <b>demzufolge</b>, <b>insofern</b>, <b>dessen ungeachtet</b>, <b>hingegen</b>. Otros son <b>subordinantes</b> (verbo al final): <b>indem</b> (mediante), <b>sofern</b> (siempre que), <b>zumal</b> (sobre todo porque), <b>wohingegen</b> (mientras que). Y los <b>Präpositionaladverbien</b> (<i>hierbei, hierfür, dabei, dadurch</i>) retoman lo dicho antes.",
+      "lesson": [
+        {
+          "def": "En C1 los conectores afinan la relación lógica: <b>folglich, infolgedessen</b> (en consecuencia), <b>hingegen, dagegen</b> (en cambio), <b>indem</b> (mediante), <b>sofern, falls</b> (siempre que, si), <b>insofern … als</b> (en la medida en que). Los <b>Präpositionaladverbien</b> (<i>dabei, dadurch, dennoch</i>) retoman lo dicho."
+        },
+        {
+          "scene": {
+            "title": "Un análisis",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Die Kosten</span> <span class=\"r-verb\">sind</span> gestiegen, folglich <span class=\"r-verb\">müssen</span> <span class=\"r-nom\">wir</span> sparen.",
+                "es": "Los costes han subido; en consecuencia, tenemos que ahorrar."
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Mitarbeiter</span> <span class=\"r-verb\">sind</span> zufrieden, <span class=\"r-nom\">die Kunden</span> hingegen <span class=\"r-verb\">beschweren</span> sich.",
+                "es": "Los empleados están contentos; los clientes, en cambio, se quejan."
+              },
+              {
+                "de": "<span class=\"r-nom\">Man</span> <span class=\"r-verb\">kann</span> Energie sparen, indem <span class=\"r-nom\">man</span> die Heizung <span class=\"r-verb\">senkt</span>.",
+                "es": "Se puede ahorrar energía bajando la calefacción."
+              },
+              {
+                "de": "Sofern nichts dagegen <span class=\"r-verb\">spricht</span>, <span class=\"r-verb\">beginnen</span> <span class=\"r-nom\">wir</span> im Mai.",
+                "es": "Salvo que haya algo en contra, empezamos en mayo."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "indem: el medio",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">lernt</span>, indem <span class=\"r-nom\">er</span> Serien <span class=\"r-verb\">schaut</span>."
+              ],
+              "gloss": "Verbo al final. Responde a <i>wie?</i>: «viendo series»."
+            },
+            {
+              "title": "hingegen / dagegen: contraste",
+              "ex": [
+                "<span class=\"r-nom\">Berlin</span> <span class=\"r-verb\">ist</span> laut, <span class=\"r-nom\">Potsdam</span> hingegen <span class=\"r-verb\">ist</span> ruhig."
+              ],
+              "gloss": "Pueden ir en posición 1 o en el centro."
+            },
+            {
+              "title": "folglich, somit, infolgedessen: consecuencia",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">war</span> krank, folglich <span class=\"r-verb\">fehlte</span> <span class=\"r-nom\">er</span>."
+              ],
+              "gloss": "Invierten, como <i>deshalb</i>."
+            },
+            {
+              "title": "dennoch, dabei: matiz",
+              "ex": [
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">war</span> spät, dennoch <span class=\"r-verb\">blieb</span> <span class=\"r-nom\">er</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">isst</span> viel, dabei <span class=\"r-verb\">ist</span> <span class=\"r-nom\">er</span> schlank."
+              ],
+              "gloss": "<i>dennoch</i> = trotzdem (formal); <i>dabei</i> = «y eso que»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: conector y orden"
+        },
+        {
+          "table": {
+            "head": [
+              "relación",
+              "invierte (adverbio)",
+              "verbo al final (subordinante)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "consecuencia",
+                "folglich, somit, infolgedessen",
+                "sodass"
+              ],
+              [
+                "contraste",
+                "hingegen, dagegen, jedoch",
+                "während, wohingegen"
+              ],
+              [
+                "concesión",
+                "dennoch, gleichwohl",
+                "obwohl, obgleich, wenngleich"
+              ],
+              [
+                "condición",
+                "andernfalls",
+                "sofern, falls, vorausgesetzt, dass"
+              ],
+              [
+                "medio",
+                "dadurch",
+                "indem"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Conectores C1",
+            "words": [
+              "folglich",
+              "hingegen",
+              "indem",
+              "sofern",
+              "dennoch",
+              "zumal",
+              "wohingegen",
+              "insofern",
+              "dabei"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>indem</i> no es «en cuanto» ni «mientras»: es «mediante, haciendo…». Y <i>zumal</i> = «máxime cuando, sobre todo porque»: <i>Ich bleibe, zumal es regnet</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "14.3",
+              "label": "Conectores que invierten"
+            },
+            {
+              "idx": "25.5",
+              "label": "Conectores de dos partes"
+            },
+            {
+              "idx": "25.6",
+              "label": "da(r)- + preposición"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
@@ -769,6 +1529,175 @@
       "title": "Modalpartikeln: doch, ja, mal, halt, eben, wohl",
       "level": "C1",
       "rule": "Las <b>partículas modales</b> no cambian el contenido de la frase, sino la <b>actitud</b> del hablante: insistencia, sorpresa, suavidad, resignación… Van en el <b>Mittelfeld</b>, no llevan acento y no se traducen palabra por palabra. Son la marca del alemán hablado natural: lo que separa a un B2 de alguien que suena nativo.",
+      "lesson": [
+        {
+          "def": "Las <b>partículas modales</b> (<i>doch, ja, mal, halt, eben, wohl, denn</i>) no cambian el contenido, sino la <b>actitud</b> del hablante: suavizan, insisten, muestran sorpresa o resignación. Van en el centro de la frase y no llevan acento."
+        },
+        {
+          "scene": {
+            "title": "En casa",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Komm</span> doch mal her!",
+                "es": "¡Ven un momento, anda!"
+              },
+              {
+                "de": "Was <span class=\"r-verb\">ist</span> denn los?",
+                "es": "¿Qué pasa?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Du</span> <span class=\"r-verb\">hast</span> ja die Tür offen <span class=\"r-verb\">gelassen</span>!",
+                "es": "¡Pero si te has dejado la puerta abierta!"
+              },
+              {
+                "de": "Tja, <span class=\"r-nom\">das</span> <span class=\"r-verb\">ist</span> halt so. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> eben vergesslich.",
+                "es": "Bueno, es lo que hay. Soy despistado y punto."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "doch: insistir o animar",
+              "ex": [
+                "<span class=\"r-verb\">Komm</span> doch <span class=\"r-sep\">mit</span>!",
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">weißt</span> <span class=\"r-nom\">du</span> doch!"
+              ],
+              "gloss": "«¡Venga, vente!», «¡si ya lo sabes!»"
+            },
+            {
+              "title": "ja: lo sabido o la sorpresa",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> ja toll!",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">wohnt</span> ja in Bern."
+              ],
+              "gloss": "«¡Pues qué bien!», «como sabes, vive en Berna»."
+            },
+            {
+              "title": "mal: suavizar una petición",
+              "ex": [
+                "<span class=\"r-verb\">Kannst</span> <span class=\"r-nom\">du</span> mal <span class=\"r-verb\">helfen</span>?"
+              ],
+              "gloss": "«¿Me echas una mano un momento?»"
+            },
+            {
+              "title": "denn: interés en preguntas",
+              "ex": [
+                "Wo <span class=\"r-verb\">warst</span> <span class=\"r-nom\">du</span> denn?"
+              ],
+              "gloss": "Hace la pregunta más natural, no significa «porque»."
+            },
+            {
+              "title": "halt / eben: resignación",
+              "ex": [
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">ist</span> halt so."
+              ],
+              "gloss": "«Es lo que hay». <i>halt</i>, más del sur."
+            },
+            {
+              "title": "wohl: suposición",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> wohl krank."
+              ],
+              "gloss": "«Estará enfermo»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: partícula y función"
+        },
+        {
+          "table": {
+            "head": [
+              "partícula",
+              "tipo de frase",
+              "efecto",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "doch",
+                "imperativo / afirmación",
+                "ánimo, reproche",
+                "Setz dich doch!"
+              ],
+              [
+                "ja",
+                "afirmación",
+                "evidente, sorpresa",
+                "Du bist ja schon da!"
+              ],
+              [
+                "mal",
+                "petición",
+                "suaviza",
+                "Schau mal!"
+              ],
+              [
+                "denn",
+                "pregunta",
+                "interés",
+                "Was machst du denn?"
+              ],
+              [
+                "halt / eben",
+                "afirmación",
+                "resignación",
+                "Das ist eben so."
+              ],
+              [
+                "wohl",
+                "afirmación",
+                "suposición",
+                "Sie hat es wohl vergessen."
+              ]
+            ]
+          }
+        },
+        {
+          "phrases": {
+            "title": "Frases con partículas",
+            "items": [
+              [
+                "Das ist ja interessant!",
+                "¡Anda, qué interesante!"
+              ],
+              [
+                "Mach doch mal eine Pause!",
+                "¡Haz una pausa, hombre!"
+              ],
+              [
+                "Wie heißt du denn?",
+                "¿Y tú cómo te llamas?"
+              ]
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No las traduzcas palabra por palabra: <i>doch</i> en <i>Komm doch!</i> no significa «sí». Úsalas sobre todo al <b>hablar</b>; en un texto formal suenan demasiado coloquiales."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "8.3",
+              "label": "Preguntas y doch"
+            },
+            {
+              "idx": "27.1",
+              "label": "Registro"
+            },
+            {
+              "idx": "15.4",
+              "label": "Suavizar el imperativo"
+            }
+          ]
+        }
+      ],
       "tables": [
         {
           "headers": [
