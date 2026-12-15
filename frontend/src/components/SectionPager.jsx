@@ -48,12 +48,10 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
   const secs = block.sections;
   const belongs = (idx) => !!idx && secs.some((s) => s.idx === idx);
 
+  // (El inicializador no consume la petición: en modo estricto React lo
+  // ejecuta dos veces. Se vacía en el efecto de montaje.)
   const [active, setActive] = useState(() => {
-    if (belongs(pendingIdx)) {
-      const v = pendingIdx;
-      pendingIdx = null;
-      return v;
-    }
+    if (belongs(pendingIdx)) return pendingIdx;
     const last = read(lastKey(block.block));
     return belongs(last) ? last : secs[0]?.idx;
   });
@@ -63,6 +61,7 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
   const wantScroll = useRef(false);
 
   useEffect(() => {
+    if (belongs(pendingIdx)) pendingIdx = null;
     const onOpen = (e) => {
       if (!belongs(e.detail)) return;
       pendingIdx = null;
