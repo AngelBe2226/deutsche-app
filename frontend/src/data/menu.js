@@ -1,0 +1,26 @@
+// Apartados del menú lateral (2026-12-15). Separa el temario de gramática de
+// lo demás, como en la app de inglés. Cada apartado lista sus capítulos en
+// el orden en que se muestran; lo que no está en ninguno es gramática y va
+// en «Temario», por número.
+//
+// Orden del menú: Práctica · Temario · Vocabulario · Comunicación y profesión
+// · Pronunciación y escucha · Lectura y escritura · Anexo.
+export const MENU_GROUPS = [
+  { id: "practice", label: "Práctica", blocks: ["00", "20"] },
+  { id: "grammar", label: "Temario" }, // el resto de bloques
+  {
+    id: "vocab",
+    label: "Vocabulario",
+    blocks: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "16", "17"],
+  },
+  {
+    id: "pro",
+    label: "Comunicación y profesión",
+    blocks: ["31", "32", "33", "34", "22", "23", "24", "28", "29", "30", "46", "47"],
+  },
+  { id: "sound", label: "Pronunciación y escucha", blocks: ["18"] },
+  { id: "readwrite", label: "Lectura y escritura", blocks: ["21", "35"] },
+  { id: "annex", label: "Anexo", blocks: ["19"] },
+];
+
+export const NON_GRAMMAR = new Set(MENU_GROUPS.flatMap((g) => g.blocks || []));

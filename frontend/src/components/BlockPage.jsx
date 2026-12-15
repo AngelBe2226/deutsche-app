@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import RichText from "./RichText";
 import { audioEnabled } from "../audio/player";
-import SectionCard from "./SectionCard";
 import ProgressRing from "./ProgressRing";
-import Pager from "./Pager";
+import SectionPager from "./SectionPager";
 import { IconLayers, IconRotate, IconTarget } from "./Icons";
 import { useProgress } from "../progress";
 import { stageOf } from "../data/journey";
@@ -131,13 +130,7 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
         )}
       </header>
 
-      <div className="sections">
-        {block.sections.map((s) => (
-          <SectionCard key={s.idx} section={s} />
-        ))}
-      </div>
-
-      <Pager prev={prev} next={next} onSelectBlock={onSelectBlock} />
+      <SectionPager key={block.block} block={block} getVal={getVal} prevBlock={prev} nextBlock={next} onSelectBlock={onSelectBlock} />
     </article>
   );
 }

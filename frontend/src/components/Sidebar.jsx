@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import ProgressRing from "./ProgressRing";
+import { MENU_GROUPS, NON_GRAMMAR } from "../data/menu";
 import { AUTH_ENABLED, useAuth } from "../auth";
 import { IconBook, IconChevronRight, IconLayers, IconRotate, IconSearch, IconStar, IconTarget } from "./Icons";
 
-// Sidebar en cascada: cada capítulo (bloque) tiene un chevrón para desplegar
+// Menú por apartados (data/menu.js): Práctica, Temario (gramática),
+// Vocabulario, Comunicación y profesión, Pronunciación y escucha, Lectura y
+// escritura y Anexo. Sidebar en cascada: cada capítulo (bloque) tiene un chevrón para desplegar
 // sus epígrafes. Acordeón: al abrir uno se cierra el que estuviera abierto.
 export default function Sidebar({
   index,
@@ -55,6 +58,54 @@ export default function Sidebar({
   }
   const overall = total ? Math.round((correct / total) * 100) : 0;
 
+  // Un capítulo del menú: fila con su número + epígrafes desplegables.
+  const chapter = (b) => {
+    const open = expanded === b.block;
+    const sections = secCache[b.block];
+    const st = stats[b.block];
+    const pct = st && st.total ? Math.round((st.correct / st.total) * 100) : null;
+    return (
+      <div className={"nav-chapter" + (open ? " open" : "")} key={b.block}>
+        <div className={"nav-row" + (b.block === current ? " current" : "")}>
+          <button className="nav-item" onClick={() => onSelectBlock(b.block)}>
+            <span className="nav-num">{b.block}</span>
+            <span className="nav-title">{b.title}</span>
+            {pct !== null && (
+              <span className="nav-ring" title={`${st.correct}/${st.total} aciertos`}>
+                <ProgressRing pct={pct} size={16} stroke={2.2} />
+              </span>
+            )}
+          </button>
+          <button
+            className="nav-chevron"
+            aria-expanded={open}
+            aria-label={open ? "Contraer capítulo" : "Expandir capítulo"}
+            onClick={() => toggle(b.block)}
+          >
+            <IconChevronRight size={14} className="chev" />
+          </button>
+        </div>
+
+        {open && (
+          <div className="nav-sections">
+            {sections ? (
+              sections.map((s) => (
+                <button key={s.idx} className="nav-sub" onClick={() => onGoToSection(b.block, s.idx)}>
+                  <span className="sub-idx">{s.idx}</span>
+                  <span className="sub-title">{s.title}</span>
+                </button>
+              ))
+            ) : (
+              <div className="nav-sub muted">Cargando…</div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+  const byNum = Object.fromEntries(index.map((b) => [b.block, b]));
+  const grammar = index.filter((b) => !NON_GRAMMAR.has(b.block));
+
   return (
     <>
       <div className="sidebar-top">
@@ -86,84 +137,47 @@ export default function Sidebar({
             <IconStar size={16} filled={current === "highlights"} />
             Destacados
           </button>
-          <button
-            className={"nav-pin" + (current === "review" ? " current" : "")}
-            onClick={() => onSelectBlock("review")}
-          >
-            <IconRotate size={16} />
-            Repaso
-            {dueCount > 0 && <span className="nav-badge">{dueCount}</span>}
-          </button>
-          <button
-            className={"nav-pin" + (current === "verbs" ? " current" : "")}
-            onClick={() => onSelectBlock("verbs")}
-          >
-            <IconBook size={16} />
-            Conjugador
-          </button>
         </div>
       </div>
 
-      <button
-        className={"nav-label nav-label-btn" + (current === "temario" ? " current" : "")}
-        onClick={() => onSelectBlock("temario")}
-        title="Ver todo el temario por temas"
-      >
-        <span>Temario</span>
-        <span className="nav-label-more">
-          Ver por temas <IconChevronRight size={12} />
-        </span>
-      </button>
-      <nav className="toc">
-        {index.map((b) => {
-          const open = expanded === b.block;
-          const sections = secCache[b.block];
-          const st = stats[b.block];
-          const pct = st && st.total ? Math.round((st.correct / st.total) * 100) : null;
-          return (
-            <div className={"nav-chapter" + (open ? " open" : "")} key={b.block}>
-              <div className={"nav-row" + (b.block === current ? " current" : "")}>
-                <button className="nav-item" onClick={() => onSelectBlock(b.block)}>
-                  <span className="nav-num">{b.block}</span>
-                  <span className="nav-title">{b.title}</span>
-                  {pct !== null && (
-                    <span className="nav-ring" title={`${st.correct}/${st.total} aciertos`}>
-                      <ProgressRing pct={pct} size={16} stroke={2.2} />
-                    </span>
-                  )}
-                </button>
-                <button
-                  className="nav-chevron"
-                  aria-expanded={open}
-                  aria-label={open ? "Contraer capítulo" : "Expandir capítulo"}
-                  onClick={() => toggle(b.block)}
-                >
-                  <IconChevronRight size={14} className="chev" />
-                </button>
-              </div>
-
-              {open && (
-                <div className="nav-sections">
-                  {sections ? (
-                    sections.map((s) => (
-                      <button
-                        key={s.idx}
-                        className="nav-sub"
-                        onClick={() => onGoToSection(b.block, s.idx)}
-                      >
-                        <span className="sub-idx">{s.idx}</span>
-                        <span className="sub-title">{s.title}</span>
-                      </button>
-                    ))
-                  ) : (
-                    <div className="nav-sub muted">Cargando…</div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </nav>
+      {MENU_GROUPS.map((g) => (
+        <div className={"nav-group nav-group-" + g.id} key={g.id}>
+          {g.id === "grammar" ? (
+            <button
+              className={"nav-label nav-label-btn" + (current === "temario" ? " current" : "")}
+              onClick={() => onSelectBlock("temario")}
+              title="Ver todo el temario por temas"
+            >
+              <span>Temario</span>
+              <span className="nav-label-more">
+                Ver por temas <IconChevronRight size={12} />
+              </span>
+            </button>
+          ) : (
+            <span className="nav-label">{g.label}</span>
+          )}
+          {g.id === "practice" && (
+            <button
+              className={"nav-pin" + (current === "review" ? " current" : "")}
+              onClick={() => onSelectBlock("review")}
+            >
+              <IconRotate size={16} />
+              Repaso
+              {dueCount > 0 && <span className="nav-badge">{dueCount}</span>}
+            </button>
+          )}
+          {g.id === "annex" && (
+            <button
+              className={"nav-pin" + (current === "verbs" ? " current" : "")}
+              onClick={() => onSelectBlock("verbs")}
+            >
+              <IconBook size={16} />
+              Conjugador
+            </button>
+          )}
+          <nav className="toc">{(g.blocks ? g.blocks.map((n) => byNum[n]).filter(Boolean) : grammar).map(chapter)}</nav>
+        </div>
+      ))}
 
       <div className="sidebar-foot">
         <div className="foot-card">

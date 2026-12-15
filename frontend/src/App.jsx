@@ -4,6 +4,7 @@ import { useProgress } from "./progress";
 import { useAllBlocks, useBlockStats } from "./useAllBlocks";
 import Sidebar from "./components/Sidebar";
 import BlockPage from "./components/BlockPage";
+import { openSection } from "./components/SectionPager";
 import CommandPalette from "./components/CommandPalette";
 import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
@@ -36,9 +37,15 @@ const readLast = () => {
   }
 };
 
+// Abre un epígrafe concreto: el paginador de epígrafes (SectionPager) lo
+// muestra y lo lleva a la vista. En las páginas que no paginan (práctica),
+// basta con desplazarse hasta él.
 function scrollToSection(idx) {
-  const el = document.getElementById("sec-" + idx.replace(/\./g, "-"));
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  openSection(idx);
+  requestAnimationFrame(() => {
+    const el = document.getElementById("sec-" + idx.replace(/\./g, "-"));
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 // Tema: "light" | "dark" | null (= seguir al sistema). Se guarda por navegador.
@@ -187,7 +194,8 @@ export default function App() {
     if (targetBlock === current) {
       scrollToSection(idx); // already loaded — scroll now
     } else {
-      pendingSection.current = idx; // scroll once the new block has rendered
+      openSection(idx); // el SectionPager del bloque nuevo lo abre al montarse
+      pendingSection.current = idx; // y se desplaza cuando ya está pintado
       setCurrent(targetBlock);
     }
   }
