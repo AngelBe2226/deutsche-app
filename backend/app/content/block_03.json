@@ -36,6 +36,152 @@
       "title": "El Dativo: dem, der, dem — y plural den + n",
       "level": "A2",
       "rule": "El <b>Dativo</b> marca el <b>objeto indirecto</b>: el destinatario o beneficiario de la acción. Formas: masculino <i>der → <b>dem</b></i>, femenino <i>die → <b>der</b></i>, neutro <i>das → <b>dem</b></i>, plural <i>die → <b>den</b></i> y además <b>el sustantivo plural añade -n</b> si no la tiene: <i>den Kinder<b>n</b>, den Freunde<b>n</b></i>.",
+      "lesson": [
+        {
+          "def": "El <b>Dativo</b> es el caso del <b>objeto indirecto</b>: la persona que <b>recibe</b> algo o a la que algo le pasa («a quién»). Cambian los cuatro géneros: <b>dem</b>, <b>der</b>, <b>dem</b> y, en plural, <b>den</b> + sustantivo en <b>-n</b>."
+        },
+        {
+          "scene": {
+            "title": "Regalos de cumpleaños",
+            "lines": [
+              {
+                "de": "Was <span class=\"r-verb\">schenkst</span> <span class=\"r-nom\">du</span> <span class=\"r-dat\">deinem Bruder</span>?",
+                "es": "¿Qué le regalas a tu hermano?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">schenke</span> <span class=\"r-dat\">ihm</span> <span class=\"r-akk\">ein Buch</span>.",
+                "es": "Le regalo un libro."
+              },
+              {
+                "de": "Und <span class=\"r-dat\">der Oma</span>? <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">hat</span> doch auch bald Geburtstag.",
+                "es": "¿Y a la abuela? También cumple años pronto."
+              },
+              {
+                "de": "<span class=\"r-dat\">Der Oma</span> <span class=\"r-verb\">kaufe</span> <span class=\"r-nom\">ich</span> Blumen, und <span class=\"r-dat\">den Kindern</span> Schokolade.",
+                "es": "A la abuela le compro flores, y a los niños chocolate."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "A quién se da, dice, enseña…",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gebe</span> <span class=\"r-dat\">dem Kellner</span> <span class=\"r-akk\">das Geld</span>.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">zeigt</span> <span class=\"r-dat\">den Gästen</span> <span class=\"r-akk\">die Stadt</span>."
+              ],
+              "gloss": "Pregunta de control: <b>Wem?</b> — ¿a quién? Los verbos de dar llevan Dativo (persona) + Acusativo (cosa)."
+            },
+            {
+              "title": "Detrás de preposiciones de Dativo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">fahre</span> mit <span class=\"r-dat\">dem Bus</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">wohnen</span> bei <span class=\"r-dat\">meiner Tante</span>."
+              ],
+              "gloss": "<i>aus, bei, mit, nach, seit, von, zu</i> piden siempre Dativo (→ 4.2)."
+            },
+            {
+              "title": "Verbos que piden Dativo",
+              "ex": [
+                "<span class=\"r-nom\">Das Kleid</span> <span class=\"r-verb\">gefällt</span> <span class=\"r-dat\">mir</span>.",
+                "<span class=\"r-verb\">Hilfst</span> <span class=\"r-nom\">du</span> <span class=\"r-dat\">mir</span>?"
+              ],
+              "gloss": "<i>helfen, danken, gefallen, gehören, schmecken</i>… (→ 3.3)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: artículos en Dativo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "der · ein",
+                "die · eine",
+                "das · ein",
+                "die · —"
+              ],
+              [
+                "Akkusativ",
+                "den · einen",
+                "die · eine",
+                "das · ein",
+                "die · —"
+              ],
+              [
+                "<b>Dativ</b>",
+                "<b>dem · einem</b>",
+                "<b>der · einer</b>",
+                "<b>dem · einem</b>",
+                "<b>den</b> + -n"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "SUJETO",
+            "+",
+            "VERBO",
+            "+",
+            "PERSONA · Dat.",
+            "+",
+            "COSA · Akk."
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de Dativo",
+            "words": [
+              "wem?",
+              "mit",
+              "bei",
+              "von",
+              "zu",
+              "geben",
+              "helfen",
+              "gefallen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El plural en Dativo añade <b>-n</b> al sustantivo si no termina ya en <i>-n</i> o <i>-s</i>: <i>mit den Kinder<b>n</b></i>, <i>den Freunde<b>n</b></i>, pero <i>den Autos</i>. Y ojo: <i>der</i> con un sustantivo femenino puede ser Nominativo o Dativo; mira el verbo."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.2",
+              "label": "El Acusativo"
+            },
+            {
+              "idx": "3.2",
+              "label": "Pronombres en Dativo"
+            },
+            {
+              "idx": "4.2",
+              "label": "Preposiciones con Dativo"
+            },
+            {
+              "idx": "19.1",
+              "label": "Tabla de los 4 casos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -358,6 +504,183 @@
       "title": "Pronombres en Dativo y el orden de los objetos",
       "level": "A2",
       "rule": "Pronombres de Dativo: <b>mir, dir, ihm, ihr, ihm, uns, euch, ihnen/Ihnen</b>. El orden de los dos objetos: con dos sustantivos, <b>Dativo antes de Acusativo</b> (<i>dem Mann das Buch</i>). Pero si el Acusativo es un <b>pronombre</b>, el pronombre gana y va primero: <i>Ich gebe <b>es ihm</b></i>.",
+      "lesson": [
+        {
+          "def": "Los pronombres también tienen forma de <b>Dativo</b> (<i>mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen</i>). Cuando en la frase hay dos objetos, el orden depende de si son sustantivos o pronombres."
+        },
+        {
+          "scene": {
+            "title": "¿Me prestas el coche?",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Leihst</span> <span class=\"r-nom\">du</span> <span class=\"r-dat\">mir</span> <span class=\"r-akk\">dein Auto</span>?",
+                "es": "¿Me prestas tu coche?"
+              },
+              {
+                "de": "Ja, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">leihe</span> <span class=\"r-akk\">es</span> <span class=\"r-dat\">dir</span>. Aber nur bis morgen!",
+                "es": "Sí, te lo presto. ¡Pero solo hasta mañana!"
+              },
+              {
+                "de": "Danke! <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bringe</span> <span class=\"r-akk\">es</span> <span class=\"r-dat\">dir</span> um neun zurück.",
+                "es": "¡Gracias! Te lo devuelvo a las nueve."
+              },
+              {
+                "de": "Gut. Und <span class=\"r-verb\">gib</span> <span class=\"r-dat\">meiner Schwester</span> <span class=\"r-akk\">den Schlüssel</span>, falls <span class=\"r-nom\">ich</span> nicht da <span class=\"r-verb\">bin</span>.",
+                "es": "Bien. Y dale la llave a mi hermana si no estoy."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Dos sustantivos: Dativo antes",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gebe</span> <span class=\"r-dat\">dem Kind</span> <span class=\"r-akk\">den Ball</span>."
+              ],
+              "gloss": "Persona (Dat.) → cosa (Akk.)."
+            },
+            {
+              "title": "Un pronombre: el pronombre primero",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gebe</span> <span class=\"r-dat\">ihm</span> <span class=\"r-akk\">den Ball</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gebe</span> <span class=\"r-akk\">ihn</span> <span class=\"r-dat\">dem Kind</span>."
+              ],
+              "gloss": "El pronombre corto se adelanta al sustantivo, sea del caso que sea."
+            },
+            {
+              "title": "Dos pronombres: Acusativo antes",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gebe</span> <span class=\"r-akk\">ihn</span> <span class=\"r-dat\">ihm</span>."
+              ],
+              "gloss": "Al revés que con sustantivos: <i>es dir</i>, <i>ihn ihm</i>, <i>sie ihr</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: pronombres en tres casos"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "ich",
+              "du",
+              "er",
+              "sie",
+              "es",
+              "wir",
+              "ihr",
+              "sie / Sie"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "ich",
+                "du",
+                "er",
+                "sie",
+                "es",
+                "wir",
+                "ihr",
+                "sie / Sie"
+              ],
+              [
+                "Akkusativ",
+                "mich",
+                "dich",
+                "ihn",
+                "sie",
+                "es",
+                "uns",
+                "euch",
+                "sie / Sie"
+              ],
+              [
+                "<b>Dativ</b>",
+                "<b>mir</b>",
+                "<b>dir</b>",
+                "<b>ihm</b>",
+                "<b>ihr</b>",
+                "<b>ihm</b>",
+                "<b>uns</b>",
+                "<b>euch</b>",
+                "<b>ihnen / Ihnen</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "table": {
+            "head": [
+              "objetos",
+              "orden",
+              "ejemplo"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "sustantivo + sustantivo",
+                "Dat → Akk",
+                "dem Mann den Brief"
+              ],
+              [
+                "pronombre + sustantivo",
+                "pronombre primero",
+                "ihm den Brief · ihn dem Mann"
+              ],
+              [
+                "pronombre + pronombre",
+                "Akk → Dat",
+                "ihn ihm"
+              ]
+            ],
+            "caption": "Orden de los objetos"
+          }
+        },
+        {
+          "signals": {
+            "title": "Pronombres de Dativo",
+            "words": [
+              "mir",
+              "dir",
+              "ihm",
+              "ihr",
+              "uns",
+              "euch",
+              "ihnen",
+              "Ihnen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "En español el pronombre va delante del verbo y se duplica («<b>le</b> doy el libro <b>a Ana</b>»). En alemán no se duplica y va detrás del verbo conjugado: <i>Ich gebe Anna das Buch</i> o <i>Ich gebe ihr das Buch</i>, nunca las dos cosas."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.3",
+              "label": "Pronombres en Acusativo"
+            },
+            {
+              "idx": "3.1",
+              "label": "El Dativo"
+            },
+            {
+              "idx": "7.1",
+              "label": "TeKaMoLo"
+            },
+            {
+              "idx": "19.2",
+              "label": "Pronombres en los 4 casos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -669,6 +992,174 @@
       "title": "Verbos que siempre piden Dativo",
       "level": "A2",
       "rule": "Una lista corta de verbos frecuentes rige <b>Dativo aunque en español parezcan llevar objeto directo</b>: <b>helfen</b> (ayudar), <b>danken</b> (agradecer), <b>gefallen</b> (gustar), <b>gehören</b> (pertenecer), <b>antworten</b> (responder), <b>glauben</b> (creer a alguien), <b>folgen</b> (seguir), <b>passen</b> (quedar bien), <b>schmecken</b> (saber bien), <b>fehlen</b> (faltar/echar de menos).",
+      "lesson": [
+        {
+          "def": "Algunos verbos llevan su único objeto en <b>Dativo</b>, aunque en español parezca directo: <i>Ich helfe <b>dir</b></i> (te ayudo). Hay que aprenderlos como lista."
+        },
+        {
+          "scene": {
+            "title": "En el restaurante",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Schmeckt</span> <span class=\"r-dat\">Ihnen</span> <span class=\"r-nom\">die Suppe</span>?",
+                "es": "¿Le gusta la sopa?"
+              },
+              {
+                "de": "Ja, sehr! <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">schmeckt</span> <span class=\"r-dat\">mir</span> ausgezeichnet.",
+                "es": "¡Sí, mucho! Me sabe estupenda."
+              },
+              {
+                "de": "<span class=\"r-verb\">Kann</span> <span class=\"r-nom\">ich</span> <span class=\"r-dat\">Ihnen</span> noch etwas <span class=\"r-verb\">bringen</span>?",
+                "es": "¿Le puedo traer algo más?"
+              },
+              {
+                "de": "Nein, danke. <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">danke</span> <span class=\"r-dat\">Ihnen</span> für den tollen Service.",
+                "es": "No, gracias. Le agradezco el estupendo servicio."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Gustar y parecer: la persona en Dativo",
+              "ex": [
+                "<span class=\"r-nom\">Der Film</span> <span class=\"r-verb\">gefällt</span> <span class=\"r-dat\">mir</span>.",
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">scheint</span> <span class=\"r-dat\">mir</span> richtig."
+              ],
+              "gloss": "Como «me gusta»: la cosa es el sujeto y la persona va en Dativo."
+            },
+            {
+              "title": "Ayudar, agradecer, seguir: Dativo aunque el español use «a» de directo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">helfe</span> <span class=\"r-dat\">meinem Vater</span>.",
+                "<span class=\"r-verb\">Folgen</span> <span class=\"r-nom\">Sie</span> <span class=\"r-dat\">mir</span>, bitte!"
+              ],
+              "gloss": "«Ayudo <b>a</b> mi padre» parece Acusativo, pero <i>helfen</i> pide Dativo."
+            },
+            {
+              "title": "Pertenecer y pasar",
+              "ex": [
+                "<span class=\"r-nom\">Das Fahrrad</span> <span class=\"r-verb\">gehört</span> <span class=\"r-dat\">meiner Schwester</span>.",
+                "Was <span class=\"r-verb\">ist</span> <span class=\"r-dat\">dir</span> passiert?"
+              ],
+              "gloss": "<i>gehören, passieren, fehlen, wehtun</i>: la persona afectada va en Dativo."
+            },
+            {
+              "title": "Expresiones con sein + adjetivo",
+              "ex": [
+                "<span class=\"r-dat\">Mir</span> <span class=\"r-verb\">ist</span> kalt.",
+                "<span class=\"r-dat\">Ihm</span> <span class=\"r-verb\">ist</span> langweilig."
+              ],
+              "gloss": "«Tengo frío» → <i>Mir ist kalt</i>, no <s>Ich bin kalt</s> (eso significa «soy frío»)."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los verbos de Dativo más frecuentes"
+        },
+        {
+          "table": {
+            "head": [
+              "verbo",
+              "significado",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "helfen",
+                "ayudar",
+                "Ich helfe <b>dir</b>."
+              ],
+              [
+                "danken",
+                "agradecer",
+                "Wir danken <b>Ihnen</b>."
+              ],
+              [
+                "gefallen",
+                "gustar",
+                "Das gefällt <b>mir</b>."
+              ],
+              [
+                "gehören",
+                "pertenecer",
+                "Das gehört <b>ihm</b>."
+              ],
+              [
+                "schmecken",
+                "saber (bien)",
+                "Schmeckt <b>dir</b> das?"
+              ],
+              [
+                "antworten",
+                "responder (a alguien)",
+                "Antworte <b>mir</b>!"
+              ],
+              [
+                "gratulieren",
+                "felicitar",
+                "Ich gratuliere <b>dir</b>."
+              ],
+              [
+                "passen",
+                "quedar bien, venir bien",
+                "Passt <b>Ihnen</b> Montag?"
+              ],
+              [
+                "fehlen",
+                "faltar, echar de menos",
+                "Du fehlst <b>mir</b>."
+              ],
+              [
+                "vertrauen",
+                "confiar",
+                "Ich vertraue <b>dir</b>."
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Verbos de Dativo",
+            "words": [
+              "helfen",
+              "danken",
+              "gefallen",
+              "gehören",
+              "schmecken",
+              "antworten",
+              "gratulieren",
+              "passen",
+              "fehlen",
+              "folgen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Con <i>fehlen</i> el orden se invierte respecto al español: «te echo de menos» → <i>Du fehlst <b>mir</b></i> (literalmente «tú me faltas»). Y <i>fragen</i> (preguntar) va con <b>Acusativo</b>: <i>Ich frage <b>dich</b></i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "3.1",
+              "label": "El Dativo"
+            },
+            {
+              "idx": "2.4",
+              "label": "Verbos de Acusativo"
+            },
+            {
+              "idx": "19.14",
+              "label": "Verbos con preposición + Dativ"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -962,6 +1453,153 @@
       "title": "El Genitivo: la posesión formal",
       "level": "B1",
       "rule": "El <b>Genitivo</b> expresa posesión o pertenencia: <i>das Auto <b>des Mannes</b></i> = el coche del hombre. Formas: masculino y neutro <b>des + -(e)s</b> en el sustantivo, femenino y plural <b>der</b>. Va <b>detrás</b> del sustantivo poseído. Algunas preposiciones lo rigen: <b>wegen</b> (por causa de), <b>trotz</b> (a pesar de), <b>während</b> (durante), <b>statt</b> (en lugar de).",
+      "lesson": [
+        {
+          "def": "El <b>Genitivo</b> expresa <b>posesión o pertenencia</b> («de»). Masculino y neutro llevan <b>des</b> y el sustantivo añade <b>-s</b> o <b>-es</b>; femenino y plural llevan <b>der</b>. Es propio del alemán escrito y formal; al hablar se suele usar <i>von</i> + Dativo."
+        },
+        {
+          "scene": {
+            "title": "Una visita guiada",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">das Haus</span> <span class=\"r-gen\">des Bürgermeisters</span>.",
+                "es": "Esta es la casa del alcalde."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">der Turm</span> dort? <span class=\"r-verb\">Ist</span> <span class=\"r-nom\">das</span> <span class=\"r-nom\">der Turm</span> <span class=\"r-gen\">der alten Kirche</span>?",
+                "es": "¿Y la torre de allí? ¿Es la torre de la iglesia vieja?"
+              },
+              {
+                "de": "Genau. Wegen <span class=\"r-gen\">des Regens</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">er</span> heute geschlossen.",
+                "es": "Exacto. Por la lluvia hoy está cerrada."
+              },
+              {
+                "de": "Schade! <span class=\"r-nom\">Die Geschichte</span> <span class=\"r-gen\">der Stadt</span> <span class=\"r-verb\">ist</span> so interessant.",
+                "es": "¡Qué pena! La historia de la ciudad es tan interesante."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Posesión: el poseedor va detrás",
+              "ex": [
+                "<span class=\"r-nom\">das Auto</span> <span class=\"r-gen\">meines Vaters</span>",
+                "<span class=\"r-nom\">die Farbe</span> <span class=\"r-gen\">des Hauses</span>"
+              ],
+              "gloss": "«El coche de mi padre». Sin preposición: el artículo <i>des/der</i> ya dice «de»."
+            },
+            {
+              "title": "Nombres propios: -s pegado y delante",
+              "ex": [
+                "Annas Bruder",
+                "Deutschlands Hauptstadt"
+              ],
+              "gloss": "Con nombres, el Genitivo va <b>delante</b> y sin artículo ni apóstrofo: <i>Annas</i>, no <s>Anna's</s>."
+            },
+            {
+              "title": "Preposiciones de Genitivo",
+              "ex": [
+                "wegen <span class=\"r-gen\">des Wetters</span>",
+                "trotz <span class=\"r-gen\">der Kälte</span>",
+                "während <span class=\"r-gen\">des Urlaubs</span>"
+              ],
+              "gloss": "<i>wegen, trotz, während, statt, innerhalb, außerhalb</i>; al hablar, muchas veces con Dativo."
+            },
+            {
+              "title": "Al hablar: von + Dativo",
+              "ex": [
+                "<span class=\"r-nom\">das Auto</span> von <span class=\"r-dat\">meinem Vater</span>"
+              ],
+              "gloss": "Coloquial y totalmente correcto en conversación."
+            }
+          ]
+        },
+        {
+          "h": "La forma: artículos en Genitivo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "definido",
+                "<b>des</b> Mann<b>es</b>",
+                "<b>der</b> Frau",
+                "<b>des</b> Kind<b>es</b>",
+                "<b>der</b> Kinder"
+              ],
+              [
+                "indefinido",
+                "<b>eines</b> Mann<b>es</b>",
+                "<b>einer</b> Frau",
+                "<b>eines</b> Kind<b>es</b>",
+                "—"
+              ],
+              [
+                "posesivo",
+                "<b>meines</b> Vater<b>s</b>",
+                "<b>meiner</b> Mutter",
+                "<b>meines</b> Auto<b>s</b>",
+                "<b>meiner</b> Eltern"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "LO POSEÍDO",
+            "+",
+            "des / der",
+            "+",
+            "POSEEDOR (+s)"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Señales de Genitivo",
+            "words": [
+              "wessen?",
+              "des",
+              "-s / -es",
+              "wegen",
+              "trotz",
+              "während",
+              "statt"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<b>-es</b> o <b>-s</b>: las palabras de una sílaba suelen llevar <i>-es</i> (<i>des Tages</i>), las largas <i>-s</i> (<i>des Lehrers</i>). Las terminadas en <i>-s, -ß, -z</i> llevan siempre <i>-es</i>: <i>des Hauses</i>. Y el femenino <b>nunca</b> lleva <i>-s</i>: <s>der Fraus</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "3.1",
+              "label": "El Dativo"
+            },
+            {
+              "idx": "19.15",
+              "label": "Preposiciones con Genitivo"
+            },
+            {
+              "idx": "26.2",
+              "label": "Nominalstil"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",

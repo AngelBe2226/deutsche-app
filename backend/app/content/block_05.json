@@ -31,6 +31,162 @@
       "title": "Tras der-Wörter: solo -e o -en (débil)",
       "level": "B1",
       "rule": "Tras <b>der/die/das</b> y las palabras que se declinan como ellos (<i>dieser, jeder, welcher, alle</i>), el artículo ya marca todo — el adjetivo solo alterna entre <b>-e</b> y <b>-en</b>. <b>-e</b> en los cinco «casos fáciles»: Nominativo singular (los tres géneros) + Acusativo singular femenino y neutro. <b>-en</b> en todo lo demás (todo el plural, todo el Dativo/Genitivo, Acusativo masculino).",
+      "lesson": [
+        {
+          "def": "Cuando el adjetivo va <b>delante</b> del sustantivo, lleva terminación. Tras <b>der-Wörter</b> (<i>der, die, das, dieser, jeder, welcher, alle</i>) el artículo ya marca el caso, así que el adjetivo solo pone <b>-e</b> o <b>-en</b>: es la declinación <b>débil</b>."
+        },
+        {
+          "scene": {
+            "title": "Buscando un regalo",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Gefällt</span> <span class=\"r-dat\">dir</span> <span class=\"r-nom\">die</span> <span class=\"r-adj\">rote</span> Tasche?",
+                "es": "¿Te gusta el bolso rojo?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">nehme</span> <span class=\"r-akk\">den</span> <span class=\"r-adj\">schwarzen</span> Rucksack.",
+                "es": "No, me llevo la mochila negra."
+              },
+              {
+                "de": "<span class=\"r-nom\">Dieser</span> <span class=\"r-adj\">kleine</span> Laden <span class=\"r-verb\">hat</span> schöne Sachen.",
+                "es": "Esta tienda pequeña tiene cosas bonitas."
+              },
+              {
+                "de": "Ja, und mit <span class=\"r-dat\">dem</span> <span class=\"r-adj\">neuen</span> Rabatt <span class=\"r-verb\">ist</span> alles billiger.",
+                "es": "Sí, y con el descuento nuevo todo es más barato."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "-e en los cinco casos «fáciles»",
+              "ex": [
+                "<span class=\"r-nom\">der</span> <span class=\"r-adj\">alte</span> Mann",
+                "<span class=\"r-nom\">die</span> <span class=\"r-adj\">junge</span> Frau",
+                "<span class=\"r-akk\">das</span> <span class=\"r-adj\">kleine</span> Kind"
+              ],
+              "gloss": "Nominativo singular (los tres géneros) y Acusativo femenino y neutro."
+            },
+            {
+              "title": "-en en todo lo demás",
+              "ex": [
+                "<span class=\"r-akk\">den</span> <span class=\"r-adj\">alten</span> Mann",
+                "mit <span class=\"r-dat\">der</span> <span class=\"r-adj\">jungen</span> Frau",
+                "<span class=\"r-nom\">die</span> <span class=\"r-adj\">kleinen</span> Kinder"
+              ],
+              "gloss": "Acusativo masculino, todo el Dativo, todo el Genitivo y todo el plural."
+            },
+            {
+              "title": "Varios adjetivos, la misma terminación",
+              "ex": [
+                "<span class=\"r-nom\">der</span> <span class=\"r-adj\">große</span>, <span class=\"r-adj\">helle</span> Raum",
+                "in <span class=\"r-dat\">dem</span> <span class=\"r-adj\">neuen</span>, <span class=\"r-adj\">modernen</span> Büro"
+              ],
+              "gloss": "Todos los adjetivos seguidos se declinan igual."
+            }
+          ]
+        },
+        {
+          "h": "La forma: la declinación débil"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "der neu<b>e</b>",
+                "die neu<b>e</b>",
+                "das neu<b>e</b>",
+                "die neu<b>en</b>"
+              ],
+              [
+                "Akkusativ",
+                "den neu<b>en</b>",
+                "die neu<b>e</b>",
+                "das neu<b>e</b>",
+                "die neu<b>en</b>"
+              ],
+              [
+                "Dativ",
+                "dem neu<b>en</b>",
+                "der neu<b>en</b>",
+                "dem neu<b>en</b>",
+                "den neu<b>en</b>"
+              ],
+              [
+                "Genitiv",
+                "des neu<b>en</b>",
+                "der neu<b>en</b>",
+                "des neu<b>en</b>",
+                "der neu<b>en</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "der-Wort",
+            "+",
+            "ADJETIVO -e / -en",
+            "+",
+            "SUSTANTIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "der-Wörter",
+            "words": [
+              "der",
+              "die",
+              "das",
+              "dieser",
+              "jener",
+              "jeder",
+              "welcher",
+              "mancher",
+              "alle"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Si el adjetivo va <b>detrás</b> del verbo (<i>sein, werden, bleiben</i>), no lleva terminación: <i>Das Auto ist <b>neu</b></i>, pero <i>das <b>neue</b> Auto</i>. Nunca <s>Das Auto ist neues</s>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "truco",
+            "html": "Imagina la tabla como una «L» de <b>-e</b> en la esquina superior izquierda (Nominativo singular + Acusativo femenino y neutro). Fuera de la L, siempre <b>-en</b>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "5.2",
+              "label": "Tras ein-Wörter"
+            },
+            {
+              "idx": "5.3",
+              "label": "Sin artículo"
+            },
+            {
+              "idx": "19.4",
+              "label": "Resumen de terminaciones"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -352,6 +508,153 @@
       "title": "Tras ein-Wörter: la mixta",
       "level": "B1",
       "rule": "Tras <b>ein, kein</b> y los posesivos hay tres casillas donde el artículo <b>no marca el género</b> (ein sirve para masculino y neutro) — ahí el adjetivo lo compensa: Nominativo masculino <b>-er</b> (<i>ein gut<b>er</b> Mann</i>), Nominativo/Acusativo neutro <b>-es</b> (<i>ein gut<b>es</b> Kind</i>). El resto es igual que tras der-Wörter: femenino <b>-e</b>, y <b>-en</b> para lo demás.",
+      "lesson": [
+        {
+          "def": "Tras <b>ein-Wörter</b> (<i>ein, kein, mein, dein, unser…</i>) hay tres huecos donde el artículo no tiene terminación (<i>ein</i> masculino Nom., <i>ein</i> neutro Nom. y Akk.). Ahí el adjetivo toma la marca: <b>-er</b> o <b>-es</b>. Es la declinación <b>mixta</b>."
+        },
+        {
+          "scene": {
+            "title": "Hablando del piso",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-akk\">eine</span> <span class=\"r-adj\">neue</span> Wohnung!",
+                "es": "¡Tengo un piso nuevo!"
+              },
+              {
+                "de": "Toll! <span class=\"r-verb\">Hat</span> <span class=\"r-nom\">sie</span> <span class=\"r-akk\">einen</span> <span class=\"r-adj\">großen</span> Balkon?",
+                "es": "¡Genial! ¿Tiene un balcón grande?"
+              },
+              {
+                "de": "Ja, und <span class=\"r-akk\">ein</span> <span class=\"r-adj\">helles</span> Wohnzimmer. Nur <span class=\"r-nom\">mein</span> <span class=\"r-adj\">alter</span> Schrank <span class=\"r-verb\">passt</span> nicht.",
+                "es": "Sí, y un salón luminoso. Solo mi armario viejo no cabe."
+              },
+              {
+                "de": "Dann <span class=\"r-verb\">brauchst</span> <span class=\"r-nom\">du</span> <span class=\"r-akk\">keine</span> <span class=\"r-adj\">neuen</span> Möbel, nur <span class=\"r-akk\">einen</span> <span class=\"r-adj\">kleineren</span> Schrank.",
+                "es": "Entonces no necesitas muebles nuevos, solo un armario más pequeño."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "-er: masculino Nominativo",
+              "ex": [
+                "<span class=\"r-nom\">ein</span> <span class=\"r-adj\">netter</span> Kollege",
+                "<span class=\"r-nom\">mein</span> <span class=\"r-adj\">bester</span> Freund"
+              ],
+              "gloss": "Como <i>ein</i> no dice «masculino», el adjetivo copia la <b>-r</b> de <i>der</i>."
+            },
+            {
+              "title": "-es: neutro Nominativo y Acusativo",
+              "ex": [
+                "<span class=\"r-nom\">ein</span> <span class=\"r-adj\">kleines</span> Haus",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">suche</span> <span class=\"r-akk\">ein</span> <span class=\"r-adj\">billiges</span> Hotel."
+              ],
+              "gloss": "Copia la <b>-s</b> de <i>das</i>."
+            },
+            {
+              "title": "El resto, como la débil",
+              "ex": [
+                "<span class=\"r-akk\">eine</span> <span class=\"r-adj\">gute</span> Idee",
+                "mit <span class=\"r-dat\">einem</span> <span class=\"r-adj\">guten</span> Freund",
+                "<span class=\"r-akk\">keine</span> <span class=\"r-adj\">guten</span> Ideen"
+              ],
+              "gloss": "Fuera de esos tres huecos: <b>-e</b> o <b>-en</b>, igual que tras <i>der</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: la declinación mixta"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural (kein/mein)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "ein neu<b>er</b>",
+                "eine neu<b>e</b>",
+                "ein neu<b>es</b>",
+                "keine neu<b>en</b>"
+              ],
+              [
+                "Akkusativ",
+                "einen neu<b>en</b>",
+                "eine neu<b>e</b>",
+                "ein neu<b>es</b>",
+                "keine neu<b>en</b>"
+              ],
+              [
+                "Dativ",
+                "einem neu<b>en</b>",
+                "einer neu<b>en</b>",
+                "einem neu<b>en</b>",
+                "keinen neu<b>en</b>"
+              ],
+              [
+                "Genitiv",
+                "eines neu<b>en</b>",
+                "einer neu<b>en</b>",
+                "eines neu<b>en</b>",
+                "keiner neu<b>en</b>"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "ein-Wort sin final",
+            "→",
+            "el adjetivo pone -er / -es"
+          ]
+        },
+        {
+          "signals": {
+            "title": "ein-Wörter",
+            "words": [
+              "ein",
+              "kein",
+              "mein",
+              "dein",
+              "sein",
+              "ihr",
+              "unser",
+              "euer",
+              "Ihr"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "La pregunta clave: <b>¿el artículo ya muestra el género?</b> <i>einem</i> sí (–m = masc./neutro Dat.) → adjetivo <i>-en</i>. <i>ein</i> no → el adjetivo lo muestra. Error típico: <s>ein neue Auto</s> → <i>ein neu<b>es</b> Auto</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "5.1",
+              "label": "Tras der-Wörter"
+            },
+            {
+              "idx": "5.3",
+              "label": "Sin artículo"
+            },
+            {
+              "idx": "1.4",
+              "label": "Los posesivos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "why",
@@ -673,6 +976,159 @@
       "title": "Sin artículo: el adjetivo manda (fuerte)",
       "level": "B1",
       "rule": "Sin artículo, el adjetivo <b>asume la terminación del artículo definido</b> que falta: <i>gut<b>er</b> Wein</i> (der), <i>frisch<b>e</b> Milch</i> (die), <i>kalt<b>es</b> Bier</i> (das), <i>klein<b>e</b> Kinder</i> (die pl.). Es típico de comida, materiales, plurales genéricos y anuncios. Única excepción: en Genitivo masculino/neutro el adjetivo lleva <b>-en</b> (porque el sustantivo ya marca con su -s).",
+      "lesson": [
+        {
+          "def": "Si no hay artículo (o solo un número, <i>viele</i>, <i>einige</i>…), el adjetivo hace todo el trabajo y toma las terminaciones del artículo definido: <b>-er, -e, -es, -en, -em</b>. Es la declinación <b>fuerte</b>."
+        },
+        {
+          "scene": {
+            "title": "En el mercado",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Frisches</span> Obst! <span class=\"r-nom\">Reife</span> Erdbeeren!",
+                "es": "¡Fruta fresca! ¡Fresas maduras!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">nehme</span> ein Kilo <span class=\"r-akk\">rote</span> Paprika und <span class=\"r-akk\">frischen</span> Spinat.",
+                "es": "Me llevo un kilo de pimientos rojos y espinacas frescas."
+              },
+              {
+                "de": "<span class=\"r-verb\">Möchten</span> <span class=\"r-nom\">Sie</span> auch <span class=\"r-akk\">griechischen</span> Käse? Mit <span class=\"r-dat\">frischem</span> Brot <span class=\"r-verb\">ist</span> <span class=\"r-nom\">er</span> perfekt.",
+                "es": "¿Quiere también queso griego? Con pan fresco está perfecto."
+              },
+              {
+                "de": "Gern. <span class=\"r-nom\">Gutes</span> Essen <span class=\"r-verb\">macht</span> glücklich!",
+                "es": "Encantada. ¡La buena comida da felicidad!"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Incontables y plurales sin artículo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trinke</span> <span class=\"r-akk\">kalten</span> Kaffee.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">mag</span> <span class=\"r-akk\">frische</span> Brötchen."
+              ],
+              "gloss": "Comida, materiales y plurales indefinidos."
+            },
+            {
+              "title": "Tras números y cantidades",
+              "ex": [
+                "zwei <span class=\"r-adj\">große</span> Pizzen",
+                "viele <span class=\"r-adj\">nette</span> Leute"
+              ],
+              "gloss": "<i>viele, einige, mehrere, wenige</i> y los números no son artículos."
+            },
+            {
+              "title": "En saludos y expresiones fijas",
+              "ex": [
+                "Guten Morgen! Gute Nacht!",
+                "Herzlichen Glückwunsch!",
+                "Liebe Anna, …"
+              ],
+              "gloss": "<i>Guten Morgen</i> es Acusativo masculino: (Ich wünsche dir einen) guten Morgen."
+            }
+          ]
+        },
+        {
+          "h": "La forma: la declinación fuerte"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "gut<b>er</b> Wein",
+                "gut<b>e</b> Milch",
+                "gut<b>es</b> Brot",
+                "gut<b>e</b> Äpfel"
+              ],
+              [
+                "Akkusativ",
+                "gut<b>en</b> Wein",
+                "gut<b>e</b> Milch",
+                "gut<b>es</b> Brot",
+                "gut<b>e</b> Äpfel"
+              ],
+              [
+                "Dativ",
+                "gut<b>em</b> Wein",
+                "gut<b>er</b> Milch",
+                "gut<b>em</b> Brot",
+                "gut<b>en</b> Äpfeln"
+              ],
+              [
+                "Genitiv",
+                "gut<b>en</b> Wein(e)s",
+                "gut<b>er</b> Milch",
+                "gut<b>en</b> Brot(e)s",
+                "gut<b>er</b> Äpfel"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "(sin artículo)",
+            "+",
+            "ADJETIVO con la terminación de der/die/das",
+            "+",
+            "SUSTANTIVO"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Sin artículo: fuerte",
+            "words": [
+              "viele",
+              "einige",
+              "mehrere",
+              "wenige",
+              "zwei, drei…",
+              "etwas",
+              "mehr"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "La única excepción a «copiar el artículo» es el Genitivo masculino y neutro: <i>-en</i>, no <s>-es</s>, porque el sustantivo ya lleva la <i>-s</i>: <i>wegen schlecht<b>en</b> Wetters</i>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "truco",
+            "html": "Regla de oro de las tres declinaciones: <b>la marca de caso aparece una vez</b>. Si el artículo la lleva, el adjetivo descansa (-e/-en). Si no la lleva o no hay artículo, el adjetivo la pone."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "5.1",
+              "label": "Débil"
+            },
+            {
+              "idx": "5.2",
+              "label": "Mixta"
+            },
+            {
+              "idx": "19.4",
+              "label": "Resumen de terminaciones"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",

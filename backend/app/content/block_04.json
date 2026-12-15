@@ -26,6 +26,157 @@
       "title": "Siempre + Acusativo: durch, für, gegen, ohne, um",
       "level": "A2",
       "rule": "Cinco preposiciones rigen <b>siempre Acusativo</b>, pase lo que pase: <b>durch</b> (a través de), <b>für</b> (para), <b>gegen</b> (contra, hacia ~hora), <b>ohne</b> (sin), <b>um</b> (alrededor de, a las ~hora).",
+      "lesson": [
+        {
+          "def": "Cinco preposiciones piden <b>siempre Acusativo</b>: <b>durch</b> (a través de), <b>für</b> (para), <b>gegen</b> (contra, hacia), <b>ohne</b> (sin) y <b>um</b> (alrededor de, a las). Regla mnemotécnica: <b>DOGFU</b>."
+        },
+        {
+          "scene": {
+            "title": "Planes para el sábado",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">machen</span> eine Radtour durch <span class=\"r-akk\">den Wald</span>.",
+                "es": "Hacemos una ruta en bici por el bosque."
+              },
+              {
+                "de": "Super! <span class=\"r-verb\">Fahrt</span> <span class=\"r-nom\">ihr</span> ohne <span class=\"r-akk\">mich</span>?",
+                "es": "¡Genial! ¿Vais sin mí?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">das Picknick</span> <span class=\"r-verb\">ist</span> auch für <span class=\"r-akk\">dich</span>! <span class=\"r-nom\">Wir</span> <span class=\"r-verb\">starten</span> um zehn Uhr.",
+                "es": "¡No, el pícnic también es para ti! Salimos a las diez."
+              },
+              {
+                "de": "Toll, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">habe</span> nichts gegen <span class=\"r-akk\">einen Ausflug</span>.",
+                "es": "Estupendo, no tengo nada en contra de una excursión."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "durch: atravesar",
+              "ex": [
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">gehen</span> durch <span class=\"r-akk\">den Park</span>."
+              ],
+              "gloss": "También «gracias a, por medio de»: <i>durch einen Freund</i>."
+            },
+            {
+              "title": "für: destinatario y duración",
+              "ex": [
+                "<span class=\"r-nom\">Das Geschenk</span> <span class=\"r-verb\">ist</span> für <span class=\"r-akk\">meinen Vater</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bleibe</span> für <span class=\"r-akk\">einen Monat</span>."
+              ],
+              "gloss": "«Para» y «por» (tiempo previsto)."
+            },
+            {
+              "title": "gegen: contra y hora aproximada",
+              "ex": [
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">spielen</span> gegen <span class=\"r-akk\">den Meister</span>.",
+                "Ich komme gegen acht Uhr."
+              ],
+              "gloss": "<i>gegen acht</i> = hacia las ocho."
+            },
+            {
+              "title": "ohne y um",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">trinke</span> Kaffee ohne <span class=\"r-akk\">Zucker</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">sitzen</span> um <span class=\"r-akk\">den Tisch</span>.",
+                "Der Kurs beginnt um neun Uhr."
+              ],
+              "gloss": "<i>ohne</i> suele ir sin artículo; <i>um</i> da la hora exacta y el «alrededor»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: DOGFU + Acusativo"
+        },
+        {
+          "table": {
+            "head": [
+              "preposición",
+              "significado",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "<b>d</b>urch",
+                "a través de, por",
+                "durch <b>den</b> Tunnel"
+              ],
+              [
+                "<b>o</b>hne",
+                "sin",
+                "ohne <b>meinen</b> Hund"
+              ],
+              [
+                "<b>g</b>egen",
+                "contra; hacia (hora)",
+                "gegen <b>den</b> Wind"
+              ],
+              [
+                "<b>f</b>ür",
+                "para, por",
+                "für <b>einen</b> Freund"
+              ],
+              [
+                "<b>u</b>m",
+                "alrededor de; a las",
+                "um <b>den</b> See"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "durch / für / gegen / ohne / um",
+            "+",
+            "Akkusativ"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Siempre + Acusativo",
+            "words": [
+              "durch",
+              "ohne",
+              "gegen",
+              "für",
+              "um",
+              "bis",
+              "entlang"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "El cambio solo se ve en el masculino: <i>für <b>den</b> Chef</i>, <i>für <b>einen</b> Kollegen</i>, <i>für <b>ihn</b></i>. Y «para + infinitivo» no es <i>für</i>, sino <i>um … zu</i>: <i>Ich lerne, <b>um</b> in Wien <b>zu</b> arbeiten</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "4.2",
+              "label": "Siempre + Dativo"
+            },
+            {
+              "idx": "4.3",
+              "label": "Wechselpräpositionen"
+            },
+            {
+              "idx": "2.2",
+              "label": "El Acusativo"
+            },
+            {
+              "idx": "9.3",
+              "label": "um … zu"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -314,6 +465,164 @@
       "title": "Siempre + Dativo: aus, bei, mit, nach, seit, von, zu",
       "level": "A2",
       "rule": "Estas rigen <b>siempre Dativo</b>: <b>aus</b> (de, desde dentro), <b>bei</b> (en casa de / cerca de / en ~empresa), <b>mit</b> (con), <b>nach</b> (a ~ciudad/país, después de), <b>seit</b> (desde ~tiempo), <b>von</b> (de, desde), <b>zu</b> (a, hacia ~persona/lugar). También <b>gegenüber</b> (enfrente de) y <b>außer</b> (excepto).",
+      "lesson": [
+        {
+          "def": "Siete preposiciones muy frecuentes piden <b>siempre Dativo</b>: <b>aus, bei, mit, nach, seit, von, zu</b> (y también <i>gegenüber</i>). Da igual si hay movimiento o no."
+        },
+        {
+          "scene": {
+            "title": "En la estación",
+            "lines": [
+              {
+                "de": "Woher <span class=\"r-verb\">kommst</span> <span class=\"r-nom\">du</span>? — Aus <span class=\"r-dat\">der Schweiz</span>.",
+                "es": "¿De dónde vienes? — De Suiza."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">fahre</span> jetzt mit <span class=\"r-dat\">dem Zug</span> zu <span class=\"r-dat\">meiner Tante</span>.",
+                "es": "Ahora voy en tren a casa de mi tía."
+              },
+              {
+                "de": "<span class=\"r-verb\">Wohnst</span> <span class=\"r-nom\">du</span> bei <span class=\"r-dat\">ihr</span>?",
+                "es": "¿Vives con ella?"
+              },
+              {
+                "de": "Ja, seit <span class=\"r-dat\">einem Monat</span>. Nach <span class=\"r-dat\">dem Kurs</span> <span class=\"r-verb\">suche</span> <span class=\"r-nom\">ich</span> eine Wohnung.",
+                "es": "Sí, desde hace un mes. Después del curso busco piso."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Origen: aus y von",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">komme</span> aus <span class=\"r-dat\">Peru</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">komme</span> gerade von <span class=\"r-dat\">der Arbeit</span>."
+              ],
+              "gloss": "<i>aus</i> = de dentro de (país, ciudad, edificio); <i>von</i> = desde un punto, persona o actividad."
+            },
+            {
+              "title": "Destino: zu y nach",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gehe</span> zu <span class=\"r-dat\">meinem Arzt</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fliegen</span> nach Berlin."
+              ],
+              "gloss": "<i>nach</i> + ciudades y países sin artículo y <i>nach Hause</i>; <i>zu</i> + personas, edificios y actividades."
+            },
+            {
+              "title": "Compañía y medio: mit",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">fährt</span> mit <span class=\"r-dat\">dem Rad</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">spreche</span> mit <span class=\"r-dat\">dem Chef</span>."
+              ],
+              "gloss": "«Con» y «en» (medio de transporte)."
+            },
+            {
+              "title": "Tiempo: seit, nach, bei",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lerne</span> seit <span class=\"r-dat\">zwei Jahren</span> Deutsch.",
+                "Nach <span class=\"r-dat\">dem Essen</span> <span class=\"r-verb\">gehen</span> <span class=\"r-nom\">wir</span> spazieren."
+              ],
+              "gloss": "<i>seit</i> + <b>presente</b>: «llevo dos años aprendiendo»."
+            }
+          ]
+        },
+        {
+          "h": "La forma: siete preposiciones + Dativo"
+        },
+        {
+          "table": {
+            "head": [
+              "preposición",
+              "significado",
+              "ejemplo"
+            ],
+            "rowHeads": false,
+            "rows": [
+              [
+                "aus",
+                "de (procedencia), de dentro",
+                "aus <b>dem</b> Haus"
+              ],
+              [
+                "bei",
+                "en casa de, junto a, en (empresa)",
+                "bei <b>meiner</b> Oma"
+              ],
+              [
+                "mit",
+                "con; en (transporte)",
+                "mit <b>dem</b> Auto"
+              ],
+              [
+                "nach",
+                "a (ciudad, país); después de",
+                "nach <b>dem</b> Film"
+              ],
+              [
+                "seit",
+                "desde, desde hace",
+                "seit <b>einem</b> Jahr"
+              ],
+              [
+                "von",
+                "de, desde; por (autor)",
+                "von <b>der</b> Schule"
+              ],
+              [
+                "zu",
+                "a (personas, lugares)",
+                "zu <b>den</b> Eltern"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "aus / bei / mit / nach / seit / von / zu",
+            "+",
+            "Dativ"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Siempre + Dativo",
+            "words": [
+              "aus",
+              "bei",
+              "mit",
+              "nach",
+              "seit",
+              "von",
+              "zu",
+              "gegenüber"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "«Voy a casa de Ana» → <i>Ich gehe <b>zu</b> Anna</i>; «estoy en casa de Ana» → <i>Ich bin <b>bei</b> Anna</i>. Y <i>seit</i> va con <b>presente</b>, no con pasado: <i>Ich wohne seit 2020 hier</i>, no <s>Ich habe seit 2020 hier gewohnt</s>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "4.1",
+              "label": "Siempre + Acusativo"
+            },
+            {
+              "idx": "4.4",
+              "label": "Contracciones"
+            },
+            {
+              "idx": "3.1",
+              "label": "El Dativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -607,6 +916,148 @@
       "title": "Wechselpräpositionen: ¿wohin? → Akk · ¿wo? → Dat",
       "level": "B1",
       "rule": "Nueve preposiciones de lugar cambian de caso: <b>in, an, auf, über, unter, vor, hinter, neben, zwischen</b>. Con <b>movimiento hacia</b> un destino (pregunta <b>wohin?</b>) → <b>Acusativo</b>. Con <b>ubicación estática</b> (pregunta <b>wo?</b>) → <b>Dativo</b>. <i>Ich gehe <b>in die</b> Küche</i> (entro) vs. <i>Ich bin <b>in der</b> Küche</i> (estoy).",
+      "lesson": [
+        {
+          "def": "Nueve preposiciones de lugar pueden llevar <b>Acusativo o Dativo</b>: <i>an, auf, hinter, in, neben, über, unter, vor, zwischen</i>. Con <b>movimiento hacia un destino</b> (<i>wohin?</i>) → Acusativo; con <b>posición</b> (<i>wo?</i>) → Dativo."
+        },
+        {
+          "scene": {
+            "title": "Ordenando la cocina",
+            "lines": [
+              {
+                "de": "Wohin <span class=\"r-verb\">stelle</span> <span class=\"r-nom\">ich</span> <span class=\"r-akk\">die Milch</span>?",
+                "es": "¿Dónde pongo la leche?"
+              },
+              {
+                "de": "<span class=\"r-verb\">Stell</span> <span class=\"r-akk\">sie</span> in <span class=\"r-akk\">den Kühlschrank</span>.",
+                "es": "Ponla en la nevera."
+              },
+              {
+                "de": "Und wo <span class=\"r-verb\">ist</span> <span class=\"r-nom\">der Zucker</span>? — <span class=\"r-nom\">Er</span> <span class=\"r-verb\">steht</span> auf <span class=\"r-dat\">dem Regal</span>.",
+                "es": "¿Y dónde está el azúcar? — Está en la estantería."
+              },
+              {
+                "de": "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">lege</span> <span class=\"r-akk\">die Löffel</span> in <span class=\"r-akk\">die Schublade</span>, neben <span class=\"r-akk\">die Messer</span>.",
+                "es": "Meto las cucharas en el cajón, junto a los cuchillos."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Wohin? Cambio de lugar → Acusativo",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">hänge</span> <span class=\"r-akk\">das Bild</span> an <span class=\"r-akk\">die Wand</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">geht</span> in <span class=\"r-akk\">die Küche</span>."
+              ],
+              "gloss": "Hay un destino: el objeto acaba en otro sitio."
+            },
+            {
+              "title": "Wo? Posición → Dativo",
+              "ex": [
+                "<span class=\"r-nom\">Das Bild</span> <span class=\"r-verb\">hängt</span> an <span class=\"r-dat\">der Wand</span>.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> in <span class=\"r-dat\">der Küche</span>."
+              ],
+              "gloss": "No hay destino, aunque haya movimiento dentro del mismo lugar: <i>Er läuft im Park</i>."
+            },
+            {
+              "title": "Parejas de verbos",
+              "ex": [
+                "legen → liegen · stellen → stehen",
+                "setzen → sitzen · hängen → hängen"
+              ],
+              "gloss": "El verbo de acción (débil, con objeto) va con Acusativo; el de estado (fuerte), con Dativo."
+            }
+          ]
+        },
+        {
+          "h": "La forma: wohin o wo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "wohin? (Akkusativ)",
+              "wo? (Dativ)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "horizontal",
+                "Ich <b>lege</b> das Buch auf <b>den</b> Tisch.",
+                "Das Buch <b>liegt</b> auf <b>dem</b> Tisch."
+              ],
+              [
+                "vertical",
+                "Ich <b>stelle</b> die Vase auf <b>den</b> Tisch.",
+                "Die Vase <b>steht</b> auf <b>dem</b> Tisch."
+              ],
+              [
+                "sentado",
+                "Ich <b>setze</b> mich auf <b>den</b> Stuhl.",
+                "Ich <b>sitze</b> auf <b>dem</b> Stuhl."
+              ],
+              [
+                "colgado",
+                "Ich <b>hänge</b> die Jacke an <b>den</b> Haken.",
+                "Die Jacke <b>hängt</b> an <b>dem</b> Haken."
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "Wechselpräposition",
+            "+",
+            "wohin? → Akk.",
+            "/",
+            "wo? → Dat."
+          ]
+        },
+        {
+          "signals": {
+            "title": "Las nueve de doble caso",
+            "words": [
+              "an",
+              "auf",
+              "hinter",
+              "in",
+              "neben",
+              "über",
+              "unter",
+              "vor",
+              "zwischen"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>an</i> = en contacto con una superficie vertical o un borde (<i>an der Wand, am Fenster</i>); <i>auf</i> = encima, superficie horizontal (<i>auf dem Tisch</i>); <i>in</i> = dentro. El español «en» sirve para los tres, el alemán no."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "4.1",
+              "label": "Siempre + Acusativo"
+            },
+            {
+              "idx": "4.2",
+              "label": "Siempre + Dativo"
+            },
+            {
+              "idx": "19.11",
+              "label": "Tabla wohin / wo"
+            },
+            {
+              "idx": "4.4",
+              "label": "Contracciones"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -920,6 +1371,172 @@
       "title": "Contracciones: im, ins, am, zum, zur…",
       "level": "A2",
       "rule": "Preposición + artículo se funden en formas fijas: <b>in dem → im</b>, <b>in das → ins</b>, <b>an dem → am</b>, <b>an das → ans</b>, <b>zu dem → zum</b>, <b>zu der → zur</b>, <b>bei dem → beim</b>, <b>von dem → vom</b>. Son obligatorias en el uso normal — <i>in dem Kino</i> suena enfático o raro; se dice <i>im Kino</i>.",
+      "lesson": [
+        {
+          "def": "Algunas preposiciones se <b>funden con el artículo definido</b> (<i>in + dem = im</i>). Al hablar son casi obligatorias; la forma larga se usa solo para señalar algo concreto («en <b>ese</b> sitio»)."
+        },
+        {
+          "scene": {
+            "title": "Un domingo en la ciudad",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">gehen</span> heute <span class=\"r-akk\">ins</span> Kino und danach <span class=\"r-dat\">zum</span> Italiener.",
+                "es": "Hoy vamos al cine y después al italiano."
+              },
+              {
+                "de": "<span class=\"r-verb\">Treffen</span> <span class=\"r-nom\">wir</span> uns <span class=\"r-dat\">am</span> Bahnhof?",
+                "es": "¿Quedamos en la estación?"
+              },
+              {
+                "de": "Lieber <span class=\"r-dat\">im</span> Café neben <span class=\"r-dat\">dem</span> Kino.",
+                "es": "Mejor en la cafetería al lado del cine."
+              },
+              {
+                "de": "Gut, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">bin</span> um drei da. Vorher <span class=\"r-verb\">muss</span> <span class=\"r-nom\">ich</span> noch <span class=\"r-dat\">zur</span> Post.",
+                "es": "Vale, estoy allí a las tres. Antes tengo que ir a Correos."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Con Dativo: im, am, beim, vom, zum, zur",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> <span class=\"r-dat\">im</span> Büro.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">treffen</span> uns <span class=\"r-dat\">am</span> Montag.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">geht</span> <span class=\"r-dat\">zum</span> Arzt."
+              ],
+              "gloss": "<i>zur</i> es la única con femenino: <i>zu + der</i>."
+            },
+            {
+              "title": "Con Acusativo: ins, ans, aufs",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">gehe</span> <span class=\"r-akk\">ins</span> Bett.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">fahren</span> <span class=\"r-akk\">ans</span> Meer."
+              ],
+              "gloss": "Solo con neutro: <i>in + das = ins</i>."
+            },
+            {
+              "title": "Fechas y horas",
+              "ex": [
+                "am Montag, am 3. Mai, am Abend",
+                "im Juni, im Sommer, im Jahr 2026"
+              ],
+              "gloss": "Días y partes del día → <i>am</i>; meses, estaciones y años → <i>im</i>."
+            },
+            {
+              "title": "Forma larga para señalar",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">wohne</span> in <span class=\"r-dat\">dem</span> Haus, das du gestern gesehen hast."
+              ],
+              "gloss": "Si el artículo significa «ese» o va seguido de una relativa, no se contrae."
+            }
+          ]
+        },
+        {
+          "h": "La forma: las contracciones frecuentes"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "+ dem (Dat.)",
+              "+ der (Dat. fem.)",
+              "+ das (Akk.)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "an",
+                "<b>am</b>",
+                "—",
+                "<b>ans</b>"
+              ],
+              [
+                "in",
+                "<b>im</b>",
+                "—",
+                "<b>ins</b>"
+              ],
+              [
+                "bei",
+                "<b>beim</b>",
+                "—",
+                "—"
+              ],
+              [
+                "von",
+                "<b>vom</b>",
+                "—",
+                "—"
+              ],
+              [
+                "zu",
+                "<b>zum</b>",
+                "<b>zur</b>",
+                "—"
+              ],
+              [
+                "auf",
+                "—",
+                "—",
+                "<b>aufs</b> (coloquial)"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "preposición",
+            "+",
+            "dem / das / der",
+            "→",
+            "una sola palabra"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Contracciones",
+            "words": [
+              "am",
+              "im",
+              "beim",
+              "vom",
+              "zum",
+              "zur",
+              "ans",
+              "ins"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Nunca hay contracción con <i>die</i> ni con el artículo indefinido: <i>in die Stadt</i>, <i>zu einem Freund</i>. Y no confundas <i>zum</i> (zu + dem) con <i>zur</i> (zu + der): <i>zum Bahnhof</i>, pero <i>zur Schule</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "4.2",
+              "label": "Siempre + Dativo"
+            },
+            {
+              "idx": "4.3",
+              "label": "Wechselpräpositionen"
+            },
+            {
+              "idx": "19.12",
+              "label": "Tabla de contracciones"
+            },
+            {
+              "idx": "19.24",
+              "label": "Días, meses y estaciones"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",

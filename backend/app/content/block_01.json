@@ -21,6 +21,150 @@
       "title": "Los pronombres personales",
       "level": "A1",
       "rule": "Los pronombres de sujeto son: <b>ich</b> (yo), <b>du</b> (tú), <b>er/sie/es</b> (él/ella/ello), <b>wir</b> (nosotros), <b>ihr</b> (vosotros), <b>sie</b> (ellos) y <b>Sie</b> (usted/ustedes, siempre con mayúscula). A diferencia del español, <b>nunca se omiten</b>: en alemán no existe «hablo alemán», siempre es «yo hablo alemán».",
+      "lesson": [
+        {
+          "def": "Los <b>pronombres personales</b> sustituyen a una persona o cosa ya conocida. En alemán el pronombre sujeto es <b>obligatorio</b>: el verbo nunca va solo, porque varias personas comparten terminación."
+        },
+        {
+          "scene": {
+            "title": "Presentaciones en la oficina",
+            "lines": [
+              {
+                "de": "Hallo! <span class=\"r-nom\">Ich</span> <span class=\"r-verb\">bin</span> Marta. <span class=\"r-verb\">Bist</span> <span class=\"r-nom\">du</span> neu hier?",
+                "es": "¡Hola! Soy Marta. ¿Eres nuevo aquí?"
+              },
+              {
+                "de": "Ja, <span class=\"r-nom\">ich</span> <span class=\"r-verb\">heiße</span> Jonas. Und <span class=\"r-nom\">das</span> <span class=\"r-verb\">ist</span> Lena.",
+                "es": "Sí, me llamo Jonas. Y esta es Lena."
+              },
+              {
+                "de": "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">arbeitet</span> in der IT. <span class=\"r-nom\">Wir</span> <span class=\"r-verb\">sind</span> ein Team.",
+                "es": "Ella trabaja en informática. Somos un equipo."
+              },
+              {
+                "de": "Herr Brandt, <span class=\"r-verb\">kommen</span> <span class=\"r-nom\">Sie</span> auch zur Besprechung?",
+                "es": "Señor Brandt, ¿viene usted también a la reunión?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "El sujeto siempre se dice",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">spreche</span> Spanisch.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">wohnen</span> in Graz."
+              ],
+              "gloss": "«Hablo español» → <i>Ich spreche Spanisch</i>. Sin <i>ich</i> la frase está incompleta."
+            },
+            {
+              "title": "er, sie, es siguen el género gramatical",
+              "ex": [
+                "Der Tisch ist neu. <span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> aus Holz.",
+                "Die Uhr ist kaputt. <span class=\"r-nom\">Sie</span> <span class=\"r-verb\">geht</span> nicht."
+              ],
+              "gloss": "Una mesa es <i>er</i> («él») porque <i>der Tisch</i> es masculino; un reloj es <i>sie</i> porque <i>die Uhr</i> es femenino."
+            },
+            {
+              "title": "du o Sie: tuteo o trato de usted",
+              "ex": [
+                "<span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> Zeit?",
+                "<span class=\"r-verb\">Haben</span> <span class=\"r-nom\">Sie</span> Zeit?"
+              ],
+              "gloss": "<i>Sie</i> con mayúscula es «usted» y «ustedes», y se conjuga como <i>sie</i> (ellos)."
+            },
+            {
+              "title": "es como sujeto vacío",
+              "ex": [
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">regnet</span>.",
+                "<span class=\"r-nom\">Es</span> <span class=\"r-verb\">ist</span> acht Uhr."
+              ],
+              "gloss": "El tiempo, la hora y algunas expresiones necesitan un sujeto aunque no haya nadie: «llueve» → <i>es regnet</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: los pronombres de sujeto"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "singular",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "1.ª persona",
+                "<b>ich</b> (yo)",
+                "<b>wir</b> (nosotros)"
+              ],
+              [
+                "2.ª persona",
+                "<b>du</b> (tú)",
+                "<b>ihr</b> (vosotros)"
+              ],
+              [
+                "3.ª persona",
+                "<b>er</b> · <b>sie</b> · <b>es</b> (él · ella · ello)",
+                "<b>sie</b> (ellos, ellas)"
+              ],
+              [
+                "cortesía",
+                "<b>Sie</b> (usted)",
+                "<b>Sie</b> (ustedes)"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "PRONOMBRE",
+            "+",
+            "VERBO conjugado",
+            "+",
+            "resto"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Las tres caras de sie/Sie",
+            "words": [
+              "sie ist (ella es)",
+              "sie sind (ellos son)",
+              "Sie sind (usted es)"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>ich</i> va siempre en minúscula (salvo al empezar la frase) y <i>Sie</i> de usted siempre en mayúscula. Y el error más típico: omitir el sujeto como en español: <s>Bin müde</s> → <i>Ich bin müde</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "2.3",
+              "label": "Pronombres en Acusativo"
+            },
+            {
+              "idx": "3.2",
+              "label": "Pronombres en Dativo"
+            },
+            {
+              "idx": "1.4",
+              "label": "Los posesivos"
+            },
+            {
+              "idx": "19.2",
+              "label": "Pronombres en los 4 casos"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
@@ -359,6 +503,143 @@
       "title": "El género y los artículos definidos: der, die, das",
       "level": "A1",
       "rule": "Todo sustantivo tiene uno de tres géneros: <b>der</b> (masculino), <b>die</b> (femenino), <b>das</b> (neutro). El plural es siempre <b>die</b>. El género es gramatical, no lógico (<i>das Mädchen</i>, la chica, es neutro), y <b>no se puede adivinar desde el español</b>: apréndelo como parte de la palabra.",
+      "lesson": [
+        {
+          "def": "Cada sustantivo alemán tiene un <b>género</b>: masculino (<b>der</b>), femenino (<b>die</b>) o neutro (<b>das</b>). En plural todos usan <b>die</b>. El género es una propiedad de la palabra, no del objeto, y casi nunca coincide con el español de forma fiable."
+        },
+        {
+          "scene": {
+            "title": "Montando el piso nuevo",
+            "lines": [
+              {
+                "de": "Wo <span class=\"r-verb\">steht</span> <span class=\"r-nom\">der Schrank</span>?",
+                "es": "¿Dónde va el armario?"
+              },
+              {
+                "de": "<span class=\"r-nom\">Der Schrank</span> <span class=\"r-verb\">kommt</span> ins Schlafzimmer, <span class=\"r-nom\">die Lampe</span> ins Wohnzimmer.",
+                "es": "El armario va al dormitorio, la lámpara al salón."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">das Sofa</span>? <span class=\"r-nom\">Das Sofa</span> <span class=\"r-verb\">ist</span> zu groß!",
+                "es": "¿Y el sofá? ¡El sofá es demasiado grande!"
+              },
+              {
+                "de": "<span class=\"r-nom\">Die Stühle</span> <span class=\"r-verb\">passen</span> gut in die Küche.",
+                "es": "Las sillas quedan bien en la cocina."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Aprender cada sustantivo con su artículo",
+              "ex": [
+                "der Löffel, die Gabel, das Messer"
+              ],
+              "gloss": "Cuchara, tenedor y cuchillo tienen tres géneros distintos. Apunta siempre <i>der/die/das</i> + palabra + plural."
+            },
+            {
+              "title": "Las terminaciones dan pistas",
+              "ex": [
+                "die Freiheit, die Zeitung, die Universität",
+                "das Mädchen, das Häuschen"
+              ],
+              "gloss": "<i>-heit, -keit, -ung, -tät, -ion</i> → <i>die</i>. Diminutivos en <i>-chen, -lein</i> → <i>das</i> (por eso <i>das Mädchen</i>)."
+            },
+            {
+              "title": "En las palabras compuestas manda la última",
+              "ex": [
+                "die Tür + der Schlüssel = der Türschlüssel",
+                "das Haus + die Tür = die Haustür"
+              ],
+              "gloss": "El género lo decide la <b>última</b> pieza del compuesto."
+            },
+            {
+              "title": "El plural: siempre die",
+              "ex": [
+                "der Tisch → die Tische",
+                "das Buch → die Bücher"
+              ],
+              "gloss": "El artículo es fácil; la terminación del plural hay que aprenderla."
+            }
+          ]
+        },
+        {
+          "h": "La forma: pistas de género por terminación"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "suele ser",
+              "ejemplos"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "-er (personas, aparatos), -ling, -ismus",
+                "<b>der</b>",
+                "der Lehrer, der Computer, der Frühling"
+              ],
+              [
+                "-ung, -heit, -keit, -schaft, -ion, -tät, -ie",
+                "<b>die</b>",
+                "die Wohnung, die Nation, die Energie"
+              ],
+              [
+                "-chen, -lein, -ment, -um, infinitivo",
+                "<b>das</b>",
+                "das Brötchen, das Dokument, das Essen"
+              ],
+              [
+                "días, meses, estaciones",
+                "<b>der</b>",
+                "der Montag, der Mai, der Winter"
+              ]
+            ]
+          }
+        },
+        {
+          "signals": {
+            "title": "Artículos en Nominativo",
+            "words": [
+              "der",
+              "die",
+              "das",
+              "die (plural)"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "No traduzcas el género desde el español: <i>die Sonne</i> (el sol) es femenino, <i>der Mond</i> (la luna) masculino, <i>das Auto</i> (el coche) neutro. Y una persona puede ser neutra: <i>das Kind</i>, <i>das Mädchen</i>."
+          }
+        },
+        {
+          "tip": {
+            "kind": "truco",
+            "html": "Colorea tus fichas: azul para <i>der</i>, rojo para <i>die</i>, verde para <i>das</i>. La memoria visual ayuda mucho con el género."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "1.3",
+              "label": "ein / kein"
+            },
+            {
+              "idx": "19.27",
+              "label": "El género según la terminación"
+            },
+            {
+              "idx": "19.26",
+              "label": "Cómo se forma el plural"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "tip",
@@ -687,6 +968,134 @@
       "title": "El artículo indefinido ein/eine y la negación kein",
       "level": "A1",
       "rule": "«Un/una» se dice <b>ein</b> (masculino y neutro) o <b>eine</b> (femenino). Para negar un sustantivo no se usa <i>nicht ein</i>, sino <b>kein/keine</b>: <i>Ich habe <b>kein</b> Auto</i> = no tengo coche. <b>kein</b> se declina exactamente igual que <b>ein</b>, pero además tiene plural: <b>keine</b>.",
+      "lesson": [
+        {
+          "def": "<b>ein</b> / <b>eine</b> es el artículo indefinido («un, una»). Para negar un sustantivo se usa <b>kein</b> / <b>keine</b> («ningún», «no… un»), que se declina igual que <i>ein</i> pero además tiene plural."
+        },
+        {
+          "scene": {
+            "title": "En la tienda de electrónica",
+            "lines": [
+              {
+                "de": "<span class=\"r-verb\">Haben</span> <span class=\"r-nom\">Sie</span> <span class=\"r-akk\">ein Ladekabel</span> für dieses Handy?",
+                "es": "¿Tiene un cable de carga para este móvil?"
+              },
+              {
+                "de": "Nein, leider <span class=\"r-verb\">haben</span> <span class=\"r-nom\">wir</span> <span class=\"r-akk\">kein Kabel</span> mehr.",
+                "es": "No, por desgracia ya no nos queda ningún cable."
+              },
+              {
+                "de": "<span class=\"r-verb\">Gibt</span> es <span class=\"r-akk\">eine Alternative</span>?",
+                "es": "¿Hay alguna alternativa?"
+              },
+              {
+                "de": "Ja, <span class=\"r-nom\">das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">ein Adapter</span>. <span class=\"r-nom\">Er</span> <span class=\"r-verb\">funktioniert</span> gut.",
+                "es": "Sí, esto es un adaptador. Funciona bien."
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "Algo nuevo o no concreto: ein",
+              "ex": [
+                "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">ein Hund</span>.",
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">brauche</span> <span class=\"r-akk\">eine Pause</span>."
+              ],
+              "gloss": "La primera vez que algo aparece, va con <i>ein</i>; después, con <i>der/die/das</i>."
+            },
+            {
+              "title": "Negar un sustantivo: kein",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">habe</span> <span class=\"r-akk\">kein Auto</span>.",
+                "<span class=\"r-nom\">Wir</span> <span class=\"r-verb\">haben</span> <span class=\"r-akk\">keine Kinder</span>."
+              ],
+              "gloss": "Si en la frase positiva va <i>ein</i> o nada (sin artículo), la negación es <i>kein</i>."
+            },
+            {
+              "title": "Profesiones y nacionalidades sin artículo",
+              "ex": [
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ist</span> Ärztin.",
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ist</span> kein Spanier."
+              ],
+              "gloss": "Como en español: «es médica», sin «una». Y se niegan con <i>kein</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: ein y kein en Nominativo y Acusativo"
+        },
+        {
+          "table": {
+            "head": [
+              "",
+              "masculino",
+              "femenino",
+              "neutro",
+              "plural"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "Nominativ",
+                "ein · kein",
+                "eine · keine",
+                "ein · kein",
+                "— · keine"
+              ],
+              [
+                "Akkusativ",
+                "<b>einen · keinen</b>",
+                "eine · keine",
+                "ein · kein",
+                "— · keine"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "nicht + ein",
+            "→",
+            "kein"
+          ]
+        },
+        {
+          "signals": {
+            "title": "Se niega con kein",
+            "words": [
+              "kein Geld",
+              "keine Zeit",
+              "kein Problem",
+              "keine Ahnung",
+              "keine Lust"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "Nunca <s>nicht ein</s>: «no tengo un coche» es <i>Ich habe <b>kein</b> Auto</i>. <i>nicht</i> niega verbos, adjetivos y sustantivos con artículo definido: <i>Ich habe <b>das</b> Auto nicht</i>."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "1.2",
+              "label": "der, die, das"
+            },
+            {
+              "idx": "7.3",
+              "label": "Dónde va nicht"
+            },
+            {
+              "idx": "2.2",
+              "label": "El Acusativo"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "exception",
@@ -1006,6 +1415,170 @@
       "title": "Los posesivos: mein, dein, sein…",
       "level": "A1",
       "rule": "Cada persona tiene su posesivo: <b>mein</b> (mi), <b>dein</b> (tu), <b>sein</b> (su, de él/ello), <b>ihr</b> (su, de ella), <b>unser</b> (nuestro), <b>euer</b> (vuestro), <b>ihr</b> (su, de ellos), <b>Ihr</b> (su, de usted). Todos se declinan <b>igual que ein</b> (por eso se llaman «ein-Wörter»): <i>mein Vater, meine Mutter, mein Kind, meine Eltern</i>.",
+      "lesson": [
+        {
+          "def": "Los <b>posesivos</b> (<i>mein, dein, sein, ihr, unser, euer, ihr, Ihr</i>) indican de quién es algo. Se eligen según el <b>poseedor</b> y se declinan según el <b>objeto poseído</b>, con las mismas terminaciones que <i>ein</i>."
+        },
+        {
+          "scene": {
+            "title": "Fotos de familia",
+            "lines": [
+              {
+                "de": "<span class=\"r-nom\">Das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">meine Schwester</span> und <span class=\"r-nom\">das</span> <span class=\"r-verb\">ist</span> <span class=\"r-nom\">ihr Mann</span>.",
+                "es": "Esta es mi hermana y este es su marido."
+              },
+              {
+                "de": "Und <span class=\"r-nom\">die Kinder</span>? <span class=\"r-verb\">Sind</span> <span class=\"r-nom\">das</span> <span class=\"r-nom\">eure Kinder</span>?",
+                "es": "¿Y los niños? ¿Son vuestros hijos?"
+              },
+              {
+                "de": "Nein, <span class=\"r-nom\">das</span> <span class=\"r-verb\">sind</span> <span class=\"r-nom\">ihre Kinder</span>. <span class=\"r-nom\">Unser Sohn</span> <span class=\"r-verb\">ist</span> schon groß.",
+                "es": "No, son sus hijos (de ella). Nuestro hijo ya es mayor."
+              },
+              {
+                "de": "<span class=\"r-nom\">Sein</span> Name <span class=\"r-verb\">ist</span> Felix, oder?",
+                "es": "Se llama Felix, ¿verdad?"
+              }
+            ]
+          }
+        },
+        {
+          "uses": [
+            {
+              "title": "«su» tiene cuatro formas",
+              "ex": [
+                "<span class=\"r-nom\">Er</span> <span class=\"r-verb\">ruft</span> <span class=\"r-akk\">seine Mutter</span> an.",
+                "<span class=\"r-nom\">Sie</span> <span class=\"r-verb\">ruft</span> <span class=\"r-akk\">ihre Mutter</span> an."
+              ],
+              "gloss": "De él → <i>sein</i>; de ella → <i>ihr</i>; de ellos → <i>ihr</i>; de usted → <i>Ihr</i>. El español «su» no distingue."
+            },
+            {
+              "title": "La terminación depende de lo poseído",
+              "ex": [
+                "mein Vater, meine Mutter, mein Kind, meine Eltern"
+              ],
+              "gloss": "<i>mein</i> + masculino/neutro; <i>meine</i> + femenino y plural (Nominativo)."
+            },
+            {
+              "title": "En Acusativo, el masculino suma -en",
+              "ex": [
+                "<span class=\"r-nom\">Ich</span> <span class=\"r-verb\">suche</span> <span class=\"r-akk\">meinen Schlüssel</span>.",
+                "<span class=\"r-verb\">Hast</span> <span class=\"r-nom\">du</span> <span class=\"r-akk\">deinen Pass</span>?"
+              ],
+              "gloss": "Igual que <i>einen</i>: <i>meinen, deinen, seinen, unseren</i>."
+            }
+          ]
+        },
+        {
+          "h": "La forma: el poseedor elige la raíz"
+        },
+        {
+          "table": {
+            "head": [
+              "poseedor",
+              "raíz",
+              "+ masc./neutro (Nom.)",
+              "+ fem./plural (Nom.)"
+            ],
+            "rowHeads": true,
+            "rows": [
+              [
+                "ich",
+                "mein-",
+                "mein",
+                "meine"
+              ],
+              [
+                "du",
+                "dein-",
+                "dein",
+                "deine"
+              ],
+              [
+                "er / es",
+                "sein-",
+                "sein",
+                "seine"
+              ],
+              [
+                "sie (ella)",
+                "ihr-",
+                "ihr",
+                "ihre"
+              ],
+              [
+                "wir",
+                "unser-",
+                "unser",
+                "unsere"
+              ],
+              [
+                "ihr",
+                "euer-",
+                "euer",
+                "<b>eure</b>"
+              ],
+              [
+                "sie (ellos)",
+                "ihr-",
+                "ihr",
+                "ihre"
+              ],
+              [
+                "Sie (usted)",
+                "Ihr-",
+                "Ihr",
+                "Ihre"
+              ]
+            ]
+          }
+        },
+        {
+          "formula": [
+            "RAÍZ del poseedor",
+            "+",
+            "TERMINACIÓN de ein"
+          ]
+        },
+        {
+          "signals": {
+            "title": "ein-Wörter",
+            "words": [
+              "ein",
+              "kein",
+              "mein",
+              "dein",
+              "sein",
+              "ihr",
+              "unser",
+              "euer",
+              "Ihr"
+            ]
+          }
+        },
+        {
+          "tip": {
+            "kind": "ojo",
+            "html": "<i>euer</i> pierde la <i>e</i> al añadir terminación: <i>eure</i> Wohnung, <i>euren</i> Hund (no <s>euere</s>). Y no confundas <i>ihr</i> (su, de ella/ellos) con <i>ihr</i> (vosotros): el contexto y el sustantivo que sigue lo aclaran."
+          }
+        },
+        {
+          "compare": [
+            {
+              "idx": "1.3",
+              "label": "ein / kein"
+            },
+            {
+              "idx": "19.16",
+              "label": "Posesivos y terminaciones"
+            },
+            {
+              "idx": "5.2",
+              "label": "Adjetivo tras ein-Wörter"
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "type": "emphasis",
