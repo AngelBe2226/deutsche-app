@@ -30,11 +30,13 @@ import { goTo } from "../navigate";
 // palabras señal → ¡ojo! → compara con.
 // Todo el alemán de scene, uses, model, cards y phrases tiene MP3: lo reúne
 // lessonTexts() de audio/texts.js para el generador.
-export default function Lesson({ lesson, idx }) {
+// En los paneles de guía (tiempos verbales, escritura, cultura) se usa con
+// otra etiqueta y sin botón de destacar (Destacados solo lista el temario).
+export default function Lesson({ lesson, idx, tag = "apuntes", highlight = true }) {
   return (
     <div className="lesson">
-      <span className="lesson-tag">apuntes</span>
-      <HighlightButton id={`hl:${idx}-lesson`} label="apuntes destacados" />
+      <span className="lesson-tag">{tag}</span>
+      {highlight && <HighlightButton id={`hl:${idx}-lesson`} label="apuntes destacados" />}
       {lesson.map((it, i) => (
         <Item key={i} it={it} id={`lx-${idx}-${i}`} />
       ))}
