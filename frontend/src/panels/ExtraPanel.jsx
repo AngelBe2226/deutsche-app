@@ -2,6 +2,7 @@ import GuidePanel from "./GuidePanel";
 import RichText from "../components/RichText";
 import { EXTRA_PANELS } from "../data/menu";
 import { TENSES } from "../data/tenses";
+import VocabularyPanel from "./VocabularyPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -41,6 +42,11 @@ export default function ExtraPanel({ id }) {
   switch (id) {
     case "tenses":
       return shell(TENSES.intro, <GuidePanel guide={TENSES} storeKey="tenses" />);
+    case "vocabulary":
+      return shell(
+        "Palabras por temas de A1 a C1, con <b>artículo y plural</b>, audio y ejemplo. Filtra por nivel, tapa el español para ponerte a prueba y marca las que ya sabes. Además: <b>Funktionsverbgefüge</b>, verbos por <b>prefijo</b> y <b>formación de palabras</b>.",
+        <VocabularyPanel />
+      );
     default:
       return null;
   }

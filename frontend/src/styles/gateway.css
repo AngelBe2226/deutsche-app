@@ -2347,3 +2347,297 @@ button.bento-card:focus-visible,
     grid-template-columns: 5.5rem 1fr auto;
   }
 }
+
+/* ==================================================================
+   Secciones propias (Fase 3): piezas comunes
+   ================================================================== */
+.extra-panel .sec-pager,
+.extra-panel > .vocab-panel,
+.extra-panel > .xp-body {
+  margin-top: 1.4rem;
+}
+.pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.2rem 0 1rem;
+}
+.pill {
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, transform var(--hover-t) var(--ease-spring);
+}
+.pill.active {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: #1b1712;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.pill-tabs--sm {
+  margin: 0;
+}
+.pill-tabs--sm .pill {
+  padding: 0.28rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+@media (hover: hover) {
+  .pill:not(.active):hover {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--yellow) 30%, var(--surface));
+    transform: translateY(-2px);
+  }
+}
+.level-chip {
+  display: inline-block;
+  padding: 0.06rem 0.42rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #1b1712;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.panel-note {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 5px solid var(--yellow);
+  border-radius: 0 14px 14px 0;
+  background: color-mix(in srgb, var(--yellow) 14%, var(--surface));
+  line-height: 1.55;
+}
+.panel-note s {
+  text-decoration-color: var(--no);
+  color: var(--ink-faint);
+}
+
+/* Vocabulario */
+.vocab-themes {
+  margin-bottom: 0.9rem;
+}
+.vocab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 0.6rem;
+}
+.vocab-hide {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.vocab-hide input {
+  accent-color: var(--red);
+  width: 1rem;
+  height: 1rem;
+}
+.vocab-known {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.vocab-track {
+  height: 0.55rem;
+  margin-bottom: 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.vocab-track span {
+  display: block;
+  height: 100%;
+  background: var(--tab-green);
+  transition: width 0.4s var(--ease-out);
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vocab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition: background-color 0.2s, transform var(--hover-t) var(--ease-spring), box-shadow var(--hover-t);
+}
+.vocab-card.is-known {
+  background: color-mix(in srgb, var(--tab-green) 12%, var(--surface));
+}
+@media (hover: hover) {
+  .vocab-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 0 var(--ink);
+  }
+}
+.vocab-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.vocab-de {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.vocab-art {
+  margin-right: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.art-der { color: var(--tab-blue); }
+.art-die { color: var(--red); }
+.art-das { color: var(--tab-green); }
+.vocab-pl {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+.vocab-es {
+  font-weight: 600;
+}
+.vocab-peek {
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.vocab-ex {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
+  padding: 0.3rem 0.4rem 0.3rem 0.6rem;
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+.vocab-ex > :first-child {
+  flex: 1;
+}
+.vocab-mark {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vocab-mark.on {
+  border-color: var(--ink);
+  background: var(--tab-green);
+  color: #fff9ea;
+}
+.vocab-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.9rem;
+}
+.vocab-group {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.vocab-group header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--yellow);
+  color: #1b1712;
+}
+.vocab-group header b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+}
+.vocab-group header > span {
+  font-size: 0.82rem;
+}
+.vg-insep header { background: color-mix(in srgb, var(--tab-blue) 35%, #fff9ea); }
+.vg-both header { background: color-mix(in srgb, var(--tab-purple) 32%, #fff9ea); }
+.vg-type {
+  margin-right: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  border: 1.5px solid #1b1712;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.vocab-group ul {
+  margin: 0;
+  padding: 0.4rem 0.6rem 0.6rem;
+  list-style: none;
+}
+.vocab-group li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px dashed var(--line);
+}
+.vocab-group li:last-child {
+  border-bottom: 0;
+}
+.vocab-group li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.vg-de {
+  font-weight: 700;
+}
+.vg-es {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.vg-ex {
+  font-size: 0.88rem;
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .vocab-known {
+    margin-left: 0;
+  }
+  .vocab-groups {
+    grid-template-columns: 1fr;
+  }
+}
