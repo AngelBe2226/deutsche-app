@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import { shownSection } from "./SectionPager";
 import ProgressRing from "./ProgressRing";
 import { EXTRA_PANELS, MENU_GROUPS, NON_GRAMMAR } from "../data/menu";
 import { AUTH_ENABLED, useAuth } from "../auth";
@@ -48,6 +49,19 @@ export default function Sidebar({
 }) {
   const [expanded, setExpanded] = useState(current);
   const [secCache, setSecCache] = useState({});
+  // Epígrafe abierto en el contenido: se resalta en la lista del capítulo.
+  const [shown, setShown] = useState(shownSection);
+  useEffect(() => {
+    const on = (e) => setShown(e.detail);
+    window.addEventListener("section-shown", on);
+    return () => window.removeEventListener("section-shown", on);
+  }, []);
+  // Mantener a la vista el epígrafe resaltado.
+  useEffect(() => {
+    requestAnimationFrame(() =>
+      document.querySelector(".nav-sub.current")?.scrollIntoView({ block: "nearest" })
+    );
+  }, [shown, secCache]);
   const { session, signOut } = useAuth();
 
   // El capítulo actual se abre solo al cambiar de bloque, y la lista se
@@ -117,12 +131,20 @@ export default function Sidebar({
         {open && (
           <div className="nav-sections">
             {sections ? (
-              sections.map((s) => (
-                <button key={s.idx} className="nav-sub" onClick={() => onGoToSection(b.block, s.idx)}>
-                  <span className="sub-idx">{s.idx}</span>
-                  <span className="sub-title">{s.title}</span>
-                </button>
-              ))
+              sections.map((s) => {
+                const on = shown && shown.block === b.block && shown.idx === s.idx;
+                return (
+                  <button
+                    key={s.idx}
+                    className={"nav-sub" + (on ? " current" : "")}
+                    aria-current={on ? "location" : undefined}
+                    onClick={() => onGoToSection(b.block, s.idx)}
+                  >
+                    <span className="sub-idx">{s.idx}</span>
+                    <span className="sub-title">{s.title}</span>
+                  </button>
+                );
+              })
             ) : (
               <div className="nav-sub muted">Cargando…</div>
             )}

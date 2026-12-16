@@ -3572,3 +3572,30 @@ button.bento-card:focus-visible,
 .vocab-test .vocab-actions {
   margin-top: 0.4rem;
 }
+
+/* Epígrafe abierto en el menú lateral: mismo lenguaje que el capítulo
+   actual (tinta fuerte, marca amarilla a la izquierda, índice en rojo). */
+.nav-sub {
+  position: relative;
+}
+.nav-sub.current,
+.nav-sub.current:hover {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.nav-sub.current::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.6rem - 2px);
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+.nav-sub.current .sub-idx {
+  color: var(--red);
+  font-weight: 700;
+}

@@ -30,6 +30,8 @@ const seenSet = () => new Set((read(seenKey) || "").split(",").filter(Boolean));
 // Petición pendiente de abrir un epígrafe (si el capítulo aún no está
 // cargado, la recoge el SectionPager al montarse).
 let pendingIdx = null;
+// Epígrafe que se está viendo ahora (lo lee el menú lateral para resaltarlo).
+export let shownSection = null;
 export function openSection(idx) {
   pendingIdx = idx;
   window.dispatchEvent(new CustomEvent("open-section", { detail: idx }));
@@ -76,6 +78,8 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
   useEffect(() => {
     if (!active) return;
     write(lastKey(block.block), active);
+    shownSection = { block: block.block, idx: active };
+    window.dispatchEvent(new CustomEvent("section-shown", { detail: shownSection }));
     if (!seen.has(active)) {
       const s = new Set(seen).add(active);
       write(seenKey, [...s].join(","));
@@ -92,6 +96,14 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, block.block]);
+
+  useEffect(
+    () => () => {
+      shownSection = null;
+      window.dispatchEvent(new CustomEvent("section-shown", { detail: null }));
+    },
+    [block.block]
+  );
 
   if (!secs.length) return null;
   const i = Math.max(0, secs.findIndex((s) => s.idx === active));
