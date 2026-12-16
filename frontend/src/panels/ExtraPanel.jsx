@@ -3,6 +3,9 @@ import RichText from "../components/RichText";
 import { EXTRA_PANELS } from "../data/menu";
 import { TENSES } from "../data/tenses";
 import VocabularyPanel from "./VocabularyPanel";
+import ComprehensionPanel from "./ComprehensionPanel";
+import { LISTENING } from "../data/listening";
+import { READING } from "../data/reading";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -46,6 +49,16 @@ export default function ExtraPanel({ id }) {
       return shell(
         "Palabras por temas de A1 a C1, con <b>artículo y plural</b>, audio y ejemplo. Filtra por nivel, tapa el español para ponerte a prueba y marca las que ya sabes. Además: <b>Funktionsverbgefüge</b>, verbos por <b>prefijo</b> y <b>formación de palabras</b>.",
         <VocabularyPanel />
+      );
+    case "listening":
+      return shell(
+        "Diálogos, avisos, pódcasts y conferencias de A1 a C1. <b>Escucha sin leer</b>, a velocidad lenta o natural, responde a las preguntas y solo después abre la transcripción.",
+        <ComprehensionPanel items={LISTENING} mode="listen" />
+      );
+    case "reading":
+      return shell(
+        "Textos reales en su forma (avisos, correos, blogs, noticias, ensayos) de A1 a C1. Toca las palabras subrayadas para ver su significado, consulta el glosario y comprueba con las preguntas si lo has entendido.",
+        <ComprehensionPanel items={READING} mode="read" />
       );
     default:
       return null;

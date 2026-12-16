@@ -30,5 +30,7 @@ export const NON_GRAMMAR = new Set(MENU_GROUPS.flatMap((g) => g.blocks || []));
 export const EXTRA_PANELS = [
   { id: "tenses", group: "grammar", label: "Tiempos verbales: mapa y comparaciones", short: "Tiempos verbales", icon: "clock" },
   { id: "vocabulary", group: "vocab", label: "Vocabulario A1–C1", icon: "cards" },
+  { id: "listening", group: "sound", label: "Comprensión oral A1–C1", icon: "headphones" },
+  { id: "reading", group: "readwrite", label: "Lectura graduada", icon: "book" },
 ];
 export const EXTRA_TITLES = Object.fromEntries(EXTRA_PANELS.map((p) => [p.id, p.label]));

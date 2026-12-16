@@ -25,12 +25,14 @@ const { allSentences } = await import(path.join(SRC, "data/builder.js"));
 const { IDIOMS } = await import(path.join(SRC, "data/idioms.js"));
 const { TENSES } = await import(path.join(SRC, "data/tenses.js"));
 const { vocabularyTexts } = await import(path.join(SRC, "data/vocabulary.js"));
+const { listeningTexts } = await import(path.join(SRC, "data/listening.js"));
+const { readingTexts } = await import(path.join(SRC, "data/reading.js"));
 
 // Archivos de los que sale el audio: si no cambian, no hay nada nuevo.
 export function inputFiles() {
   const list = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).map((f) => path.join(CONTENT, f));
   list.push(path.join(PUB, "lex.json"), path.join(PUB, "verbs/index.json"));
-  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js"]) list.push(path.join(SRC, f));
+  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js", "data/listening.js", "data/reading.js", "data/compQuiz.js"]) list.push(path.join(SRC, f));
   return list.sort();
 }
 
@@ -64,6 +66,8 @@ export function collect({ maxVerbs = Infinity } = {}) {
   // Secciones propias (Fase 3)
   for (const t of T.guideTexts(TENSES)) add(t, 1);
   for (const t of vocabularyTexts()) add(t, 1);
+  for (const t of listeningTexts()) add(t, 1);
+  for (const t of readingTexts()) add(t, 1);
 
   // ---- 2 · palabras (tooltips) ----
   const lex = JSON.parse(fs.readFileSync(path.join(PUB, "lex.json"), "utf8"));
