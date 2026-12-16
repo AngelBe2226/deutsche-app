@@ -33,5 +33,6 @@ export const EXTRA_PANELS = [
   { id: "listening", group: "sound", label: "Comprensión oral A1–C1", icon: "headphones" },
   { id: "reading", group: "readwrite", label: "Lectura graduada", icon: "book" },
   { id: "writing", group: "readwrite", label: "Taller de escritura", icon: "pen" },
+  { id: "culture", group: "pro", label: "Pragmática y cultura", icon: "globe" },
 ];
 export const EXTRA_TITLES = Object.fromEntries(EXTRA_PANELS.map((p) => [p.id, p.label]));

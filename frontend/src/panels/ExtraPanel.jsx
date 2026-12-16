@@ -7,6 +7,7 @@ import ComprehensionPanel from "./ComprehensionPanel";
 import { LISTENING } from "../data/listening";
 import { READING } from "../data/reading";
 import { WRITING } from "../data/writing";
+import { CULTURE } from "../data/culture";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -63,6 +64,8 @@ export default function ExtraPanel({ id }) {
       );
     case "writing":
       return shell(WRITING.intro, <GuidePanel guide={WRITING} storeKey="writing" />);
+    case "culture":
+      return shell(CULTURE.intro, <GuidePanel guide={CULTURE} storeKey="culture" />);
     default:
       return null;
   }
