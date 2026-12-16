@@ -31,12 +31,13 @@ const { WRITING } = await import(path.join(SRC, "data/writing.js"));
 const { CULTURE } = await import(path.join(SRC, "data/culture.js"));
 const { shadowingTexts } = await import(path.join(SRC, "data/shadowing.js"));
 const { literatureTexts } = await import(path.join(SRC, "data/literature.js"));
+const { pronunciationTexts } = await import(path.join(SRC, "data/pronunciation.js"));
 
 // Archivos de los que sale el audio: si no cambian, no hay nada nuevo.
 export function inputFiles() {
   const list = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).map((f) => path.join(CONTENT, f));
   list.push(path.join(PUB, "lex.json"), path.join(PUB, "verbs/index.json"));
-  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js", "data/listening.js", "data/reading.js", "data/compQuiz.js", "data/writing.js", "data/culture.js", "data/shadowing.js", "data/literature.js"]) list.push(path.join(SRC, f));
+  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js", "data/listening.js", "data/reading.js", "data/compQuiz.js", "data/writing.js", "data/culture.js", "data/shadowing.js", "data/literature.js", "data/pronunciation.js"]) list.push(path.join(SRC, f));
   return list.sort();
 }
 
@@ -76,6 +77,7 @@ export function collect({ maxVerbs = Infinity } = {}) {
   for (const t of T.guideTexts(CULTURE)) add(t, 1);
   for (const t of shadowingTexts()) add(t, 1);
   for (const t of literatureTexts()) add(t, 1);
+  for (const t of pronunciationTexts()) add(t, 1);
 
   // ---- 2 · palabras (tooltips) ----
   const lex = JSON.parse(fs.readFileSync(path.join(PUB, "lex.json"), "utf8"));

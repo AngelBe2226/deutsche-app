@@ -32,6 +32,7 @@ export const EXTRA_PANELS = [
   { id: "vocabulary", group: "vocab", label: "Vocabulario A1–C1", icon: "cards" },
   { id: "listening", group: "sound", label: "Comprensión oral A1–C1", icon: "headphones" },
   { id: "shadowing", group: "sound", label: "Shadowing A1–C1", icon: "wave" },
+  { id: "pronunciation", group: "sound", label: "Pronunciación a fondo", icon: "mic" },
   { id: "reading", group: "readwrite", label: "Lectura graduada", icon: "book" },
   { id: "writing", group: "readwrite", label: "Taller de escritura", icon: "pen" },
   { id: "literature", group: "readwrite", label: "Literatura en alemán", icon: "feather" },

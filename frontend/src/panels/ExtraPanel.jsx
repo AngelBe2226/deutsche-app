@@ -10,6 +10,7 @@ import { WRITING } from "../data/writing";
 import { CULTURE } from "../data/culture";
 import ShadowingPanel from "./ShadowingPanel";
 import LiteraturePanel from "./LiteraturePanel";
+import PronunciationPanel from "./PronunciationPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -77,6 +78,11 @@ export default function ExtraPanel({ id }) {
       return shell(
         "Diez textos clave de la literatura en lengua alemana, de Goethe a Thomas Mann, todos de <b>dominio público</b>. Cada uno con contexto, texto original con audio línea a línea, glosario, análisis y preguntas. Se respeta la ortografía de la época (<i>daß</i>, <i>faßt</i>).",
         <LiteraturePanel />
+      );
+    case "pronunciation":
+      return shell(
+        "Los sonidos que más cuestan a un hispanohablante, uno por uno: escucha los <b>pares mínimos</b> (palabras que solo se diferencian en ese sonido), juega a <b>«¿cuál has oído?»</b> y comprueba tu pronunciación con <b>«Dilo tú»</b>.",
+        <PronunciationPanel />
       );
     default:
       return null;
