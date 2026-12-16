@@ -9,6 +9,7 @@ import { READING } from "../data/reading";
 import { WRITING } from "../data/writing";
 import { CULTURE } from "../data/culture";
 import ShadowingPanel from "./ShadowingPanel";
+import LiteraturePanel from "./LiteraturePanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -71,6 +72,11 @@ export default function ExtraPanel({ id }) {
       return shell(
         "<b>Shadowing</b> es hablar «a la sombra» de un nativo: escuchas una frase, la app deja una pausa y la repites en voz alta copiando el <b>ritmo</b>, el <b>acento</b> y la <b>entonación</b>, no solo las palabras. Con «Dilo tú» la app comprueba lo que ha entendido.",
         <ShadowingPanel />
+      );
+    case "literature":
+      return shell(
+        "Diez textos clave de la literatura en lengua alemana, de Goethe a Thomas Mann, todos de <b>dominio público</b>. Cada uno con contexto, texto original con audio línea a línea, glosario, análisis y preguntas. Se respeta la ortografía de la época (<i>daß</i>, <i>faßt</i>).",
+        <LiteraturePanel />
       );
     default:
       return null;
