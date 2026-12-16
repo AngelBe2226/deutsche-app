@@ -3672,7 +3672,8 @@ button.bento-card:focus-visible,
   color: var(--ink-faint);
 }
 .xp-card-done.is-low {
-  background: var(--warn);
+  background: var(--yellow);
+  color: #1b1712;
 }
 
 /* Parte */

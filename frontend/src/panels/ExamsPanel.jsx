@@ -24,6 +24,7 @@ const parse = (s) => {
     return null;
   }
 };
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const toTop = () => document.querySelector(".content")?.scrollTo({ top: 0 });
 const norm = (s) =>
   (s || "")
@@ -132,14 +133,11 @@ function Timer({ presets }) {
     const t = setInterval(() => setLeft((s) => (s <= 1 ? (setRun(false), 0) : s - 1)), 1000);
     return () => clearInterval(t);
   }, [run]);
-  const mm = String(Math.floor(left / 60)).padStart(2, "0");
-  const ss = String(left % 60).padStart(2, "0");
+
   return (
     <div className={"exam-timer" + (left === 0 ? " is-over" : left <= 60 && run ? " is-ending" : "")} role="timer" aria-live="off">
       <span className="exam-timer-label">{left === 0 ? "¡Tiempo!" : label}</span>
-      <b>
-        {mm}:{ss}
-      </b>
+      <b>{clock(left)}</b>
       <div className="exam-timer-btns">
         {presets.length > 1 &&
           presets.map(([l, s]) => (
@@ -502,8 +500,8 @@ function Task({ part, onDone }) {
           <Timer
             key={part.id}
             presets={[
-              [`Preparar ${Math.round(t.prep / 60 * 10) / 10} min`, t.prep],
-              [`Hablar ${Math.round(t.speak / 60 * 10) / 10} min`, t.speak],
+              [`Preparar ${clock(t.prep)}`, t.prep],
+              [`Hablar ${clock(t.speak)}`, t.speak],
             ]}
           />
           <Recorder hint="Grábate mientras hablas y escúchate después con la autoevaluación delante. La grabación no sale de este dispositivo." />
