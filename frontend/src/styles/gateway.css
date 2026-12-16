@@ -2879,3 +2879,276 @@ button.bento-card:focus-visible,
     font-size: 1.55rem;
   }
 }
+
+/* Shadowing */
+.shadow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+.shadow-steps li {
+  position: relative;
+  padding: 0.7rem 0.8rem 0.7rem 2.6rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  counter-increment: st;
+}
+.shadow-steps li::before {
+  content: counter(st);
+  position: absolute;
+  top: 0.65rem;
+  left: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #1b1712;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.shadow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.shadow-controls .comp-rate {
+  border-color: var(--ink);
+}
+.shadow-controls .comp-rate button.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.shadow-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.shadow-btn {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform var(--hover-t) var(--ease-spring), box-shadow var(--hover-t);
+}
+.shadow-btn.is-main {
+  background: var(--yellow);
+  color: #1b1712;
+}
+.shadow-btn.is-stop {
+  background: var(--red);
+  color: #fff9ea;
+}
+@media (hover: hover) {
+  .shadow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+}
+.shadow-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+.shadow-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem 0.85rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.shadow-line.is-listen {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 35%, var(--surface));
+}
+.shadow-line.is-repeat {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--tab-green) 25%, var(--surface));
+}
+.shadow-one {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #1b1712;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--hover-t) var(--ease-spring);
+}
+@media (hover: hover) {
+  .shadow-one:hover {
+    transform: scale(1.1);
+  }
+}
+.shadow-text {
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.shadow-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.shadow-cue {
+  align-self: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.shadow-rec {
+  padding: 1rem 1.1rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.shadow-rec p {
+  margin: 0.4rem 0 0.7rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.shadow-rec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.shadow-audio {
+  max-width: 100%;
+  height: 2.4rem;
+}
+
+/* «Dilo tú» */
+.say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.say--compact {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.say-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s, transform var(--hover-t) var(--ease-spring);
+}
+.say--compact .say-btn {
+  padding: 0.4rem;
+}
+.say-btn.is-on {
+  background: var(--red);
+  color: #fff9ea;
+  animation: say-pulse 1.2s ease-in-out infinite;
+}
+@keyframes say-pulse {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--red) 30%, transparent); }
+}
+@media (hover: hover) {
+  .say-btn:not(.is-on):hover {
+    background: color-mix(in srgb, var(--yellow) 40%, var(--surface));
+    transform: translateY(-2px);
+  }
+}
+.say-err {
+  font-size: 0.8rem;
+  color: var(--red);
+}
+.say-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  max-width: 22rem;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+.say--compact .say-result {
+  justify-content: flex-end;
+}
+.say-score {
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: #fff9ea;
+}
+.is-great .say-score { background: var(--tab-green); }
+.is-good .say-score { background: var(--tab-orange, #d98a1e); }
+.is-low .say-score { background: var(--red); }
+.say-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.say-ok { color: var(--tab-green); font-weight: 700; }
+.say-miss { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.say-heard {
+  flex-basis: 100%;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+@media (max-width: 600px) {
+  .shadow-actions {
+    margin-left: 0;
+  }
+  .shadow-line {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .shadow-line > :last-child {
+    grid-column: 2;
+  }
+  .say--compact {
+    align-items: flex-start;
+  }
+  .say--compact .say-result {
+    justify-content: flex-start;
+  }
+}

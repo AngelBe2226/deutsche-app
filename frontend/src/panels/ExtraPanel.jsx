@@ -8,6 +8,7 @@ import { LISTENING } from "../data/listening";
 import { READING } from "../data/reading";
 import { WRITING } from "../data/writing";
 import { CULTURE } from "../data/culture";
+import ShadowingPanel from "./ShadowingPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -66,6 +67,11 @@ export default function ExtraPanel({ id }) {
       return shell(WRITING.intro, <GuidePanel guide={WRITING} storeKey="writing" />);
     case "culture":
       return shell(CULTURE.intro, <GuidePanel guide={CULTURE} storeKey="culture" />);
+    case "shadowing":
+      return shell(
+        "<b>Shadowing</b> es hablar «a la sombra» de un nativo: escuchas una frase, la app deja una pausa y la repites en voz alta copiando el <b>ritmo</b>, el <b>acento</b> y la <b>entonación</b>, no solo las palabras. Con «Dilo tú» la app comprueba lo que ha entendido.",
+        <ShadowingPanel />
+      );
     default:
       return null;
   }
