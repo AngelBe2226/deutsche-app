@@ -6,6 +6,7 @@ import VocabularyPanel from "./VocabularyPanel";
 import ComprehensionPanel from "./ComprehensionPanel";
 import { LISTENING } from "../data/listening";
 import { READING } from "../data/reading";
+import { WRITING } from "../data/writing";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -60,6 +61,8 @@ export default function ExtraPanel({ id }) {
         "Textos reales en su forma (avisos, correos, blogs, noticias, ensayos) de A1 a C1. Toca las palabras subrayadas para ver su significado, consulta el glosario y comprueba con las preguntas si lo has entendido.",
         <ComprehensionPanel items={READING} mode="read" />
       );
+    case "writing":
+      return shell(WRITING.intro, <GuidePanel guide={WRITING} storeKey="writing" />);
     default:
       return null;
   }
