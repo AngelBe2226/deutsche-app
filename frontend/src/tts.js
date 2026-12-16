@@ -105,7 +105,7 @@ export function speak(id, text) {
 // Lee varias frases seguidas (p. ej. un diálogo). `alt: true` usa la segunda
 // voz del sistema cuando no hay MP3. `state.cursor` indica qué elemento está
 // sonando, para resaltarlo. Pulsar el mismo botón mientras suena lo detiene.
-export function speakSequence(id, items, { pauseFactor = 0 } = {}) {
+export function speakSequence(id, items, { pauseFactor = 0, echoLast = false } = {}) {
   if (!supported || !items?.length) return;
   if (state.playing === id) {
     stop();
@@ -121,16 +121,18 @@ export function speakSequence(id, items, { pauseFactor = 0 } = {}) {
   (async () => {
     for (let i = 0; i < list.length; i++) {
       if (!isCurrent()) return;
-      set({ cursor: i });
+      set({ cursor: i, phase: "listen" });
       const t0 = Date.now();
       await sayOne(list[i].text, list[i].alt, isCurrent);
       // Modo eco: hueco proporcional a la frase para repetirla en voz alta
-      if (pauseFactor && isCurrent() && i < list.length - 1) {
+      // (también tras la última si `echoLast`: shadowing).
+      if (pauseFactor && isCurrent() && (echoLast || i < list.length - 1)) {
+        set({ phase: "repeat" });
         const pause = Math.max(1500, (Date.now() - t0) * pauseFactor);
         await new Promise((r) => (echoTimer = setTimeout(r, pause)));
       }
     }
-    if (isCurrent()) set({ playing: null, cursor: null });
+    if (isCurrent()) set({ playing: null, cursor: null, phase: null });
   })();
 }
 
@@ -149,7 +151,7 @@ export function stop() {
   clearTimeout(echoTimer);
   stopClip();
   if (hasSynth) window.speechSynthesis.cancel();
-  set({ playing: null, cursor: null });
+  set({ playing: null, cursor: null, phase: null });
 }
 
 export function toggleSpeed() {
