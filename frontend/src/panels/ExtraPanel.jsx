@@ -11,6 +11,7 @@ import { CULTURE } from "../data/culture";
 import ShadowingPanel from "./ShadowingPanel";
 import LiteraturePanel from "./LiteraturePanel";
 import PronunciationPanel from "./PronunciationPanel";
+import ExamsPanel from "./ExamsPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -73,6 +74,11 @@ export default function ExtraPanel({ id }) {
       return shell(
         "<b>Shadowing</b> es hablar «a la sombra» de un nativo: escuchas una frase, la app deja una pausa y la repites en voz alta copiando el <b>ritmo</b>, el <b>acento</b> y la <b>entonación</b>, no solo las palabras. Con «Dilo tú» la app comprueba lo que ha entendido.",
         <ShadowingPanel />
+      );
+    case "exams":
+      return shell(
+        "Un simulacro completo por nivel (A2, B1, B2 y C1) con los módulos de los certificados oficiales: <b>Lesen</b>, <b>Hören</b>, <b>Sprachbausteine</b>, <b>Schreiben</b> y <b>Sprechen</b>. Aquí no hay pistas: respondes todo, pulsas <b>Corregir</b> y ves la nota, las soluciones explicadas y el audio.",
+        <ExamsPanel />
       );
     case "literature":
       return shell(

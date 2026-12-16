@@ -4,6 +4,7 @@ import { speakSequence, stop, toggleSpeed, useTTS } from "../tts";
 import { useProgress } from "../progress";
 import RichText from "../components/RichText";
 import SpeechCheck from "../components/SpeechCheck";
+import Recorder from "../components/Recorder";
 
 // Shadowing: escuchar una frase → pausa proporcional → repetirla en voz alta.
 // Modo guiado (todo el pasaje con pausas) o frase a frase; dos velocidades y
@@ -177,67 +178,9 @@ function Drill({ passage, onBack, done, onDone }) {
         })}
       </ol>
 
-      <Recorder key={passage.id} />
+      <Recorder key={passage.id} hint="Lee el pasaje en voz alta y escúchate después. La grabación se queda en este dispositivo." />
     </div>
   );
 }
 
 // Grabarse: micrófono → audio local (no se sube a ninguna parte).
-function Recorder() {
-  const [state, setState] = useState("idle"); // idle | rec | done | error
-  const [url, setUrl] = useState(null);
-  const rec = useRef(null);
-  const ok = typeof window !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder === "function";
-  useEffect(
-    () => () => {
-      if (url) URL.revokeObjectURL(url);
-      rec.current?.stream?.getTracks().forEach((t) => t.stop());
-    },
-    [url]
-  );
-  if (!ok) return null;
-
-  const start = async () => {
-    try {
-      stop();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mr = new MediaRecorder(stream);
-      const chunks = [];
-      mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-      mr.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
-        setUrl((old) => {
-          if (old) URL.revokeObjectURL(old);
-          return URL.createObjectURL(blob);
-        });
-        setState("done");
-      };
-      rec.current = mr;
-      mr.start();
-      setState("rec");
-    } catch {
-      setState("error");
-    }
-  };
-
-  return (
-    <div className="shadow-rec">
-      <span className="lx-label">grábate</span>
-      <p>Lee el pasaje en voz alta y escúchate después. La grabación se queda en este dispositivo.</p>
-      <div className="shadow-rec-row">
-        {state === "rec" ? (
-          <button className="shadow-btn is-stop" onClick={() => rec.current?.state === "recording" && rec.current.stop()}>
-            ■ Terminar
-          </button>
-        ) : (
-          <button className="shadow-btn" onClick={start}>
-            ● {state === "done" ? "Grabar otra vez" : "Grabar"}
-          </button>
-        )}
-        {state === "done" && url && <audio controls src={url} className="shadow-audio" />}
-        {state === "error" && <span className="say-err">No se pudo usar el micrófono (revisa el permiso).</span>}
-      </div>
-    </div>
-  );
-}

@@ -32,6 +32,7 @@ const PANEL_ICONS = {
   pen: IconPen,
   book: IconBook,
   wave: IconWave,
+  target: IconTarget,
 };
 
 // Menú por apartados (data/menu.js): Práctica, Temario (gramática),
