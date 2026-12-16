@@ -24,6 +24,13 @@ export function ProgressProvider({ children }) {
     api.setProgress(key, value).catch(() => {});
   }, []);
 
+  // Varias claves de una vez (una sola escritura en lote).
+  const setMany = useCallback((items) => {
+    if (!items || !Object.keys(items).length) return;
+    setProgress((prev) => ({ ...prev, ...items }));
+    api.importProgress(items).catch(() => {});
+  }, []);
+
   const delVal = useCallback((key) => {
     setProgress((prev) => {
       if (!(key in prev)) return prev;
@@ -62,7 +69,7 @@ export function ProgressProvider({ children }) {
   }, []);
 
   return (
-    <ProgressCtx.Provider value={{ progress, loaded, getVal, setVal, delVal, delMany, resetPrefix }}>
+    <ProgressCtx.Provider value={{ progress, loaded, getVal, setVal, setMany, delVal, delMany, resetPrefix }}>
       {children}
     </ProgressCtx.Provider>
   );

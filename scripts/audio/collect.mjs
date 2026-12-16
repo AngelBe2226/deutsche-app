@@ -37,7 +37,7 @@ const { pronunciationTexts } = await import(path.join(SRC, "data/pronunciation.j
 export function inputFiles() {
   const list = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).map((f) => path.join(CONTENT, f));
   list.push(path.join(PUB, "lex.json"), path.join(PUB, "verbs/index.json"));
-  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js", "data/listening.js", "data/reading.js", "data/compQuiz.js", "data/writing.js", "data/culture.js", "data/shadowing.js", "data/literature.js", "data/pronunciation.js"]) list.push(path.join(SRC, f));
+  for (const f of ["audio/key.js", "audio/texts.js", "verbs.js", "data/builder.js", "data/idioms.js", "data/tenses.js", "data/vocabulary.js", "data/vocab/a1.js", "data/vocab/a2.js", "data/vocab/b1.js", "data/vocab/b2.js", "data/vocab/c1.js", "data/listening.js", "data/reading.js", "data/compQuiz.js", "data/writing.js", "data/culture.js", "data/shadowing.js", "data/literature.js", "data/pronunciation.js"]) list.push(path.join(SRC, f));
   return list.sort();
 }
 

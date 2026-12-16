@@ -8,7 +8,7 @@ export const C1 = [
   ["v-abstrakt", "das Spannungsfeld", "el campo de tensión", "Das Thema bewegt sich im Spannungsfeld zwischen Freiheit und Sicherheit.", "die Spannungsfelder"],
   ["v-abstrakt", "die Wechselwirkung", "la interacción", "Die Wechselwirkung beider Faktoren ist kaum erforscht.", "die Wechselwirkungen"],
   ["v-abstrakt", "der Widerspruch", "la contradicción", "Das steht im Widerspruch zu seiner Aussage.", "die Widersprüche"],
-  ["v-abstrakt", "der Maßstab", "el criterio, la escala", "Wir dürfen nicht mit zweierlei Maß messen; der Maßstab muss gleich sein.", "die Maßstäbe"],
+  ["v-abstrakt", "der Maßstab", "el criterio, la escala", "Dieser Bericht setzt neue Maßstäbe.", "die Maßstäbe"],
   ["v-abstrakt", "der Anspruch", "la pretensión; el derecho", "Sie haben Anspruch auf Urlaub.", "die Ansprüche"],
   ["v-abstrakt", "die Tendenz", "la tendencia", "Die Tendenz ist steigend.", "die Tendenzen"],
   ["v-abstrakt", "das Dilemma", "el dilema", "Wir stehen vor einem Dilemma.", "die Dilemmata"],

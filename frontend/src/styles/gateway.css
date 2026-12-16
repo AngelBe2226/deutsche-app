@@ -3518,3 +3518,57 @@ button.bento-card:focus-visible,
     display: none;
   }
 }
+
+/* Vocabulario por niveles y repaso */
+.vocab-levels {
+  margin-top: 0.4rem;
+}
+.vocab-levels small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.vocab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vocab-actions .shadow-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none;
+}
+.vocab-msg {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.vocab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+.vocab-foot .vocab-mark {
+  margin-top: 0;
+}
+.vocab-srs {
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+.vocab-srs.is-due {
+  border-color: var(--red);
+  color: var(--red);
+}
+.vocab-more {
+  margin-top: 1rem;
+}
+.vocab-test .vocab-actions {
+  margin-top: 0.4rem;
+}

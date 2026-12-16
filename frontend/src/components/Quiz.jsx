@@ -30,7 +30,7 @@ export default function Quiz({ q }) {
   const wasRight = answered && chosen === q.correctIndex;
   const answer = q.options[q.correctIndex];
   const filled = answered ? filledQuestion(q.question, answer) : null;
-  const speech = answered ? quizSentence(q.question, answer) : "";
+  const speech = answered ? q.say || quizSentence(q.question, answer) : "";
 
   return (
     <div className="quiz" data-qid={q.id}>

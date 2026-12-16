@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useProgress } from "./progress";
+import { VOCAB_ITEMS } from "./data/vocabQuiz";
 
 // Repaso espaciado (SRS) sobre el mismo almacén de progreso (SQLite).
 // Cada pregunta de quiz tiene, además de su respuesta original (`b03-s1q1`),
@@ -55,6 +56,31 @@ export function next(state, correct, now = Date.now()) {
 
 export const isDue = (st, now = Date.now()) => !!st && st.due <= now;
 
+// Estado de una pregunta: el guardado en srs:<id> o, si se respondió antes de
+// existir el SRS, uno derivado de esa respuesta.
+function stateOf(progress, q, now) {
+  const st = parse(progress[srsKey(q.id)]);
+  if (st) return st;
+  const answer = progress[q.id];
+  if (answer == null) return null;
+  return parseInt(answer, 10) === q.correctIndex
+    ? { box: 1, due: now + DAY, lapses: 0, reps: 1, legacy: true }
+    : { box: 0, due: now, lapses: 1, reps: 1, legacy: true };
+}
+
+// Mete palabras en el repaso (pendientes hoy) sin tocar las que ya estén.
+// `box` > 0 = ya conocida: vuelve dentro de unos días para comprobarlo.
+export function seedVocab(progress, setMany, items, box = 0, now = Date.now()) {
+  const out = {};
+  for (const it of items) {
+    if (stateOf(progress, it.q, now)) continue;
+    out[srsKey(it.q.id)] = JSON.stringify({ box, due: dueFor(box, now), lapses: 0, reps: 0, last: now });
+  }
+  setMany(out);
+  return Object.keys(out).length;
+}
+export { stateOf };
+
 // Todas las preguntas del temario con su estado de memoria. Las respondidas
 // antes de existir el SRS se incorporan solas: un fallo antiguo cuenta como
 // pendiente para hoy; un acierto, como caja 1.
@@ -85,6 +111,20 @@ export function useReviewItems(blocks) {
           });
         }
       }
+    }
+    // Vocabulario: cada palabra (significado y, si es sustantivo, artículo).
+    // Solo cuentan las que has añadido, marcado o practicado.
+    for (const v of VOCAB_ITEMS) {
+      out.push({
+        q: v.q,
+        block: "vocabulary",
+        blockTitle: "Vocabulario",
+        idx: v.theme,
+        secTitle: "Vocabulario · " + v.themeEs,
+        level: v.level,
+        st: stateOf(progress, v.q, now),
+        vocab: true,
+      });
     }
     return out;
   }, [blocks, progress]);

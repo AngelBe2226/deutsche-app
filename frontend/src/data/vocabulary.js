@@ -3,6 +3,12 @@
 // Palabra: [alemán, español, nivel, ejemplo, plural]
 //   · sustantivos con artículo; plural completo («die Tische») o "—" si no tiene.
 
+import { A1 } from "./vocab/a1.js";
+import { A2 } from "./vocab/a2.js";
+import { B1 } from "./vocab/b1.js";
+import { B2 } from "./vocab/b2.js";
+import { C1 } from "./vocab/c1.js";
+
 export const THEMES = [
   {
     id: "v-wohnen", de: "Wohnen", es: "Vivienda", words: [
@@ -149,6 +155,36 @@ export const THEMES = [
     ],
   },
 ];
+
+// ---- Ampliación por niveles (data/vocab/a1…c1.js) ----
+// Temas nuevos y orden de presentación; las filas se reparten por tema.
+
+const NEW_THEMES = {
+  "v-personen": ["Menschen und Familie", "Personas y familia"],
+  "v-zeit": ["Zeit und Wetter", "Tiempo, calendario y clima"],
+  "v-freizeit": ["Freizeit und Kultur", "Ocio y cultura"],
+  "v-stadt": ["Stadt und Natur", "Ciudad y naturaleza"],
+  "v-bildung": ["Schule und Studium", "Estudios"],
+  "v-medien": ["Medien und Kommunikation", "Medios y comunicación"],
+  "v-verben": ["Wichtige Verben", "Verbos clave"],
+  "v-adj": ["Adjektive und Adverbien", "Adjetivos y adverbios"],
+  "v-abstrakt": ["Ideen und Argumente", "Ideas y argumentos"],
+};
+const ORDER = ["v-personen", "v-zeit", "v-wohnen", "v-essen", "v-geld", "v-reisen", "v-stadt", "v-freizeit", "v-gesundheit", "v-gefuehle", "v-arbeit", "v-bildung", "v-medien", "v-gesellschaft", "v-verben", "v-adj", "v-abstrakt"];
+for (const [id, [de, es]] of Object.entries(NEW_THEMES)) THEMES.push({ id, de, es, words: [] });
+{
+  const byId = Object.fromEntries(THEMES.map((t) => [t.id, t]));
+  const seen = new Set(THEMES.flatMap((t) => t.words.map((w) => w[0])));
+  for (const [lvl, rows] of [["A1", A1], ["A2", A2], ["B1", B1], ["B2", B2], ["C1", C1]])
+    for (const [theme, de, es, ex, pl] of rows) {
+      if (seen.has(de) || !byId[theme]) continue;
+      seen.add(de);
+      byId[theme].words.push([de, es, lvl, ex, pl]);
+    }
+  const rank = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+  for (const t of THEMES) t.words.sort((a, b) => rank[a[2]] - rank[b[2]]);
+  THEMES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+}
 
 // Funktionsverbgefüge: verbo de apoyo + sustantivo (registro formal).
 // [expresión, español, ejemplo, nivel]

@@ -14,12 +14,30 @@ import {
 import { IconArrowRight, IconCheck, IconRotate, IconTarget, IconX } from "../components/Icons";
 
 const DAYS = ["hoy", "mañana"];
+// Los temas de vocabulario tienen idx "v-…": se muestran como «VOC».
+const idxLabel = (idx) => (String(idx).startsWith("v-") ? "VOC" : idx);
 const dayLabel = (d) =>
   DAYS[d] || new Date(Date.now() + d * 864e5).toLocaleDateString("es", { weekday: "short" });
 
 // Panel «Repaso»: repaso espaciado de todo lo respondido, registro de fallos
 // por tema y sesiones dirigidas a lo que más se falla.
-export default function ReviewPanel({ blocks, onGoToSection }) {
+// Ir al origen de una pregunta. Las de vocabulario abren su tema en el panel
+// de vocabulario (lo lee al montarse).
+function openVocab(theme) {
+  try {
+    localStorage.setItem("vocab:tab", "themes");
+    localStorage.setItem("vocab:theme", theme);
+    localStorage.setItem("vocab:level", "Todos");
+  } catch {
+    /* sin almacenamiento */
+  }
+}
+
+export default function ReviewPanel({ blocks, onGoToSection: goRaw }) {
+  const onGoToSection = (b, i) => {
+    if (b === "vocabulary") openVocab(i);
+    goRaw(b, i);
+  };
   const items = useReviewItems(blocks);
   const sum = useMemo(() => summarize(items), [items]);
   const weak = useMemo(() => weakSpots(items).slice(0, 8), [items]);
@@ -61,7 +79,8 @@ export default function ReviewPanel({ blocks, onGoToSection }) {
         </div>
         <h1 className="block-title">Repaso</h1>
         <p className="block-intro">
-          Cada pregunta que respondes en el temario entra aquí. Lo que fallas vuelve{" "}
+          Cada pregunta que respondes en el temario entra aquí, y también las palabras que añades
+          desde <b>Vocabulario</b>. Lo que fallas vuelve{" "}
           <b className="hl">hoy mismo</b>; lo que aciertas, cada vez más espaciado (1, 3, 7, 16, 35 y
           90 días), justo antes de que se te olvide.
         </p>
@@ -146,7 +165,7 @@ export default function ReviewPanel({ blocks, onGoToSection }) {
                   {weak.map((w) => (
                     <li key={w.idx} className="weak-row">
                       <button className="weak-src" onClick={() => onGoToSection(w.block, w.idx)}>
-                        <span className="weak-idx">{w.idx}</span>
+                        <span className="weak-idx">{idxLabel(w.idx)}</span>
                         <span className="weak-title">
                           {w.secTitle}
                           <span className="weak-block">{w.blockTitle}</span>
@@ -163,7 +182,7 @@ export default function ReviewPanel({ blocks, onGoToSection }) {
                       </span>
                       <button
                         className="chip-btn sm"
-                        onClick={() => start(w.idx, `Repaso dirigido · ${w.idx} ${w.secTitle}`)}
+                        onClick={() => start(w.idx, `Repaso dirigido · ${idxLabel(w.idx) === "VOC" ? "" : w.idx + " "}${w.secTitle}`)}
                       >
                         Repasar
                       </button>
@@ -187,7 +206,7 @@ export default function ReviewPanel({ blocks, onGoToSection }) {
                       → <b>{it.q.options[it.q.correctIndex]}</b>
                     </span>
                     <span className="worst-meta">
-                      {it.st.lapses}× · {it.idx}
+                      {it.st.lapses}× · {idxLabel(it.idx)}
                       <span className={"box-pill b" + it.st.box}>caja {it.st.box}</span>
                     </span>
                   </li>
@@ -203,7 +222,11 @@ export default function ReviewPanel({ blocks, onGoToSection }) {
 
 // Sesión: una pregunta cada vez. Fallar la manda al final de la cola (una
 // vez) para volver a intentarla antes de terminar.
-function ReviewSession({ session, onExit, onGoToSection }) {
+function ReviewSession({ session, onExit, onGoToSection: goRaw }) {
+  const onGoToSection = (b, i) => {
+    if (b === "vocabulary") openVocab(i);
+    goRaw(b, i);
+  };
   const { getVal, setVal } = useProgress();
   const [queue, setQueue] = useState(session.queue);
   const [pos, setPos] = useState(0);
@@ -261,7 +284,7 @@ function ReviewSession({ session, onExit, onGoToSection }) {
   }
 
   const right = chosen === it.q.correctIndex;
-  const say = chosen !== null ? quizSentence(it.q.question, it.q.options[it.q.correctIndex]) : "";
+  const say = chosen !== null ? it.q.say || quizSentence(it.q.question, it.q.options[it.q.correctIndex]) : "";
 
   return (
     <article className="block-page review-session">
@@ -282,7 +305,7 @@ function ReviewSession({ session, onExit, onGoToSection }) {
         <div className="rs-src">
           <span className={`level-badge level-${(it.level || "").toLowerCase()}`}>{it.level}</span>
           <span>
-            {it.idx} · {it.secTitle}
+            {it.vocab ? it.secTitle : `${it.idx} · ${it.secTitle}`}
           </span>
           {it.st?.lapses > 0 && <span className="rs-lapses">{it.st.lapses}× fallada</span>}
         </div>
@@ -311,7 +334,7 @@ function ReviewSession({ session, onExit, onGoToSection }) {
             {it.q.explain && <RichText as="p" className="q-explain" html={it.q.explain} de="mixed" />}
             <div className="rs-actions">
               <button className="ghost-btn" onClick={() => onGoToSection(it.block, it.idx)}>
-                Ver la regla
+                {it.vocab ? "Ver la palabra" : "Ver la regla"}
               </button>
               <button className="primary-btn" onClick={advance} autoFocus>
                 Siguiente <IconArrowRight size={14} />
