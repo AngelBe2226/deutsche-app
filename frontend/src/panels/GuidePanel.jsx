@@ -6,6 +6,7 @@ import { useProgress } from "../progress";
 // Panel de guía: temas con apuntes (Lesson) + ejercicios (Quiz), paginados
 // con la misma tira de pestañas que los epígrafes. Lo usan Tiempos verbales,
 // Taller de escritura y Pragmática y cultura.
+// (La cabecera con el título y guide.intro la pone ExtraPanel.)
 // guide = { intro, tag?, topics: [{ id, title, level?, lesson: [...], quiz?: [...] }] }
 export default function GuidePanel({ guide, storeKey }) {
   const { getVal } = useProgress();
@@ -43,8 +44,6 @@ export default function GuidePanel({ guide, storeKey }) {
 
   return (
     <div className="guide">
-      {guide.intro && <p className="panel-intro" dangerouslySetInnerHTML={{ __html: guide.intro }} />}
-
       <div className="sec-pager" ref={topRef}>
         <nav className="sec-index" aria-label="Temas">
           <span className="sec-index-label">

@@ -1,9 +1,37 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import ProgressRing from "./ProgressRing";
-import { MENU_GROUPS, NON_GRAMMAR } from "../data/menu";
+import { EXTRA_PANELS, MENU_GROUPS, NON_GRAMMAR } from "../data/menu";
 import { AUTH_ENABLED, useAuth } from "../auth";
-import { IconBook, IconChevronRight, IconLayers, IconRotate, IconSearch, IconStar, IconTarget } from "./Icons";
+import {
+  IconBook,
+  IconCards,
+  IconChevronRight,
+  IconClock,
+  IconFeather,
+  IconGlobe,
+  IconHeadphones,
+  IconLayers,
+  IconMic,
+  IconPen,
+  IconRotate,
+  IconSearch,
+  IconStar,
+  IconTarget,
+  IconWave,
+} from "./Icons";
+
+const PANEL_ICONS = {
+  clock: IconClock,
+  cards: IconCards,
+  headphones: IconHeadphones,
+  mic: IconMic,
+  globe: IconGlobe,
+  feather: IconFeather,
+  pen: IconPen,
+  book: IconBook,
+  wave: IconWave,
+};
 
 // Menú por apartados (data/menu.js): Práctica, Temario (gramática),
 // Vocabulario, Comunicación y profesión, Pronunciación y escucha, Lectura y
@@ -175,6 +203,20 @@ export default function Sidebar({
               Conjugador
             </button>
           )}
+          {EXTRA_PANELS.filter((p) => p.group === g.id).map((p) => {
+            const Icon = PANEL_ICONS[p.icon] || IconBook;
+            return (
+              <button
+                key={p.id}
+                className={"nav-pin" + (current === p.id ? " current" : "")}
+                onClick={() => onSelectBlock(p.id)}
+                title={p.label}
+              >
+                <Icon size={16} />
+                {p.short || p.label}
+              </button>
+            );
+          })}
           <nav className="toc">{(g.blocks ? g.blocks.map((n) => byNum[n]).filter(Boolean) : grammar).map(chapter)}</nav>
         </div>
       ))}

@@ -169,3 +169,44 @@ export const IconTurtle = (p) => (
     <path d="M20 15h1.5a1.5 1.5 0 0 0 0-3H20M7 15l-1 3M17 15l1 3" />
   </Svg>
 );
+export const IconClock = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Svg>
+);
+export const IconHeadphones = (p) => (
+  <Svg {...p}>
+    <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+    <rect x="3" y="14" width="4" height="6" rx="1.5" />
+    <rect x="17" y="14" width="4" height="6" rx="1.5" />
+  </Svg>
+);
+export const IconMic = (p) => (
+  <Svg {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </Svg>
+);
+export const IconGlobe = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </Svg>
+);
+export const IconFeather = (p) => (
+  <Svg {...p}>
+    <path d="M20 4c-6 0-12 4-13 12l-3 4M7 16h7M10 12h7c1-2 2-5 3-8" />
+  </Svg>
+);
+export const IconCards = (p) => (
+  <Svg {...p}>
+    <rect x="3" y="6" width="13" height="15" rx="2" />
+    <path d="M8 3h11a2 2 0 0 1 2 2v13" />
+  </Svg>
+);
+export const IconWave = (p) => (
+  <Svg {...p}>
+    <path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" />
+  </Svg>
+);

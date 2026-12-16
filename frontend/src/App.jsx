@@ -16,6 +16,8 @@ import VerbsPanel from "./panels/VerbsPanel";
 import HomePanel from "./panels/HomePanel";
 import JourneyPanel from "./panels/JourneyPanel";
 import TemarioPanel from "./panels/TemarioPanel";
+import ExtraPanel from "./panels/ExtraPanel";
+import { EXTRA_PANELS, EXTRA_TITLES } from "./data/menu";
 import WordTip from "./components/WordTip";
 import MacImportBanner from "./components/MacImportBanner";
 import { onOpenVerb } from "./verbs";
@@ -25,8 +27,8 @@ import { summarize, useReviewItems } from "./srs";
 // Bloque que funciona como panel de práctica (widgets en vivo, no contenido).
 const PRACTICE_BLOCK = "20";
 // Vistas que no son bloques de contenido (no se piden al backend).
-const PANELS = new Set(["home", "journey", "temario", "highlights", "review", "verbs"]);
-const PANEL_TITLES = { home: "Inicio", journey: "Recorrido", temario: "Temario", highlights: "Destacados", review: "Repaso", verbs: "Conjugador" };
+const PANELS = new Set(["home", "journey", "temario", "highlights", "review", "verbs", ...EXTRA_PANELS.map((p) => p.id)]);
+const PANEL_TITLES = { home: "Inicio", journey: "Recorrido", temario: "Temario", highlights: "Destacados", review: "Repaso", verbs: "Conjugador", ...EXTRA_TITLES };
 
 // Último bloque abierto (comodidad por navegador para «Seguir donde lo dejaste»).
 const readLast = () => {
@@ -314,6 +316,8 @@ export default function App() {
             <ReviewPanel blocks={allBlocks} onGoToSection={goToSection} />
           ) : current === "verbs" ? (
             <VerbsPanel initialVerb={verbTarget} />
+          ) : EXTRA_TITLES[current] ? (
+            <ExtraPanel id={current} />
           ) : !block ? (
             <div className="empty-state">
               <p>No se pudo cargar el bloque {current}.</p>

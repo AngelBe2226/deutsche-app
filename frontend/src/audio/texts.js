@@ -186,3 +186,14 @@ export function lessonTexts(lesson) {
   }
   return out.map(plainText);
 }
+
+// Frases con audio de una guía (Tiempos verbales, Escritura, Cultura):
+// las de los apuntes de cada tema y las de sus ejercicios.
+export function guideTexts(guide) {
+  const out = [];
+  for (const t of guide?.topics || []) {
+    out.push(...lessonTexts(t.lesson));
+    for (const q of t.quiz || []) out.push(quizSentence(q.question, q.options[q.correctIndex]));
+  }
+  return out;
+}
