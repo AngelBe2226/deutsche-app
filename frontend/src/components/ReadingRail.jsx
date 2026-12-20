@@ -98,8 +98,8 @@ export default function ReadingRail({ block, index, stats, next, onSelectBlock }
         <section className="rail-sec rail-global">
           <h2 className="rail-label">
             <span>En el temario</span>
-            <span className="rail-count">
-              {pos + 1}/{index.length}
+            <span className="rail-count" title={`Capítulo ${block.block} de ${index[index.length - 1]?.block}`}>
+              {block.block} / {index[index.length - 1]?.block}
             </span>
           </h2>
           <div className="rail-strip" aria-hidden="true">
@@ -123,7 +123,7 @@ export default function ReadingRail({ block, index, stats, next, onSelectBlock }
             </span>
           </div>
           {next && (
-            <button className="rail-chapter" onClick={() => onSelectBlock(next.block)}>
+            <button className={"rail-chapter" + (ready && !nextSec ? " is-ready" : "")} onClick={() => onSelectBlock(next.block)}>
               <span>Capítulo siguiente</span>
               <b>
                 {next.block} · {next.title}

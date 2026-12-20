@@ -4175,15 +4175,23 @@ button.bento-card:focus-visible,
   color: var(--ink-faint);
 }
 @media (max-width: 760px) {
-  .tb-sec-t,
+  /* Poco sitio: con el medidor a la vista, el epígrafe sustituye al título
+     del capítulo (el número del capítulo se queda). */
+  .topbar:has(.tb-meter.is-on) .crumb-cur {
+    display: none;
+  }
+  .tb-meter:not(.is-on) {
+    position: absolute;
+  }
+  .tb-meter.is-on {
+    flex: 1 1 auto;
+    max-width: none;
+  }
   .tb-count {
     display: none;
   }
-  .tb-meter {
-    max-width: none;
-  }
   .tb-seg {
-    width: 9px;
+    width: 8px;
   }
 }
 
@@ -4505,14 +4513,16 @@ button.bento-card:focus-visible,
   font-weight: 600;
   line-height: 1.25;
 }
-.rail-next.is-ready {
+.rail-next.is-ready,
+.rail-chapter.is-ready {
   border-style: solid;
   border-color: #1b1712;
   background: var(--yellow);
   color: #1b1712;
   box-shadow: 0 3px 0 var(--ink);
 }
-.rail-next.is-ready span {
+.rail-next.is-ready span,
+.rail-chapter.is-ready span {
   color: #1b1712;
 }
 @media (hover: hover) {
