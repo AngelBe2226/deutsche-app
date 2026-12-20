@@ -3,6 +3,7 @@ import RichText from "./RichText";
 import { audioEnabled } from "../audio/player";
 import ProgressRing from "./ProgressRing";
 import SectionPager from "./SectionPager";
+import ReadingRail from "./ReadingRail";
 import { IconLayers, IconRotate, IconTarget } from "./Icons";
 import { useProgress } from "../progress";
 import { stageOf } from "../data/journey";
@@ -21,7 +22,7 @@ const LEGEND_FALLBACK = [
 
 const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
-export default function BlockPage({ block, onReset, prev, next, onSelectBlock }) {
+export default function BlockPage({ block, onReset, prev, next, onSelectBlock, index = [], stats = {} }) {
   const { getVal } = useProgress();
 
   const { correct, answered, total } = useMemo(() => {
@@ -48,6 +49,7 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
   const stage = stageOf(block.block);
 
   return (
+    <>
     <article className="block-page">
       <header className={"hero" + (stage ? " hero-folder" : "")}>
         {stage && (
@@ -132,5 +134,7 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock })
 
       <SectionPager key={block.block} block={block} getVal={getVal} prevBlock={prev} nextBlock={next} onSelectBlock={onSelectBlock} />
     </article>
+    {index.length > 0 && <ReadingRail block={block} index={index} stats={stats} next={next} onSelectBlock={onSelectBlock} />}
+    </>
   );
 }

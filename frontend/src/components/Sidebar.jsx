@@ -55,6 +55,7 @@ export default function Sidebar({
   useEffect(() => {
     const on = (e) => setShown(e.detail);
     window.addEventListener("section-shown", on);
+    setShown(shownSection);
     return () => window.removeEventListener("section-shown", on);
   }, []);
   // Mantener a la vista el epígrafe resaltado.

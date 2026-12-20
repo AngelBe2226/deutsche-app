@@ -5,6 +5,8 @@ import { useAllBlocks, useBlockStats } from "./useAllBlocks";
 import Sidebar from "./components/Sidebar";
 import BlockPage from "./components/BlockPage";
 import { openSection } from "./components/SectionPager";
+import { startScrollMap } from "./scrollmap";
+import { BackToTop, TopbarMeter } from "./components/ScrollCues";
 import CommandPalette from "./components/CommandPalette";
 import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
@@ -107,6 +109,8 @@ export default function App() {
   const reviewItems = useReviewItems(allBlocks);
   const dueCount = summarize(reviewItems).due;
 
+  // Mapa de lectura: progreso y apartado actual mientras haces scroll.
+  useEffect(() => contentRef.current && startScrollMap(contentRef.current), []);
   const scrollContentTop = () => contentRef.current?.scrollTo({ top: 0 });
 
   useEffect(() => {
@@ -268,6 +272,7 @@ export default function App() {
             )}
             <span className="crumb-cur">{crumb}</span>
           </nav>
+          {block && !PANELS.has(current) && current !== PRACTICE_BLOCK && <TopbarMeter block={block} />}
           <div className="topbar-actions">
             <button className="search-mini" onClick={() => setCmdOpen(true)}>
               <IconSearch size={15} />
@@ -300,7 +305,13 @@ export default function App() {
           </div>
         </header>
 
-        <div className={"page" + (current === "home" || current === "journey" || current === "temario" ? " page-wide" : "")}>
+        <div
+          className={
+            "page" +
+            (current === "home" || current === "journey" || current === "temario" ? " page-wide" : "") +
+            (block && !PANELS.has(current) && current !== PRACTICE_BLOCK && !loadingBlock ? " has-rail" : "")
+          }
+        >
           <MacImportBanner />
           {!loaded || loadingBlock ? (
             <Skeleton />
@@ -331,9 +342,12 @@ export default function App() {
               prev={prev}
               next={next}
               onSelectBlock={selectBlock}
+              index={index}
+              stats={stats}
             />
           )}
         </div>
+        <BackToTop />
       </main>
 
       <WordTip />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useScrollMap } from "../scrollmap";
 import SectionCard from "./SectionCard";
 import Pager from "./Pager";
 import { IconArrowRight, IconChevronLeft } from "./Icons";
@@ -25,7 +26,7 @@ const write = (k, v) => {
     /* sin almacenamiento: no pasa nada */
   }
 };
-const seenSet = () => new Set((read(seenKey) || "").split(",").filter(Boolean));
+export const seenSet = () => new Set((read(seenKey) || "").split(",").filter(Boolean));
 
 // Petición pendiente de abrir un epígrafe (si el capítulo aún no está
 // cargado, la recoge el SectionPager al montarse).
@@ -39,7 +40,7 @@ export function openSection(idx) {
 
 // ✓ cuando todas las preguntas tienen respuesta; si no tiene preguntas, al
 // haberlo abierto alguna vez.
-function sectionState(s, getVal, seen) {
+export function sectionState(s, getVal, seen) {
   const qs = s.quiz || [];
   if (!qs.length) return seen.has(s.idx) ? "done" : "todo";
   const n = qs.filter((q) => getVal(q.id) !== null).length;
@@ -58,6 +59,7 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
     return belongs(last) ? last : secs[0]?.idx;
   });
   const [seen, setSeen] = useState(seenSet);
+  const ready = useScrollMap((s) => s.ready);
   const topRef = useRef(null);
   const chipsRef = useRef(null);
   const wantScroll = useRef(false);
@@ -165,7 +167,7 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
           <span />
         )}
         {next ? (
-          <button className="sec-nav-btn next" onClick={() => go(next.idx)}>
+          <button className={"sec-nav-btn next" + (ready ? " is-ready" : "")} onClick={() => go(next.idx)}>
             <span className="sec-nav-dir">
               Siguiente <IconArrowRight size={14} />
             </span>

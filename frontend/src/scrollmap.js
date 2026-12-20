@@ -40,7 +40,8 @@ const emit = (patch) => {
   state = { ...state, ...patch };
   subs.forEach((f) => f());
 };
-export const useScrollMap = () => useSyncExternalStore(subscribe, () => state);
+// Con selector, el componente solo se repinta cuando cambia lo que lee.
+export const useScrollMap = (sel = (s) => s) => useSyncExternalStore(subscribe, () => sel(state));
 
 const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -104,7 +105,11 @@ export function startScrollMap(root) {
       const r = card.getBoundingClientRect();
       // 0 cuando el epígrafe asoma por abajo, 1 cuando se ve su final.
       read = clamp((box.bottom - r.top) / r.height);
-      const line = top + (box.bottom - top) * 0.3;
+      // Actual: el último apartado cuyo comienzo ya ha subido hasta cerca de
+      // la barra superior. Al llegar al final de la página, el último que se
+      // vea (los de abajo nunca llegan arriba).
+      const atEnd = root.scrollTop >= max - 4;
+      const line = atEnd ? box.bottom - 40 : top + 48;
       for (const [key, el] of els) if (el.getBoundingClientRect().top <= line) current = key;
       if (!current && els.size) current = els.keys().next().value;
     }
