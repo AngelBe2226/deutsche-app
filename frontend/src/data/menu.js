@@ -29,6 +29,7 @@ export const NON_GRAMMAR = new Set(MENU_GROUPS.flatMap((g) => g.blocks || []));
 // id = vista de la app (App.jsx → panels/ExtraPanel.jsx).
 export const EXTRA_PANELS = [
   { id: "placement", group: "practice", label: "Prueba de nivel", icon: "gauge" },
+  { id: "trivia", group: "practice", label: "Trivia: Alemania y Suiza", short: "Trivia: Alemania y Suiza", icon: "sparkle" },
   { id: "tenses", group: "grammar", label: "Tiempos verbales: mapa y comparaciones", short: "Tiempos verbales", icon: "clock" },
   { id: "vocabulary", group: "vocab", label: "Vocabulario A1–C1", icon: "cards" },
   { id: "listening", group: "sound", label: "Comprensión oral A1–C1", icon: "headphones" },

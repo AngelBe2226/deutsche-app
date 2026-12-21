@@ -13,6 +13,7 @@ import LiteraturePanel from "./LiteraturePanel";
 import PronunciationPanel from "./PronunciationPanel";
 import ExamsPanel from "./ExamsPanel";
 import PlacementPanel from "./PlacementPanel";
+import TriviaPanel from "./TriviaPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -51,6 +52,11 @@ export default function ExtraPanel({ id, index }) {
     </Shell>
   );
   switch (id) {
+    case "trivia":
+      return shell(
+        "Curiosidades del <b>idioma</b>, la <b>cultura</b> y el <b>país</b>, de Alemania y de Suiza. Responde, descubre el porqué y escucha una frase en alemán sobre cada una.",
+        <TriviaPanel />
+      );
     case "placement":
       return shell(
         "Averigua tu nivel de alemán de <b>A1 a C1</b> en unos minutos. La prueba se adapta a ti y cada fallo señala el epígrafe exacto que conviene reforzar.",
