@@ -191,8 +191,10 @@ function Chat({ conv, onBack, onOpen }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const sumRef = useRef(null);
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (finished) sumRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [log, typing, help, finished]);
 
   async function answer(alternatives, { skip = false } = {}) {
@@ -210,8 +212,11 @@ function Chat({ conv, onBack, onOpen }) {
     if (best) setLog((g) => [...g, { who: "you", text: best.x, ok: best.r.ok, missing: best.r.missing, register: best.r.register }]);
     const accepted = skip || best.r.ok;
     if (accepted) {
-      if (best?.r.ok && tries === 0 && help < 2) stats.current.first++;
-      stats.current.said[turn] = { text: best?.x || "", ok: !!best?.r.ok, model: t.models[0] };
+      if (best?.r.ok && !best.r.register && tries === 0 && help < 2) stats.current.first++;
+      // Modelo del mismo «camino» que lo dicho (p. ej. «ohne Milch»).
+      const said = replyFor(t, best?.x || "");
+      const model = t.models.find((m) => replyFor(t, m) === said) || t.models[0];
+      stats.current.said[turn] = { text: best?.x || "", ok: !!best?.r.ok, model };
       const lines = [];
       const rep = replyFor(t, best?.x || t.models[0]);
       if (rep) lines.push(rep);
@@ -309,11 +314,12 @@ function Chat({ conv, onBack, onOpen }) {
             </div>
           </div>
         )}
-        <div ref={endRef} />
       </div>
 
       {finished ? (
-        <Summary conv={conv} stats={stats.current} onOpen={onOpen} onBack={onBack} />
+        <div ref={sumRef} className="cv-sum-anchor">
+          <Summary conv={conv} stats={stats.current} onOpen={onOpen} onBack={onBack} />
+        </div>
       ) : (
         !typing &&
         t && (
@@ -398,6 +404,7 @@ function Chat({ conv, onBack, onOpen }) {
           </div>
         )
       )}
+      <div ref={endRef} />
     </div>
   );
 }
