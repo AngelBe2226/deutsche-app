@@ -122,6 +122,7 @@ const EXTRAS = [
   { kind: "vocabulary", panel: "vocabulary", label: "Vocabulario", title: "Un tema de vocabulario", why: "Ponte a prueba con «tapar el español» y añádelo al repaso", min: 8 },
   { kind: "shadowing", panel: "shadowing", label: "Pronunciación", title: "Un texto de shadowing", why: "Repite en voz alta a la vez que el audio", min: 6 },
   { kind: "reading", panel: "reading", label: "Lectura", title: "Una lectura graduada", why: "Lee un texto de tu nivel y responde", min: 10 },
+  { kind: "conversation", panel: "conversation", label: "Hablar", title: "Una conversación guiada", why: "Responde en voz alta a un personaje", min: 8 },
   { kind: "trivia", panel: "trivia", label: "Curiosidades", title: "Cinco curiosidades de Alemania y Suiza", why: "Idioma y cultura en pequeñas dosis", min: 5 },
   { kind: "writing", panel: "writing", label: "Escritura", title: "Un ejercicio del taller de escritura", why: "Escribe unas líneas con un modelo al lado", min: 10 },
 ];

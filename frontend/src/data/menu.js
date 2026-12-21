@@ -39,6 +39,7 @@ export const EXTRA_PANELS = [
   { id: "reading", group: "readwrite", label: "Lectura graduada", icon: "book" },
   { id: "writing", group: "readwrite", label: "Taller de escritura", icon: "pen" },
   { id: "literature", group: "readwrite", label: "Literatura en alemán", icon: "feather" },
+  { id: "conversation", group: "pro", label: "Conversación guiada", icon: "chat" },
   { id: "culture", group: "pro", label: "Pragmática y cultura", icon: "globe" },
   { id: "exams", group: "pro", label: "Simulacros de examen", icon: "target" },
 ];

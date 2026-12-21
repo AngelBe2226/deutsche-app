@@ -35,6 +35,7 @@ const { pronunciationTexts } = await import(path.join(SRC, "data/pronunciation.j
 const { examTexts } = await import(path.join(SRC, "data/exams.js"));
 const { placementTexts } = await import(path.join(SRC, "data/placement.js"));
 const { triviaTexts } = await import(path.join(SRC, "data/trivia.js"));
+const { conversationTexts } = await import(path.join(SRC, "data/conversations.js"));
 
 // Archivos de los que sale el audio: si no cambian, no hay nada nuevo.
 export function inputFiles() {
@@ -84,6 +85,7 @@ export function collect({ maxVerbs = Infinity } = {}) {
   for (const t of examTexts()) add(t, 1);
   for (const t of placementTexts()) add(t, 1);
   for (const t of triviaTexts()) add(t, 1);
+  for (const t of conversationTexts()) add(t, 1);
 
   // ---- 2 · palabras (tooltips) ----
   const lex = JSON.parse(fs.readFileSync(path.join(PUB, "lex.json"), "utf8"));

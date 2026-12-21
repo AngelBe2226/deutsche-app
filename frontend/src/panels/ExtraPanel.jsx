@@ -15,6 +15,7 @@ import ExamsPanel from "./ExamsPanel";
 import PlacementPanel from "./PlacementPanel";
 import TriviaPanel from "./TriviaPanel";
 import RoutePanel from "./RoutePanel";
+import ConversationPanel from "./ConversationPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -53,6 +54,11 @@ export default function ExtraPanel({ id, index, dueCount }) {
     </Shell>
   );
   switch (id) {
+    case "conversation":
+      return shell(
+        "Habla con personajes en situaciones reales, del café a una entrevista de trabajo. El personaje te habla en voz alta; tú <b>respondes hablando</b> (o escribiendo) y la app comprueba que dices lo que pide cada turno. Si falta algo, te lo dice y te ayuda.",
+        <ConversationPanel />
+      );
     case "route":
       return shell(
         "Tu camino personal: parte de tu nivel, empieza por lo que fallas y avanza hacia tu objetivo. Cada día, un plan corto a la medida del tiempo que tengas.",

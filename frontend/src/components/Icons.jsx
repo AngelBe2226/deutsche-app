@@ -87,6 +87,12 @@ export const IconTarget = (p) => (
     <circle cx="12" cy="12" r="1" fill="currentColor" />
   </Svg>
 );
+export const IconChat = (p) => (
+  <Svg {...p}>
+    <path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+    <path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3" />
+  </Svg>
+);
 export const IconGauge = (p) => (
   <Svg {...p}>
     <path d="M4.5 17a8 8 0 1 1 15 0" />
