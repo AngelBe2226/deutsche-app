@@ -6,7 +6,9 @@
 const CACHE = "german-index-v2";
 // Audios de voz (MP3 en R2): su nombre es el hash del texto, así que nunca
 // cambian. Caché primero y en una caché aparte que sobrevive a las versiones.
-const VOICE_CACHE = "voice-audio";
+// 2026-12-21: renombrada al rehacer todo a 64 kbps; la de 48 kbps se borra al
+// activarse y cada MP3 se pide saltándose la caché HTTP del navegador.
+const VOICE_CACHE = "voice-audio-64";
 const VOICE_RE = /\/[\w-]+\/[0-9a-f]{2}\/[0-9a-f]{14}\.mp3$/;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -50,7 +52,7 @@ async function voiceFirst(req) {
   const cache = await caches.open(VOICE_CACHE);
   const cached = await cache.match(req.url);
   if (cached) return cached;
-  const res = await fetch(req);
+  const res = await fetch(req, { cache: "reload" });
   if (res && res.ok) cache.put(req.url, res.clone());
   return res;
 }
