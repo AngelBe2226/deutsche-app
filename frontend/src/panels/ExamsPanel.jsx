@@ -41,11 +41,10 @@ export function openExamPart(id) {
 
 export default function ExamsPanel() {
   const { getVal } = useProgress();
-  const [pending] = useState(() => {
-    const id = pendingPart;
+  const [pending] = useState(() => pendingPart);
+  useEffect(() => {
     pendingPart = null;
-    return id;
-  });
+  }, []);
   const [level, setLevel] = useState(
     () => (pending && EXAMS.find((e) => e.parts.some((p) => p.id === pending))?.level) || localStorage.getItem("exam:lvl") || "B1"
   );

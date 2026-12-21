@@ -1,5 +1,6 @@
 import { STAGES, currentStage, openStage, stageOf, stageProgress } from "../data/journey";
 import { IconArrowRight, IconBook, IconRotate, IconStar } from "../components/Icons";
+import HomeToday from "../components/HomeToday";
 
 // Inicio: un bento con lo que más se usa. Seguir donde lo dejaste, la etapa
 // del recorrido en la que estás, el repaso pendiente y las herramientas.
@@ -105,6 +106,9 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
           </span>
         </section>
       </div>
+
+      {/* Hoy: el plan del día y la curiosidad del día */}
+      <HomeToday index={index} dueCount={dueCount} />
 
       {/* Niveles: una tarjeta por etapa, como fichas de curso */}
       <div className="j-section-head">

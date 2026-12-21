@@ -5778,3 +5778,93 @@ button.bento-card:focus-visible,
   .rt-seg > span, .rt-leg-fill { transition: none; }
   .rt-task.is-done .rt-check { animation: none; }
 }
+
+/* Inicio · hoy (components/HomeToday.jsx) */
+.home-today {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  margin: -1.5rem 0 3rem;
+}
+.ht-card,
+.ht-fact {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.ht-card .rt-today-meter {
+  width: 100%;
+}
+.ht-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ht-cta {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+}
+.ht-next {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform var(--hover-t) var(--ease-out), box-shadow var(--hover-t);
+}
+.ht-next .bento-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ht-route {
+  align-self: flex-start;
+  font-size: 0.85rem;
+}
+.ht-fact {
+  position: relative;
+  overflow: hidden;
+  padding-top: 1.4rem;
+}
+.ht-fact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: #d52b1e;
+}
+.ht-fact.is-de::before {
+  background: linear-gradient(90deg, #1b1712 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
+}
+.ht-fact-q {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ht-fact .link-btn {
+  align-self: flex-start;
+}
+@media (hover: hover) {
+  .ht-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+}
+@media (max-width: 1100px) {
+  .home-today {
+    grid-template-columns: 1fr;
+  }
+}
+.ht-fact .tv-discover,
+.ht-fact .tv-tag,
+.ht-card .ht-cta,
+.ht-card .ht-route {
+  align-self: flex-start;
+}

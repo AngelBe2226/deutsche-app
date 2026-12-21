@@ -147,7 +147,7 @@ function examPartFor(level, progress) {
 
 export function makePlan({ route, minutes, dueCount, progress, placement, date = todayStr() }) {
   const tasks = [];
-  const cap = minutes <= 10 ? 10 : minutes <= 20 ? 20 : 30;
+  const cap = minutes <= 10 ? 8 : minutes <= 20 ? 15 : 25;
   if (dueCount > 0) {
     const n = Math.min(dueCount, cap);
     tasks.push({ id: "review", kind: "review", label: "Repaso", title: `Repasa ${n} ${n === 1 ? "tarjeta" : "tarjetas"}`, why: "Lo que estás a punto de olvidar", n, min: Math.max(2, Math.round(n * 0.3)) });
@@ -165,7 +165,7 @@ export function makePlan({ route, minutes, dueCount, progress, placement, date =
     idx: it.idx,
     min: 8,
   });
-  const nSections = minutes <= 10 ? 1 : minutes <= 20 ? 2 : 3;
+  const nSections = minutes <= 20 ? 1 : 2;
   const picks = [];
   if (reinf[0]) picks.push(secTask(reinf[0], "reinforce"));
   for (const it of core) {
@@ -184,10 +184,12 @@ export function makePlan({ route, minutes, dueCount, progress, placement, date =
     if (part)
       tasks.push({ id: `exam:${part.id}`, kind: "exam", label: "Simulacro", title: `Simulacro ${part.level}: ${part.title}`, why: "Una parte del examen de tu objetivo", part: part.id, min: 15 });
   }
-  const have = tasks.filter((t) => t.kind === "exam").length;
+  // El simulacro ocupa el hueco de los dos extras.
+  const have = tasks.some((t) => t.kind === "exam") ? 2 : 0;
+  const lvl = placement?.level || "A1";
   for (let i = 0; i < nExtras - have; i++) {
     const e = EXTRAS[(dayN + i * 2) % EXTRAS.length];
-    tasks.push({ id: `x:${e.kind}`, ...e });
+    tasks.push({ id: `x:${e.kind}`, ...e, title: e.kind === "trivia" ? e.title : `${e.title} · ${lvl}` });
   }
   return { date, minutes, tasks, manual: {}, due0: dueCount };
 }
