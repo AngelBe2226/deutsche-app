@@ -328,7 +328,7 @@ export default function App() {
           ) : current === "verbs" ? (
             <VerbsPanel initialVerb={verbTarget} />
           ) : EXTRA_TITLES[current] ? (
-            <ExtraPanel id={current} index={index} />
+            <ExtraPanel id={current} index={index} dueCount={dueCount} />
           ) : !block ? (
             <div className="empty-state">
               <p>No se pudo cargar el bloque {current}.</p>

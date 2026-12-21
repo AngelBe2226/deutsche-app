@@ -28,6 +28,7 @@ export const NON_GRAMMAR = new Set(MENU_GROUPS.flatMap((g) => g.blocks || []));
 // Secciones propias (paneles) que cuelgan de cada grupo del menú, en orden.
 // id = vista de la app (App.jsx → panels/ExtraPanel.jsx).
 export const EXTRA_PANELS = [
+  { id: "route", group: "practice", label: "Tu ruta y plan de hoy", icon: "route" },
   { id: "placement", group: "practice", label: "Prueba de nivel", icon: "gauge" },
   { id: "trivia", group: "practice", label: "Trivia: Alemania y Suiza", short: "Trivia: Alemania y Suiza", icon: "sparkle" },
   { id: "tenses", group: "grammar", label: "Tiempos verbales: mapa y comparaciones", short: "Tiempos verbales", icon: "clock" },

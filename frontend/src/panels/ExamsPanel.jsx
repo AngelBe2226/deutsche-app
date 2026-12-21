@@ -33,10 +33,23 @@ const norm = (s) =>
     .replace(/ß/g, "ss")
     .replace(/[.,;:!?"'«»]/g, "");
 
+// Abrir una parte concreta al entrar (p. ej. desde el plan de hoy). Se consume una vez.
+let pendingPart = null;
+export function openExamPart(id) {
+  pendingPart = id;
+}
+
 export default function ExamsPanel() {
   const { getVal } = useProgress();
-  const [level, setLevel] = useState(() => localStorage.getItem("exam:lvl") || "B1");
-  const [partId, setPartId] = useState(null);
+  const [pending] = useState(() => {
+    const id = pendingPart;
+    pendingPart = null;
+    return id;
+  });
+  const [level, setLevel] = useState(
+    () => (pending && EXAMS.find((e) => e.parts.some((p) => p.id === pending))?.level) || localStorage.getItem("exam:lvl") || "B1"
+  );
+  const [partId, setPartId] = useState(pending);
   const exam = EXAMS.find((e) => e.level === level) || EXAMS[0];
   const result = (p) => parse(getVal("exam:" + p.id));
 

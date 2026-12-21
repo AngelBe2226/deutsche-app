@@ -419,7 +419,7 @@ function ResultView({ p, index, onRetake, onChoose }) {
       {p.miss?.length > 0 && (
         <section className="pl-miss">
           <h2 className="pl-h">Lo que conviene reforzar</h2>
-          <p className="pl-note">Cada fallo apunta al epígrafe que lo explica. Empieza por el primero: es el más básico.</p>
+          <p className="pl-note">Cada fallo apunta al epígrafe que lo explica. Ya forman parte de tu ruta, al principio.</p>
           <ol>
             {p.miss.map((idx) => {
               const s = secs[idx];
@@ -439,11 +439,9 @@ function ResultView({ p, index, onRetake, onChoose }) {
       )}
 
       <div className="pl-actions">
-        {p.miss?.[0] && secs[p.miss[0]] && (
-          <button className="btn-pill" onClick={() => goTo(secs[p.miss[0]].block, p.miss[0])}>
-            Empezar por {p.miss[0]} →
-          </button>
-        )}
+        <button className="btn-pill" onClick={() => goTo("route")}>
+          Ver mi ruta y el plan de hoy →
+        </button>
         <button className="btn-pill ghost" onClick={onRetake}>
           Repetir la prueba
         </button>

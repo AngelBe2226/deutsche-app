@@ -14,6 +14,7 @@ import PronunciationPanel from "./PronunciationPanel";
 import ExamsPanel from "./ExamsPanel";
 import PlacementPanel from "./PlacementPanel";
 import TriviaPanel from "./TriviaPanel";
+import RoutePanel from "./RoutePanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -43,7 +44,7 @@ const GROUP_KICKER = {
 };
 
 // Las secciones propias de la Fase 3 (data/menu.js → EXTRA_PANELS).
-export default function ExtraPanel({ id, index }) {
+export default function ExtraPanel({ id, index, dueCount }) {
   const meta = EXTRA_PANELS.find((p) => p.id === id);
   if (!meta) return null;
   const shell = (intro, body) => (
@@ -52,6 +53,11 @@ export default function ExtraPanel({ id, index }) {
     </Shell>
   );
   switch (id) {
+    case "route":
+      return shell(
+        "Tu camino personal: parte de tu nivel, empieza por lo que fallas y avanza hacia tu objetivo. Cada día, un plan corto a la medida del tiempo que tengas.",
+        <RoutePanel index={index} dueCount={dueCount} />
+      );
     case "trivia":
       return shell(
         "Curiosidades del <b>idioma</b>, la <b>cultura</b> y el <b>país</b>, de Alemania y de Suiza. Responde, descubre el porqué y escucha una frase en alemán sobre cada una.",
