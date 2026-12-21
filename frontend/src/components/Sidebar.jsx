@@ -18,7 +18,7 @@ import {
   IconRotate,
   IconSearch,
   IconStar,
-  IconTarget,
+  IconTarget, IconGauge, IconRoute,
   IconWave,
 } from "./Icons";
 
@@ -33,6 +33,8 @@ const PANEL_ICONS = {
   book: IconBook,
   wave: IconWave,
   target: IconTarget,
+  gauge: IconGauge,
+  route: IconRoute,
 };
 
 // Menú por apartados (data/menu.js): Práctica, Temario (gramática),

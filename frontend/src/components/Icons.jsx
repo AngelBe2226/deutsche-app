@@ -87,6 +87,21 @@ export const IconTarget = (p) => (
     <circle cx="12" cy="12" r="1" fill="currentColor" />
   </Svg>
 );
+export const IconGauge = (p) => (
+  <Svg {...p}>
+    <path d="M4.5 17a8 8 0 1 1 15 0" />
+    <path d="M12 13l4-4.5" />
+    <circle cx="12" cy="13" r="1.2" fill="currentColor" />
+    <path d="M7 17h10" />
+  </Svg>
+);
+export const IconRoute = (p) => (
+  <Svg {...p}>
+    <circle cx="6" cy="18" r="2.2" />
+    <circle cx="18" cy="6" r="2.2" />
+    <path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" />
+  </Svg>
+);
 export const IconSparkle = (p) => (
   <Svg {...p}>
     <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />

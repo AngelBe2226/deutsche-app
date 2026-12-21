@@ -12,6 +12,7 @@ import ShadowingPanel from "./ShadowingPanel";
 import LiteraturePanel from "./LiteraturePanel";
 import PronunciationPanel from "./PronunciationPanel";
 import ExamsPanel from "./ExamsPanel";
+import PlacementPanel from "./PlacementPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -32,6 +33,7 @@ function Shell({ kicker, title, intro, children }) {
 }
 
 const GROUP_KICKER = {
+  practice: "Práctica",
   grammar: "Temario",
   vocab: "Vocabulario",
   pro: "Comunicación",
@@ -40,7 +42,7 @@ const GROUP_KICKER = {
 };
 
 // Las secciones propias de la Fase 3 (data/menu.js → EXTRA_PANELS).
-export default function ExtraPanel({ id }) {
+export default function ExtraPanel({ id, index }) {
   const meta = EXTRA_PANELS.find((p) => p.id === id);
   if (!meta) return null;
   const shell = (intro, body) => (
@@ -49,6 +51,11 @@ export default function ExtraPanel({ id }) {
     </Shell>
   );
   switch (id) {
+    case "placement":
+      return shell(
+        "Averigua tu nivel de alemán de <b>A1 a C1</b> en unos minutos. La prueba se adapta a ti y cada fallo señala el epígrafe exacto que conviene reforzar.",
+        <PlacementPanel index={index} />
+      );
     case "tenses":
       return shell(TENSES.intro, <GuidePanel guide={TENSES} storeKey="tenses" />);
     case "vocabulary":
