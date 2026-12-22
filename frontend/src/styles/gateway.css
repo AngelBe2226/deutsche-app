@@ -6545,3 +6545,17 @@ button.bento-card:focus-visible,
   margin: 0;
   color: var(--ink-soft);
 }
+
+/* ---- Simulacros: selector de modelo ---- */
+.exam-sets {
+  margin: -0.4rem 0 1.1rem;
+}
+.exam-set-done {
+  margin-left: 0.45em;
+  font-size: 0.68rem;
+  color: var(--ok);
+}
+.exam-sets .pill.active .exam-set-done {
+  color: inherit;
+  opacity: 0.75;
+}

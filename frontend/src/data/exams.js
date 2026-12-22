@@ -5,8 +5,19 @@ import { A2 } from "./exams/a2.js";
 import { B1 } from "./exams/b1.js";
 import { B2 } from "./exams/b2.js";
 import { C1 } from "./exams/c1.js";
+import { A2_2 } from "./exams/a2-2.js";
+import { B1_2 } from "./exams/b1-2.js";
+import { B2_2 } from "./exams/b2-2.js";
+import { C1_2 } from "./exams/c1-2.js";
 
-export const EXAMS = [A2, B1, B2, C1];
+// Varios modelos por nivel; el modelo 1 es el original.
+export const EXAMS = [A2, A2_2, B1, B1_2, B2, B2_2, C1, C1_2];
+for (const ex of EXAMS) {
+  ex.set ||= 1;
+  if (!/Modelo/.test(ex.title)) ex.title += " · Modelo " + ex.set;
+}
+export const EXAM_LEVELS = [...new Set(EXAMS.map((e) => e.level))];
+export const examsOf = (level) => EXAMS.filter((e) => e.level === level);
 
 // Letras de las partes «relacionar»: las de los textos (A, B, C…).
 for (const ex of EXAMS)

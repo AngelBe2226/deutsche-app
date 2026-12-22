@@ -1,5 +1,5 @@
 // Simulacro B1 · modelo 2 (contenido original).
-import { mc, rf, pick, gap } from "./kit.js";
+import { mc, pick, gap } from "./kit.js";
 
 export const B1_2 = {
   level: "B1",
@@ -87,7 +87,7 @@ export const B1_2 = {
           gap("b1m2-2", ["aber", "denn", "trotzdem"], "Contraste entre dos oraciones principales: <i>aber</i>, sin cambiar el orden."),
           gap("b1m2-3", ["wenn", "dass", "ob"], "Fórmula de cortesía: <i>Ich wäre Ihnen dankbar, wenn …</i>"),
           gap("b1m2-4", ["ab", "seit", "um"], "A partir de una hora: <i>ab 17 Uhr</i>."),
-          gap("b1m2-5", ["nehmen", "machen", "geben"], "Expresión: <i>sich (einen Tag) freinehmen</i> = cogerse un día libre."),
+          gap("b1m2-5", ["nehmen", "stellen", "lassen"], "Expresión: <i>sich (einen Tag) freinehmen</i> = cogerse un día libre."),
           gap("b1m2-6", ["wann", "wenn", "als"], "Pregunta indirecta por el momento: <i>wann</i>."),
         ],
       },

@@ -108,7 +108,7 @@ export default function ExtraPanel({ id, index, dueCount }) {
       );
     case "exams":
       return shell(
-        "Un simulacro completo por nivel (A2, B1, B2 y C1) con los módulos de los certificados oficiales: <b>Lesen</b>, <b>Hören</b>, <b>Sprachbausteine</b>, <b>Schreiben</b> y <b>Sprechen</b>. Aquí no hay pistas: respondes todo, pulsas <b>Corregir</b> y ves la nota, las soluciones explicadas y el audio.",
+        "Dos simulacros completos por nivel (A2, B1, B2 y C1) con los módulos de los certificados oficiales: <b>Lesen</b>, <b>Hören</b>, <b>Sprachbausteine</b>, <b>Schreiben</b> y <b>Sprechen</b>. Aquí no hay pistas: respondes todo, pulsas <b>Corregir</b> y ves la nota, las soluciones explicadas y el audio.",
         <ExamsPanel />
       );
     case "literature":

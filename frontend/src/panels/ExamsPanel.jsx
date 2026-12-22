@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { EXAMS, KIND_LABEL, clozeFilled, isAuto, itemSpeech, partItems } from "../data/exams";
+import { EXAMS, EXAM_LEVELS, examsOf, KIND_LABEL, clozeFilled, isAuto, itemSpeech, partItems } from "../data/exams";
 import { speakSequence, stop, useTTS } from "../tts";
 import { useProgress } from "../progress";
 import RichText from "../components/RichText";
@@ -46,11 +46,18 @@ export default function ExamsPanel() {
   useEffect(() => {
     pendingPart = null;
   }, []);
-  const [level, setLevel] = useState(
-    () => (pending && EXAMS.find((e) => e.parts.some((p) => p.id === pending))?.level) || localStorage.getItem("exam:lvl") || "B1"
-  );
+  const pendingExam = pending && EXAMS.find((e) => e.parts.some((p) => p.id === pending));
+  const [level, setLevel] = useState(() => pendingExam?.level || localStorage.getItem("exam:lvl") || "B1");
+  const [sets, setSets] = useState(() => {
+    const o = {};
+    for (const l of EXAM_LEVELS) o[l] = Number(localStorage.getItem("exam:set:" + l)) || 1;
+    if (pendingExam) o[pendingExam.level] = pendingExam.set;
+    return o;
+  });
   const [partId, setPartId] = useState(pending);
-  const exam = EXAMS.find((e) => e.level === level) || EXAMS[0];
+  const models = examsOf(level);
+  const exam = models.find((e) => e.set === sets[level]) || models[0] || EXAMS[0];
+  const chooseSet = (n) => (setSets((o) => ({ ...o, [level]: n })), store("exam:set:" + level, String(n)));
   const result = (p) => parse(getVal("exam:" + p.id));
 
   useEffect(() => () => stop(), []);
@@ -77,18 +84,37 @@ export default function ExamsPanel() {
   return (
     <div className="xp-body">
       <div className="pill-tabs" role="tablist" aria-label="Nivel">
-        {EXAMS.map((e) => (
+        {EXAM_LEVELS.map((l) => (
           <button
-            key={e.level}
+            key={l}
             role="tab"
-            aria-selected={e.level === level}
-            className={"pill" + (e.level === level ? " active" : "")}
-            onClick={() => (setLevel(e.level), store("exam:lvl", e.level))}
+            aria-selected={l === level}
+            className={"pill" + (l === level ? " active" : "")}
+            onClick={() => (setLevel(l), store("exam:lvl", l))}
           >
-            {e.level}
+            {l}
           </button>
         ))}
       </div>
+      {models.length > 1 && (
+        <div className="pill-tabs pill-tabs--sm exam-sets" role="tablist" aria-label="Modelo de examen">
+          {models.map((m) => {
+            const done = m.parts.filter((p) => getVal("exam:" + p.id) != null).length;
+            return (
+              <button
+                key={m.set}
+                role="tab"
+                aria-selected={m === exam}
+                className={"pill" + (m === exam ? " active" : "")}
+                onClick={() => chooseSet(m.set)}
+              >
+                Modelo {m.set}
+                {done > 0 && <span className="exam-set-done">{done === m.parts.length ? "✓" : `${done}/${m.parts.length}`}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="exam-summary">
         <div>

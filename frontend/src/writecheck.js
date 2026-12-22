@@ -303,7 +303,7 @@ function sentences(tokens) {
     if (/^[.!?…]$/.test(tk.t)) {
       const prev = tokens[i - 1];
       const next = tokens[i + 1];
-      if (tk.t === "." && prev && (prev.type === "num" || (prev.type === "w" && (ABBR.has(prev.low) || prev.t.length === 1)))) continue;
+      if (tk.t === "." && prev && ((prev.type === "num" && prev.t.length <= 3) || (prev.type === "w" && (ABBR.has(prev.low) || prev.t.length === 1)))) continue;
       if (next && /^[.!?…]$/.test(next.t)) continue;
       if (next && next.type === "w" && !next.cap && tk.t === "." && prev?.type === "w" && prev.t.length <= 3) continue;
       push();
@@ -335,7 +335,7 @@ const noun = (tk) => (tk && tk.type === "w" && tk.cap ? NOUNS.get(tk.low) : null
 function nounAfter(ws, i) {
   let j = i + 1;
   const adjs = [];
-  while (j < ws.length && adjs.length < 2 && isAdjLike(ws[j])) adjs.push(ws[j++]);
+  while (j < ws.length && adjs.length < 2 && isAdjLike(ws[j]) && !/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|diese|dieser|diesen|diesem|jede|jeder|jeden|jedem|alle|meine|deine|seine|ihre|unsere|eure)$/.test(ws[j].low)) adjs.push(ws[j++]);
   const n = noun(ws[j]);
   return n ? { n, tk: ws[j], adjs, j } : null;
 }
@@ -440,7 +440,7 @@ export function checkText(text) {
       add(prev.s, w.e, "error", "Estilo", "Palabra repetida", `«${w.t}» aparece dos veces seguidas.`, { s: prev.e, e: w.e, text: "" });
     }
     // Sustantivo en minúscula
-    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke|weg|teil|statt|heim|preis|halt|kosten|reisen|treffen|wissen|ende|paar|junge|jungen|alter|unternehmen|vertrauen|regeln|rücken)$/.test(w.low)) {
+    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke|weg|teil|statt|heim|preis|halt|kosten|reisen|treffen|wissen|ende|paar|junge|jungen|alter|enden|unternehmen|vertrauen|regeln|rücken)$/.test(w.low)) {
       const n = NOUNS.get(w.low);
       const form = n.isPlural ? n.plural : n.sing;
       add(w.s, w.e, "error", "Mayúsculas", "Sustantivo con minúscula", `En alemán todos los sustantivos van con mayúscula: ${form}.`, fixWord(w, form));
@@ -818,7 +818,7 @@ export function checkText(text) {
     // zu Hause / nach Hause
     if (w.low === "zu" && n1.low === "hause") {
       const cl = clauseOf(allWords, i, text);
-      if (cl.some((x) => MOTION.has(x.low)) && !cl.some((x) => /^(an|angekommen|ankommen)$/.test(x.low))) add(w.s, n1.e, "error", "Expresiones", "nach Hause (dirección)", "Con movimiento hacia casa es «nach Hause»; «zu Hause» es estar en casa.", fixWord(w, keepCase(w.t, "nach")));
+      if (cl.some((x) => MOTION.has(x.low)) && !cl.some((x) => REST.has(x.low) || /^(an|angekommen|ankommen)$/.test(x.low))) add(w.s, n1.e, "error", "Expresiones", "nach Hause (dirección)", "Con movimiento hacia casa es «nach Hause»; «zu Hause» es estar en casa.", fixWord(w, keepCase(w.t, "nach")));
     }
     if (w.low === "nach" && n1.low === "hause") {
       const cl = clauseOf(allWords, i, text);

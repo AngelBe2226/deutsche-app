@@ -87,7 +87,7 @@ export const B2_2 = {
           gap("b2m2-1", ["für", "über", "von"], "<i>eine Ausschreibung für</i> + acusativo (anuncio para un puesto)."),
           gap("b2m2-2", ["anwenden", "verwenden", "benutzen"], "Colocación: <i>Kenntnisse anwenden</i> = aplicar conocimientos."),
           gap("b2m2-3", ["für die", "bei der", "in die"], "<i>für eine Zeitung schreiben</i> → relativo: <i>für die ich … schreibe</i>."),
-          gap("b2m2-4", ["zu", "um", "—"], "<i>lernen, … zu arbeiten</i>: infinitivo con <i>zu</i>."),
+          gap("b2m2-4", ["zu", "um", "für"], "<i>lernen, … zu arbeiten</i>: infinitivo con <i>zu</i>."),
           gap("b2m2-5", ["Während", "Wegen", "Trotz"], "Simultaneidad + genitivo: <i>während meines Studiums</i>."),
           gap("b2m2-6", ["würde", "werde", "wäre"], "Cortesía: <i>würde ich mich sehr freuen</i>."),
         ],
@@ -99,7 +99,7 @@ export const B2_2 = {
       cloze: {
         paras: [
           "Ehrenamtliches Engagement ist in Deutschland weit verbreitet: Fast vierzig Prozent der Bevölkerung setzen {{1}} in ihrer Freizeit für andere ein. Besonders beliebt sind Sport- und Kulturvereine, {{2}} auch soziale Projekte gewinnen an Bedeutung.",
-          "Viele Vereine klagen allerdings darüber, {{3}} es immer schwieriger wird, Menschen für feste Ämter zu gewinnen. Junge Leute engagieren sich {{4}} lieber in zeitlich begrenzten Projekten. Experten raten {{5}}, Aufgaben flexibler zu gestalten. Nur dann, so ihre Einschätzung, {{6}} sich auch in Zukunft genug Freiwillige finden.",
+          "Viele Vereine klagen allerdings darüber, {{3}} es immer schwieriger wird, Menschen für feste Ämter zu gewinnen. Junge Leute engagieren sich {{4}} in zeitlich begrenzten Projekten. Experten raten {{5}}, Aufgaben flexibler zu gestalten. Nur dann, so ihre Einschätzung, {{6}} sich auch in Zukunft genug Freiwillige finden.",
         ],
         gaps: [
           open("sich", "<i>sich für jemanden einsetzen</i>: verbo reflexivo."),

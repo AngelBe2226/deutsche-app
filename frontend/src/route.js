@@ -140,9 +140,7 @@ export function reviewedToday(progress) {
 }
 
 function examPartFor(level, progress) {
-  const exam = EXAMS.find((e) => e.level === level);
-  if (!exam) return null;
-  const part = exam.parts.find((p) => !progress["exam:" + p.id]) || null;
+  const part = EXAMS.filter((e) => e.level === level).flatMap((e) => e.parts).find((p) => !progress["exam:" + p.id]) || null;
   return part ? { id: part.id, title: part.title, level } : null;
 }
 
