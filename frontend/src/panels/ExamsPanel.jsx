@@ -5,6 +5,7 @@ import { useProgress } from "../progress";
 import RichText from "../components/RichText";
 import SpeakButton from "../components/SpeakButton";
 import Recorder from "../components/Recorder";
+import WriteCheck from "../components/WriteCheck";
 
 // Simulacros de examen A2–C1. A diferencia de los quizzes del temario, aquí
 // no se ve nada hasta pulsar «Corregir», como en un examen. Cada parte guarda
@@ -529,6 +530,12 @@ function Task({ part, onDone }) {
         </div>
       ) : (
         <div className="exam-after">
+          {part.kind === "schreiben" && text.trim() && (
+            <>
+              <h3 className="mono-label">Revisión automática de tu texto</h3>
+              <WriteCheck text={text} onApply={write} />
+            </>
+          )}
           <h3 className="mono-label">Autoevaluación</h3>
           <ul className="exam-check">
             {t.check.map((c, i) => (

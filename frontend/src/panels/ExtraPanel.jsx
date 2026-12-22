@@ -16,6 +16,7 @@ import PlacementPanel from "./PlacementPanel";
 import TriviaPanel from "./TriviaPanel";
 import RoutePanel from "./RoutePanel";
 import ConversationPanel from "./ConversationPanel";
+import CorrectorPanel from "./CorrectorPanel";
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -54,6 +55,11 @@ export default function ExtraPanel({ id, index, dueCount }) {
     </Shell>
   );
   switch (id) {
+    case "corrector":
+      return shell(
+        "Escribe o pega un texto en alemán y la app te marca los <b>errores típicos de hispanohablantes</b>: mayúsculas, orden de palabras, casos, comas, registro y calcos del español. Cada aviso explica la regla y, cuando el arreglo es seguro, puedes aplicarlo con un clic. Funciona sin conexión y sin IA.",
+        <CorrectorPanel />
+      );
     case "conversation":
       return shell(
         "Habla con personajes en situaciones reales, del café a una entrevista de trabajo. El personaje te habla en voz alta; tú <b>respondes hablando</b> (o escribiendo) y la app comprueba que dices lo que pide cada turno. Si falta algo, te lo dice y te ayuda.",

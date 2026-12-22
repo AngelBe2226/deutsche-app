@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import RichText from "./RichText";
 import { useProgress } from "../progress";
 import { IconPen, IconCheck, IconEye, IconLightbulb } from "./Icons";
+import WriteCheck from "./WriteCheck";
 
 // Tarea de escritura (Schreiben). Esquema (campo `writing`):
 //   {
@@ -82,6 +83,14 @@ export default function Writing({ w }) {
         <span className="wr-words">{words} palabras</span>
         <span className="wr-saved">{note}</span>
       </div>
+
+      <WriteCheck
+        text={text}
+        onApply={(t) => {
+          setText(t);
+          setNote("");
+        }}
+      />
 
       {checklist.length > 0 && (
         <div className="wr-checklist">

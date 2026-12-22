@@ -3,6 +3,7 @@ import RichText from "./RichText";
 import { useProgress } from "../progress";
 import HighlightButton from "./HighlightButton";
 import { IconPen } from "./Icons";
+import WriteCheck from "./WriteCheck";
 
 // "Write your own sentence" box. Saves the textarea contents under its id.
 export default function ProduceBox({ produce }) {
@@ -46,6 +47,15 @@ export default function ProduceBox({ produce }) {
         </button>
         <span className="saved-note">{note}</span>
       </div>
+      <WriteCheck
+        compact
+        label="Revisar"
+        text={text}
+        onApply={(t) => {
+          setText(t);
+          setNote("");
+        }}
+      />
     </div>
   );
 }

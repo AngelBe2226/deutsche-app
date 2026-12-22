@@ -18,7 +18,7 @@ import {
   IconRotate,
   IconSearch,
   IconStar,
-  IconTarget, IconGauge, IconRoute, IconSparkle, IconChat,
+  IconTarget, IconGauge, IconRoute, IconSparkle, IconChat, IconSpell,
   IconWave,
 } from "./Icons";
 
@@ -36,6 +36,7 @@ const PANEL_ICONS = {
   gauge: IconGauge,
   sparkle: IconSparkle,
   chat: IconChat,
+  spell: IconSpell,
   route: IconRoute,
 };
 

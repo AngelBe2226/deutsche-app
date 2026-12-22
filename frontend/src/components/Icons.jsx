@@ -93,6 +93,12 @@ export const IconChat = (p) => (
     <path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3" />
   </Svg>
 );
+export const IconSpell = (p) => (
+  <Svg {...p}>
+    <path d="M4 17l4-11 4 11M5.5 13h5" />
+    <path d="M14 15l3 3 5-6" />
+  </Svg>
+);
 export const IconGauge = (p) => (
   <Svg {...p}>
     <path d="M4.5 17a8 8 0 1 1 15 0" />

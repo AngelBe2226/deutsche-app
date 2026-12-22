@@ -38,6 +38,7 @@ export const EXTRA_PANELS = [
   { id: "pronunciation", group: "sound", label: "Pronunciación a fondo", icon: "mic" },
   { id: "reading", group: "readwrite", label: "Lectura graduada", icon: "book" },
   { id: "writing", group: "readwrite", label: "Taller de escritura", icon: "pen" },
+  { id: "corrector", group: "readwrite", label: "Corrector de textos", icon: "spell" },
   { id: "literature", group: "readwrite", label: "Literatura en alemán", icon: "feather" },
   { id: "conversation", group: "pro", label: "Conversación guiada", icon: "chat" },
   { id: "culture", group: "pro", label: "Pragmática y cultura", icon: "globe" },

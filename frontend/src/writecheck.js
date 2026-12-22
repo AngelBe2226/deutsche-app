@@ -7,11 +7,11 @@
 //   checkText(text) → { issues: [{ s, e, kind, cat, title, msg, fix? }], stats }
 //   kind: "error" (casi seguro) | "tip" (consejo)
 //   fix: { s, e, text } — reemplazo exacto en el texto.
-import { A1 } from "./data/vocab/a1";
-import { A2 } from "./data/vocab/a2";
-import { B1 } from "./data/vocab/b1";
-import { B2 } from "./data/vocab/b2";
-import { C1 } from "./data/vocab/c1";
+import { A1 } from "./data/vocab/a1.js";
+import { A2 } from "./data/vocab/a2.js";
+import { B1 } from "./data/vocab/b1.js";
+import { B2 } from "./data/vocab/b2.js";
+import { C1 } from "./data/vocab/c1.js";
 
 // ---------- Diccionario ----------
 
@@ -161,6 +161,7 @@ for (const [v, forms] of Object.entries(TABLE)) {
   forms.forEach((f, p) => addForm(f, v, p));
   if (!v.includes("(")) INF.add(v);
 }
+const verbish = (x) => !x.cap && (FORMS.has(x.low) || INF.has(x.low) || PARTS.has(x.low));
 const isFinite = (w) => FORMS.has(w) && !INF.has(w);
 const isFiniteFor = (w, pron) => {
   const list = FORMS.get(w);
@@ -224,14 +225,14 @@ const SUBJ_SAFE = new Set(["ich", "du", "er", "wir", "man"]);
 const FRONT_ADV = new Set(
   ("heute morgen gestern dann danach jetzt später leider deshalb deswegen darum trotzdem außerdem zuerst abends morgens nachmittags " +
     "manchmal oft normalerweise natürlich hoffentlich vielleicht dort hier bald zum schließlich endlich übermorgen vorgestern " +
-    "nächste nächstes nächsten letzte letztes letzten jeden jede jedes diese dieses diesen sonntags montags samstags früher").split(" ")
+    "nächste nächstes nächsten letzte letztes letzten jeden jede jedes diese dieses diesen sonntags montags samstags früher einerseits andererseits zuerst anschließend dennoch stattdessen also").split(" ")
 );
 const FRONT_PREP = new Set(["am", "im", "um", "nach", "vor", "seit", "in", "ab", "an", "bei", "mit"]);
 const SUBORD = new Set(["weil", "dass", "ob", "wenn", "obwohl", "als", "nachdem", "bevor", "falls", "damit", "sodass", "während", "seitdem", "bis"]);
 const SUBORD_FRONT = new Set(["wenn", "weil", "als", "obwohl", "nachdem", "bevor", "falls", "da", "dass", "ob", "während", "seitdem", "sobald"]);
 const COMMA_CONJ = new Set(["dass", "weil", "obwohl", "ob", "nachdem", "bevor", "wenn", "falls", "sodass", "obgleich"]);
-const NO_COMMA_PREV = new Set(["und", "oder", "aber", "sondern", "so", "ohne", "als", "außer", "nur", "anstatt", "statt", "auch", "selbst", "gerade", "eben", "wie", "sogar", "allem", "erst", "besonders", "insbesondere", "je", "nämlich", "doch", "bzw", "beziehungsweise", "dann"]);
-const FUNC_CAP = new Set(["ich", "und", "oder", "aber", "nicht", "auch", "sehr", "mit", "für", "ist", "bin", "habe", "hast", "hat", "sind", "war", "wir", "er", "dass", "weil", "wenn", "gern", "gerne", "heute", "gestern", "immer", "oft", "nie", "auf", "zu", "von", "bei", "aus", "mein", "meine", "ein", "eine", "einen", "kein", "keine", "noch", "schon", "viel", "viele", "mir", "mich", "wie", "was", "möchte", "kann", "muss"]);
+const NO_COMMA_PREV = new Set(["und", "oder", "aber", "sondern", "so", "ohne", "als", "außer", "nur", "anstatt", "statt", "auch", "selbst", "gerade", "eben", "wie", "sogar", "allem", "erst", "besonders", "insbesondere", "je", "nämlich", "doch", "bzw", "beziehungsweise", "dann", "meistens", "vielleicht", "wahrscheinlich", "hauptsächlich", "teilweise", "oft", "vermutlich", "einfach"]);
+const FUNC_CAP = new Set(["seit", "nach", "um", "am", "im", "ins", "vom", "zum", "zur", "über", "unter", "ohne", "gegen", "ich", "und", "oder", "aber", "nicht", "auch", "sehr", "mit", "für", "ist", "bin", "habe", "hast", "hat", "sind", "war", "wir", "er", "dass", "weil", "wenn", "gern", "gerne", "heute", "gestern", "immer", "oft", "nie", "auf", "zu", "von", "bei", "aus", "mein", "meine", "ein", "eine", "einen", "kein", "keine", "noch", "schon", "viel", "viele", "mir", "mich", "wie", "was", "möchte", "kann", "muss"]);
 const DAYS = new Set(["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonnabend", "sonntag", "januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember", "wochenende"]);
 const LANGS = new Set(["deutsch", "spanisch", "englisch", "französisch", "italienisch", "portugiesisch", "russisch", "chinesisch", "arabisch", "türkisch", "japanisch", "katalanisch", "polnisch"]);
 const LANG_PREV = new Set(["spreche", "sprichst", "spricht", "sprechen", "sprecht", "lerne", "lernst", "lernt", "lernen", "kann", "kannst", "verstehe", "verstehst", "versteht", "unterrichte", "studiere", "auf", "kein", "mein", "dein", "sein", "ihr", "gut", "fließend", "etwas", "bisschen", "wenig"]);
@@ -256,7 +257,7 @@ const DAT_PREP = new Set(["mit", "von", "bei", "zu", "aus", "nach", "seit"]);
 const ACC_PREP = new Set(["für", "ohne", "gegen", "durch"]);
 const WEAK_M = new Set(["student", "kollege", "junge", "mensch", "name", "herr", "kunde", "nachbar", "polizist", "tourist", "präsident", "patient", "praktikant", "journalist", "elefant", "löwe", "affe", "neffe", "experte", "franzose", "russe", "pole", "grieche", "türke", "kandidat", "soldat", "architekt", "fotograf", "biologe", "psychologe"]);
 const COMPARATIVES = new Set("größer kleiner besser mehr weniger schneller langsamer älter jünger teurer billiger günstiger schöner länger kürzer lieber höher wärmer kälter einfacher schwieriger leichter schwerer interessanter wichtiger ruhiger lauter später näher stärker ärmer reicher öfter netter moderner gesünder schlechter dicker dünner breiter enger".split(" "));
-const MEHR_ADJ = { groß: "größer", klein: "kleiner", gut: "besser", schön: "schöner", interessant: "interessanter", teuer: "teurer", billig: "billiger", schnell: "schneller", alt: "älter", jung: "jünger", wichtig: "wichtiger", einfach: "einfacher", schwierig: "schwieriger", leicht: "leichter", schwer: "schwerer", lang: "länger", kurz: "kürzer", nett: "netter", intelligent: "intelligenter", modern: "moderner", warm: "wärmer", kalt: "kälter", hoch: "höher", ruhig: "ruhiger", laut: "lauter", praktisch: "praktischer", bequem: "bequemer", gesund: "gesünder", günstig: "günstiger", schlecht: "schlechter", spät: "später", früh: "früher" };
+const MEHR_ADJ = { groß: "größer", klein: "kleiner", gut: "besser", schön: "schöner", interessant: "interessanter", teuer: "teurer", billig: "billiger", schnell: "schneller", alt: "älter", jung: "jünger", wichtig: "wichtiger", einfach: "einfacher", schwierig: "schwieriger", leicht: "leichter", schwer: "schwerer", lang: "länger", kurz: "kürzer", nett: "netter", intelligent: "intelligenter", modern: "moderner", warm: "wärmer", kalt: "kälter", hoch: "höher", ruhig: "ruhiger", laut: "lauter", praktisch: "praktischer", bequem: "bequemer", gesund: "gesünder", günstig: "günstiger", langsam: "langsamer", teuer: "teurer", wenig: "weniger", stark: "stärker", flexibel: "flexibler", effizient: "effizienter", produktiv: "produktiver", sicher: "sicherer", gefährlich: "gefährlicher", schwach: "schwächer", sauber: "sauberer", schmutzig: "schmutziger", bekannt: "bekannter", beliebt: "beliebter", schlecht: "schlechter", spät: "später", früh: "früher" };
 const HAVE_NOUNS = new Set(["hunger", "durst", "angst", "lust", "zeit", "glück", "fieber", "kopfschmerzen", "schmerzen", "bauchschmerzen", "recht", "pech", "spaß"]);
 const BE_ADJ = new Set(["müde", "krank", "hungrig", "durstig", "glücklich", "traurig", "nervös", "fertig", "zufrieden"]);
 const COLD = new Set(["kalt", "warm", "heiß"]);
@@ -291,8 +292,7 @@ function sentences(tokens) {
     const tk = tokens[i];
     if (tk.type === "nl") {
       const prev = cur.filter((x) => x.type !== "nl").at(-1);
-      const nextNl = tokens[i + 1]?.type === "nl";
-      if (prev && prev.t === "," && !nextNl) {
+      if (prev && prev.t === ",") {
         cur.push(tk);
         continue;
       }
@@ -389,7 +389,8 @@ export function checkText(text) {
     if ((m = /^(Sehr geehrter)(\s+)(Frau)\b/.exec(tt))) add(off, off + m[1].length, "error", "Registro", "Saludo: geehrte Frau", "Con «Frau» es «Sehr geehrte Frau…», sin -r.", { s: off, e: off + m[1].length, text: "Sehr geehrte" });
     if ((m = /^(Liebe)(\s+)(Herr)\b/.exec(tt))) add(off, off + 5, "error", "Registro", "Saludo: Lieber Herr", "Para un hombre: «Lieber Herr…» / «Lieber Jonas».", { s: off, e: off + 5, text: "Lieber" });
     if ((m = /^(Lieber)(\s+)(Frau)\b/.exec(tt))) add(off, off + 6, "error", "Registro", "Saludo: Liebe Frau", "Para una mujer: «Liebe Frau…» / «Liebe Anna».", { s: off, e: off + 6, text: "Liebe" });
-    const isGreeting = /^(Sehr geehrte[rn]?|Liebe[r]?|Hallo|Hi|Guten Tag|Grüezi|Servus|Moin)\b/.test(tt) && tt.split(/\s+/).length <= 7 && !/[.?]/.test(tt);
+    const nonEmptyBefore = lines.slice(0, li).filter((x) => x.t.trim()).length;
+    const isGreeting = nonEmptyBefore <= 2 && /^(Sehr geehrte[rn]?|Liebe[r]?|Hallo|Hi|Guten Tag|Grüezi|Servus|Moin)\b/.test(tt) && !/(grüße|gruß)/i.test(tt) && tt.split(/\s+/).length <= 7 && !/[.?]/.test(tt);
     const nextLine = lines.slice(li + 1).find((x) => x.t.trim());
     if (isGreeting && nextLine && !/[,!]$/.test(tt)) {
       const end = off + tt.length;
@@ -439,10 +440,12 @@ export function checkText(text) {
       add(prev.s, w.e, "error", "Estilo", "Palabra repetida", `«${w.t}» aparece dos veces seguidas.`, { s: prev.e, e: w.e, text: "" });
     }
     // Sustantivo en minúscula
-    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke)$/.test(w.low)) {
+    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke|weg|teil|statt|heim|preis|halt|kosten|reisen|treffen|wissen|ende)$/.test(w.low)) {
       const n = NOUNS.get(w.low);
       const form = n.isPlural ? n.plural : n.sing;
       add(w.s, w.e, "error", "Mayúsculas", "Sustantivo con minúscula", `En alemán todos los sustantivos van con mayúscula: ${form}.`, fixWord(w, form));
+    } else if (!w.cap && PLACES.has(w.low)) {
+      add(w.s, w.e, "error", "Mayúsculas", "Nombre propio con minúscula", `Los nombres de ciudades y países van con mayúscula: ${cap(w.t)}.`, fixWord(w, cap(w.t)));
     } else if (!w.cap && DAYS.has(w.low)) {
       add(w.s, w.e, "error", "Mayúsculas", "Día o mes con minúscula", `Al revés que en español, los días y los meses son sustantivos y van con mayúscula: ${cap(w.t)}.`, fixWord(w, cap(w.t)));
     } else if (!w.cap && LANGS.has(w.low) && prev && LANG_PREV.has(prev.low)) {
@@ -471,7 +474,7 @@ export function checkText(text) {
       add(w.s, w.e, "error", "Mayúsculas", afterGreeting ? "Tras el saludo, minúscula" : "Mayúscula innecesaria", afterGreeting ? "Después de la coma del saludo la carta sigue en minúscula (salvo sustantivos y Sie)." : `«${w.t}» no es sustantivo: va en minúscula en medio de la frase.`, fixWord(w, w.low));
     }
     // Frase muy larga
-    if (ws.length > 32) add(first.s, ws.at(-1).e, "tip", "Estilo", "Frase muy larga", `Esta frase tiene ${ws.length} palabras. Divídela en dos para que se lea mejor.`);
+    if (ws.length > 38) add(first.s, ws.at(-1).e, "tip", "Estilo", "Frase muy larga", `Esta frase tiene ${ws.length} palabras. Divídela en dos para que se lea mejor.`);
     // Comienzos repetidos con «Ich»
     if (first.low === "ich") {
       ichStarts++;
@@ -520,14 +523,26 @@ export function checkText(text) {
         const p = lows[i + 1], v = lows[i + 2];
         if (SUBJ.has(p) && isFinite(v) && i + 3 < c.length) {
           const rest = c.slice(i + 3);
-          const last = rest.at(-1).low;
-          if (FORMS.has(last) || PARTS.has(last) || INF.has(last)) {
+          if (verbish(rest.at(-1))) {
             if (!(HABEN_F.has(v) || SEIN_F.has(v) || MODALS.has(v))) continue;
           }
           if (rest.some((x) => x.low === "und" || x.low === "oder")) continue;
           const vt = c[i + 2];
           add(vt.s, rest.at(-1).e, "error", "Orden de palabras", `Verbo al final tras «${c[i].t}»`, `En una subordinada con «${c[i].t}» el verbo conjugado va al final: «${c[i].t} ${c[i + 1].t} ${rest.map((x) => x.t).join(" ")} ${vt.t}».`, { s: vt.s, e: rest.at(-1).e, text: `${rest.map((x) => text.slice(x.s, x.e)).join(" ")} ${vt.t}` });
           break;
+        }
+      }
+      // Pregunta indirecta: «Ich möchte wissen, wie viel kostet die Miete»
+      if (ci > 0 && /^(wie|wo|wann|was|warum|wer|welche|welcher|welches|woher|wohin|wieso)$/.test(lows[0]) && /^(wissen|weiß|weißt|sagen|mitteilen|fragen|frage|fragt|erklären|zeigen|verstehe|verstehen|erzählen|schreiben)$/.test(cls[ci - 1].at(-1).low)) {
+        let k = 1;
+        while (k < c.length && /^(viel|viele|lange|oft|spät|alt|weit|teuer|groß)$/.test(lows[k])) k++;
+        const vi = c.findIndex((x, j) => j >= k && isFinite(x.low) && !x.cap);
+        if (vi >= 0 && vi < c.length - 1 && vi <= k + 1) {
+          const rest = c.slice(vi + 1);
+          if (!rest.some((x) => verbish(x) || x.low === "und")) {
+            const vt = c[vi];
+            add(vt.s, rest.at(-1).e, "error", "Orden de palabras", "Verbo al final en la pregunta indirecta", `Después de «${cls[ci - 1].at(-1).t}, ${c[0].t}…» la pregunta es indirecta y el verbo va al final: «${c.slice(0, vi).map((x) => x.t).join(" ")} ${rest.map((x) => x.t).join(" ")} ${vt.t}».`, { s: vt.s, e: rest.at(-1).e, text: `${rest.map((x) => text.slice(x.s, x.e)).join(" ")} ${vt.t}` });
+          }
         }
       }
       // Concordancia sujeto-verbo (sujeto al principio de la cláusula)
@@ -538,9 +553,6 @@ export function checkText(text) {
         if (!FORMS.has(v.low) || v.cap) continue;
         if (pron === "ihr" && (v.low === "ist" || v.low === "war")) continue;
         if (pron === "es" && (v.low === "sind" || v.low === "waren")) continue;
-        if (pron === "sie" && c[i].t === "Sie" && i === 0) {
-          /* Sie inicial: ella / ellos / usted */
-        }
         if (isFiniteFor(v.low, pron)) continue;
         if (INF.has(v.low) && pron !== "ich" && pron !== "du" && pron !== "er" && pron !== "es" && pron !== "man") continue;
         const ok = correctForm(v.low, pron);
@@ -564,7 +576,7 @@ export function checkText(text) {
         const j = c.findIndex((x, k) => k > i && PARTS.has(x.low) && !ADJ_PART.has(x.low));
         if (j < 0 || j === c.length - 1) continue;
         const rest = c.slice(j + 1);
-        if (rest.some((x) => FORMS.has(x.low) || INF.has(x.low) || x.low === "worden" || x.low === "und" || x.low === "oder" || x.low === "als" || x.low === "wie")) continue;
+        if (rest.some((x) => verbish(x) || x.low === "worden" || x.low === "und" || x.low === "oder" || x.low === "als" || x.low === "wie")) continue;
         if (rest.length > 4) continue;
         const pt = c[j];
         add(pt.s, rest.at(-1).e, "error", "Orden de palabras", "El participio va al final", `En el Perfekt el participio cierra la frase: «… ${rest.map((x) => x.t).join(" ")} ${pt.t}».`, { s: pt.s, e: rest.at(-1).e, text: `${rest.map((x) => text.slice(x.s, x.e)).join(" ")} ${pt.t}` });
@@ -596,7 +608,7 @@ export function checkText(text) {
         const j = c.findIndex((x, k) => k > i && INF.has(x.low) && !x.cap);
         if (j < 0 || j === c.length - 1) break;
         const rest = c.slice(j + 1);
-        if (rest.some((x) => FORMS.has(x.low) || INF.has(x.low) || PARTS.has(x.low) || /^(und|oder|aber|sowie|als|wie)$/.test(x.low))) break;
+        if (rest.some((x) => verbish(x) || /^(und|oder|aber|sowie|als|wie)$/.test(x.low))) break;
         if (rest.length > 4) break;
         const it = c[j];
         add(it.s, rest.at(-1).e, "error", "Orden de palabras", "El infinitivo va al final", `Con un verbo modal (${c[i].t}) el infinitivo cierra la frase: «… ${rest.map((x) => x.t).join(" ")} ${it.t}».`, { s: it.s, e: rest.at(-1).e, text: `${rest.map((x) => text.slice(x.s, x.e)).join(" ")} ${it.t}` });
@@ -623,7 +635,7 @@ export function checkText(text) {
         const wi = lows.findIndex((x) => /^(würde|würdest|würden|würdet)$/.test(x));
         if (wi >= 0) {
           const last = lows.at(-1);
-          const map = { haben: "hätte", sein: "wäre", können: "könnte", müssen: "müsste", wissen: "wüsste", dürfen: "dürfte", wollen: "wollte", sollen: "sollte" };
+          const map = { haben: "hätte", sein: "wäre", können: "könnte", müssen: "müsste", dürfen: "dürfte" };
           if (map[last] && c.length - 1 > wi) add(c[wi].s, c.at(-1).e, "tip", "Estilo", `Mejor «${map[last]}»`, `Con ${last} se prefiere el Konjunktiv II directo: «${map[last]}» en lugar de «würde … ${last}».`);
         }
       }
@@ -645,10 +657,6 @@ export function checkText(text) {
     if (/^(aber|denn|sondern)$/.test(n1.low) && w.type === "w" && !/^(und|oder|nicht|nur)$/.test(w.low) && (n1.low === "sondern" || (n2 && SUBJ.has(n2.low) && allWords[i + 3] && isFinite(allWords[i + 3].low)))) {
       add(n1.s, n1.e, "error", "Puntuación", `Coma antes de «${n1.t}»`, `Entre dos frases, «${n1.t}» va precedido de coma.`, { s: w.e, e: n1.s, text: ", " });
     }
-    // das → dass tras verbos de opinión
-    if (n1.low === "das" && /,\s*$/.test(text.slice(w.e, n1.s)) === false && /^\s*,\s*$/.test(gap1) === false) {
-      /* nada */
-    }
     // Preposición + caso
     if (DAT_PREP.has(w.low) && !(w.low === "nach" && prev && /^(meinung|ansicht|auffassung)$/i.test(prev.t)) && !(w.low === "zu" && prev?.low === "um")) {
       const pr = { mich: "mir", dich: "dir", ihn: "ihm" }[n1.low];
@@ -657,8 +665,9 @@ export function checkText(text) {
         const na = nounAfter(allWords, i + 1);
         const art = n1.low;
         let fix = null, why = null;
+        const datArt = na ? (na.n.g === "f" ? "der" : na.n.g === "pl" ? "den" : "dem") : null;
         if (art === "das") fix = "dem";
-        else if (art === "die" && na) fix = na.n.g === "f" ? "der" : na.n.g === "pl" ? "den" : null;
+        else if (art === "die" && na) fix = datArt;
         else if (art === "den" && na && !na.n.isPlural && (na.n.g === "m" || na.n.g === "n") && !na.n.same && !WEAK_M.has(na.tk.low)) fix = "dem";
         else if (art === "der" && na && !na.n.isPlural && (na.n.g === "m" || na.n.g === "n") && !na.n.same) fix = "dem";
         else if (/^(ein|eine|einen)$/.test(art) && n2 && !/^(paar|bisschen|wenig|par)$/.test(n2.low)) {
@@ -724,9 +733,8 @@ export function checkText(text) {
     // Acusativo tras verbo transitivo: Ich habe ein Bruder → einen
     if (TRANS.has(w.low) && n1 && /^(ein|kein|mein|dein|sein|unser|euer|ihr|der)$/.test(n1.low)) {
       const subjBefore = prev && SUBJ.has(prev.low) && sameClause(prev, w);
-      const subjAfter = false;
       const esGibt = (w.low === "gibt" && prev?.low === "es");
-      if (subjBefore || subjAfter || esGibt) {
+      if (subjBefore || esGibt) {
         const na = nounAfter(allWords, i + 1);
         if (na && na.n.g === "m" && !na.n.isPlural && sameClause(w, na.tk) && !(n1.low === "ihr" && !subjBefore)) {
           const fixA = n1.low === "der" ? "den" : n1.low === "unser" ? "unseren" : n1.low === "euer" ? "euren" : n1.low + "en";
@@ -744,6 +752,11 @@ export function checkText(text) {
         add(n2.s, na.tk.e, "error", "Casos y artículos", "Acusativo masculino", `Tras «es gibt» va acusativo: «${fixA} ${na.tk.t}».`, fixWord(n2, fixA));
       }
     }
+    // nicht ein → kein
+    if (w.low === "nicht" && /^(ein|eine|einen|einem|einer)$/.test(n1.low) && n2 && noun(n2)) {
+      const k = "k" + n1.low;
+      add(w.s, n1.e, "error", "Expresiones", "kein en vez de nicht ein", `«nicht ein…» se dice «${k}»: «${k} ${n2.t}».`, { s: w.s, e: n1.e, text: keepCase(w.t, k) });
+    }
     // nicht + sustantivo sin artículo → kein
     if (n1.low === "nicht" && (HABEN_F.has(w.low) || (w.low === "gibt" && prev?.low === "es") || w.low === "brauche" || w.low === "braucht")) {
       const nn = noun(n2);
@@ -759,7 +772,8 @@ export function checkText(text) {
       if (endsHere) {
         const subj = prev && SUBJ.has(prev.low) ? prev.low : "ich";
         const to = TABLE.sein[PERSON[subj] ?? 0] || HABEN_TO_SEIN[w.low];
-        add(w.s, (after?.low === "alt" ? after : n2).e, "error", "Expresiones", "La edad va con sein", `En alemán no «se tienen» años: «${prev && SUBJ.has(prev.low) ? prev.t + " " : ""}${HABEN_TO_SEIN[w.low] || to} ${n1.t} Jahre alt».`, fixWord(w, keepCase(w.t, HABEN_TO_SEIN[w.low] || to)));
+        const sv = keepCase(w.t, HABEN_TO_SEIN[w.low] || to);
+        add(w.s, (after?.low === "alt" ? after : n2).e, "error", "Expresiones", "La edad va con sein", `En alemán no «se tienen» años: «${prev && SUBJ.has(prev.low) ? prev.t + " " : ""}${sv} ${n1.t} Jahre alt».`, after?.low === "alt" ? fixWord(w, sv) : { s: w.s, e: n2.e, text: `${sv} ${n1.t} Jahre alt` });
       }
     }
     if (w.low === "alt" && n1.low && /^(hast|haben|habt|hat)$/.test(n1.low) && prev?.low === "wie") {
@@ -813,7 +827,8 @@ export function checkText(text) {
     // in / nach + ciudad o país
     if ((w.low === "in" || w.low === "nach") && PLACES.has(n1.low)) {
       const cl = clauseOf(allWords, i, text);
-      const moving = cl.some((x) => MOTION.has(x.low) || MOTION_INF.has(x.low)) && !cl.some((x) => /^(an|angekommen|ankommen|bin|bist|ist|sind|war|waren)$/.test(x.low) && !MOTION_INF.has(x.low));
+      const lastW = cl.at(-1).low;
+      const moving = cl.some((x) => (MOTION.has(x.low) || MOTION_INF.has(x.low)) && !/^(komm|gekommen)/.test(x.low)) && !cl.some((x) => /^(an|angekommen|ankommen|bin|bist|ist|sind|war|waren)$/.test(x.low)) && !/^(an|voran|vorbei|mit|zurück|weg|los|auf|aus|ein|um|zurecht|vor)$/.test(lastW);
       const resting = cl.some((x) => REST.has(x.low)) && !cl.some((x) => MOTION_INF.has(x.low) || MOTION.has(x.low));
       if (w.low === "in" && moving && !cl.some((x) => SEIN_F.has(x.low))) add(w.s, n1.e, "error", "Expresiones", `nach ${n1.t}`, `Para ir a una ciudad o país sin artículo se usa «nach»: «nach ${n1.t}».`, fixWord(w, keepCase(w.t, "nach")));
       if (w.low === "nach" && resting) add(w.s, n1.e, "error", "Expresiones", `in ${n1.t}`, `Para estar o vivir en un lugar se usa «in»: «in ${n1.t}».`, fixWord(w, keepCase(w.t, "in")));
@@ -830,7 +845,7 @@ export function checkText(text) {
   // Final sin punto
   {
     const lastTk = tokens.filter((x) => x.type !== "nl").at(-1);
-    const hasClosing = /(grüße|grüßen|gruß|bis bald|tschüss|ciao)\s*\n/i.test(text);
+    const hasClosing = /(grüße|grüßen|gruß|bis bald|tschüss|ciao)[\s,]/i.test(text);
     if (lastTk && lastTk.type === "w" && allWords.length >= 6 && !hasClosing && sents.length >= 1) {
       add(lastTk.s, lastTk.e, "tip", "Puntuación", "Falta el punto final", "Cierra la última frase con un punto.", { s: lastTk.e, e: lastTk.e, text: "." });
     }
