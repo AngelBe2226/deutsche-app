@@ -1,0 +1,156 @@
+// Simulacro A2 · modelo 2 (contenido original).
+import { mc, rf, pick, gap } from "./kit.js";
+
+export const A2_2 = {
+  level: "A2",
+  set: 2,
+  title: "Simulacro A2 · Modelo 2",
+  intro: "Una mudanza, carteles de un barrio, mensajes de voz y avisos, una nota a la vecina, un correo formal sencillo y una conversación para organizar una excursión.",
+  parts: [
+    {
+      id: "a2m2-lesen-1", kind: "lesen", label: "Lesen · Teil 1", title: "Un correo de una amiga", min: 10,
+      instr: "Lee el correo. ¿Es correcto (<i>richtig</i>) o falso (<i>falsch</i>)?",
+      text: {
+        title: "Hallo Sara!",
+        paras: [
+          "Endlich habe ich Zeit, dir zu schreiben! Seit zwei Wochen wohne ich jetzt in Freiburg. Die Wohnung ist kleiner als meine alte in Köln, aber sie hat einen Balkon, und von dort sehe ich die Berge.",
+          "Meine neue Arbeit gefällt mir gut. Ich arbeite in einer Buchhandlung im Zentrum. Meine Kolleginnen sind sehr nett, nur der Chef spricht leider sehr schnell. Morgens fahre ich mit dem Fahrrad, das dauert nur zehn Minuten.",
+          "Am Wochenende war ich schon zweimal im Schwarzwald wandern. Beim ersten Mal hat es den ganzen Tag geregnet, aber letzten Sonntag war das Wetter wunderbar.",
+          "Im Mai habe ich eine Woche Urlaub. Hast du Lust, mich zu besuchen? Du kannst bei mir schlafen, ich habe ein Gästebett. Schreib mir bald!",
+          "Liebe Grüße, Hanna",
+        ],
+      },
+      items: [
+        rf("Hanna wohnt seit zwei Wochen in Freiburg.", true, "«Seit zwei Wochen wohne ich jetzt in Freiburg»."),
+        rf("Ihre neue Wohnung ist größer als die alte.", false, "Es <i>kleiner</i>, aunque tiene balcón."),
+        rf("Hanna arbeitet in einem Buchladen.", true, "<i>Buchhandlung</i> = librería."),
+        rf("Sie fährt mit dem Bus zur Arbeit.", false, "Va en bicicleta: diez minutos."),
+        rf("Beim ersten Ausflug in den Schwarzwald war das Wetter schlecht.", true, "La primera vez llovió todo el día."),
+        rf("Sara kann im Mai bei Hanna übernachten.", true, "Tiene una cama para invitados."),
+      ],
+    },
+    {
+      id: "a2m2-lesen-2", kind: "lesen", label: "Lesen · Teil 2", title: "Carteles del barrio", min: 10,
+      instr: "¿Qué cartel (A–F) encaja con cada persona (1–5)? <b>Un cartel sobra.</b>",
+      texts: [
+        { label: "A", title: "Nachhilfe in Mathe", paras: ["Studentin hilft Schülern der Klassen 5 bis 10. 15 Euro pro Stunde, auch online. Telefon: 0761 448812."] },
+        { label: "B", title: "Kinderfahrrad zu verkaufen", paras: ["Für Kinder von 6 bis 8 Jahren, rot, fast neu. Preis: 40 Euro. Bitte bei Familie Hoffmann klingeln, 2. Stock."] },
+        { label: "C", title: "Yoga im Park", paras: ["Jeden Sonntag um 9 Uhr im Stadtgarten. Bringen Sie eine Decke mit! Bei Regen findet der Kurs nicht statt. Kostenlos."] },
+        { label: "D", title: "Wir suchen Hilfe im Garten", paras: ["Älteres Ehepaar sucht jemanden, der einmal pro Woche den Rasen mäht. 12 Euro pro Stunde."] },
+        { label: "E", title: "Spanisch-Stammtisch", paras: ["Sie sprechen schon ein bisschen Spanisch und möchten üben? Wir treffen uns jeden zweiten Freitag im Café Luna."] },
+        { label: "F", title: "Katze gefunden!", paras: ["Grau-weiße Katze seit Montag in der Bergstraße. Sie hat ein blaues Halsband. Bitte melden Sie sich bei Herrn Yilmaz."] },
+      ],
+      items: [
+        pick("Tom ist Student und möchte neben dem Studium etwas Geld verdienen.", "D", "Una pareja mayor paga por cortar el césped."),
+        pick("Frau Klein vermisst seit Montag ihr Haustier.", "F", "Han encontrado un gato en la Bergstraße."),
+        pick("Lukas ist in der 7. Klasse und hat Probleme in Mathematik.", "A", "Clases particulares de matemáticas para los cursos 5 a 10."),
+        pick("Maria möchte etwas für ihren Körper tun, aber nichts bezahlen.", "C", "Yoga gratis los domingos."),
+        pick("Jonas war im Urlaub in Spanien und will die Sprache nicht vergessen.", "E", "Una tertulia para practicar español."),
+      ],
+    },
+    {
+      id: "a2m2-hoeren", kind: "hoeren", label: "Hören", title: "Mensajes, avisos y una conversación", min: 15, plays: 2,
+      instr: "Escucha cada texto <b>dos veces</b> y elige la respuesta correcta.",
+      clips: [
+        { title: "Mensaje de la peluquería", lines: [{ de: "Guten Tag, Herr Becker, hier ist der Friseursalon Schnitt. Sie haben morgen um zehn Uhr einen Termin. Leider ist unsere Kollegin krank. Können Sie vielleicht um vierzehn Uhr kommen? Bitte rufen Sie uns kurz an." }],
+          items: [mc("Wann soll Herr Becker jetzt kommen?", ["um 14 Uhr", "um 10 Uhr", "übermorgen"], "La peluquería propone las dos de la tarde.")] },
+        { title: "Aviso en el supermercado", lines: [{ de: "Liebe Kundinnen und Kunden, unser Markt schließt heute schon um achtzehn Uhr. Morgen sind wir wie immer von acht bis zwanzig Uhr für Sie da." }],
+          items: [mc("Wann schließt der Supermarkt heute?", ["um 18 Uhr", "um 20 Uhr", "um 8 Uhr"], "«Unser Markt schließt heute schon um achtzehn Uhr»: hoy cierra antes.")] },
+        { title: "En el andén", lines: [{ de: "Information zu Gleis fünf: Der Intercity nach Frankfurt fährt heute nicht von Gleis fünf, sondern von Gleis acht ab. Ich wiederhole: Gleis acht." }],
+          items: [mc("Von welchem Gleis fährt der Zug nach Frankfurt?", ["Gleis 8", "Gleis 5", "Gleis 3"], "Cambia del andén 5 al 8.")] },
+        { title: "Dos amigos", lines: [
+            { s: "Paul", de: "Hallo Eva! Gehen wir am Samstag zusammen ins Schwimmbad?" },
+            { s: "Eva", de: "Am Samstag muss ich leider arbeiten. Aber am Sonntag habe ich Zeit." },
+            { s: "Paul", de: "Sonntag ist gut. Treffen wir uns um elf vor dem Eingang?" },
+            { s: "Eva", de: "Okay, bis Sonntag!" },
+          ],
+          items: [mc("Wann gehen Paul und Eva schwimmen?", ["am Sonntag um elf", "am Samstag um elf", "am Sonntag um eins"], "El sábado Eva trabaja; quedan el domingo a las once.")] },
+        { title: "Anuncio en la radio", lines: [{ de: "Am Wochenende feiert die Stadt Bamberg ihr großes Sommerfest. Es gibt Musik, Essen aus vielen Ländern und ein Programm für Kinder. Der Eintritt ist frei. Wegen des Festes ist die Brückenstraße am Samstag und Sonntag gesperrt." }],
+          items: [mc("Was muss man für das Fest bezahlen?", ["nichts", "fünf Euro", "nur das Kinderprogramm"], "«Der Eintritt ist frei»: la entrada es gratis.")] },
+      ],
+    },
+    {
+      id: "a2m2-sprach", kind: "sprach", label: "Sprachbausteine", title: "Una nota a la vecina", min: 8,
+      instr: "Elige la palabra correcta para cada hueco de la nota.",
+      cloze: {
+        paras: [
+          "Liebe Frau Schulz,",
+          "ich fahre morgen für eine Woche {{1}} meinen Eltern nach Hamburg. Könnten Sie bitte meine Blumen {{2}}? Ich lege Ihnen den Schlüssel in den Briefkasten. Die großen Pflanzen im Wohnzimmer brauchen {{3}} Tag Wasser, die kleinen nur zweimal pro Woche.",
+          "Wenn Sie Fragen haben, können Sie {{4}} anrufen: 0176 2245580. Ich komme am Sonntag zurück und bringe Ihnen etwas Leckeres {{5}} Hamburg mit. Vielen Dank, das ist sehr nett {{6}} Ihnen!",
+          "Herzliche Grüße, Mira Okafor",
+        ],
+        gaps: [
+          gap("a2m2-1", ["zu", "nach", "bei"], "Hacia una persona: <i>zu meinen Eltern</i>; <i>nach</i> va con ciudades (<i>nach Hamburg</i>)."),
+          gap("a2m2-2", ["gießen", "gießt", "gegossen"], "Tras un modal (<i>könnten</i>), infinitivo al final."),
+          gap("a2m2-3", ["jeden", "jede", "jedes"], "<i>der Tag</i>, acusativo de tiempo: <i>jeden Tag</i>."),
+          gap("a2m2-4", ["mich", "mir", "ich"], "<i>anrufen</i> + acusativo: <i>mich anrufen</i>."),
+          gap("a2m2-5", ["aus", "von", "nach"], "Procedencia de un lugar: <i>aus Hamburg</i>."),
+          gap("a2m2-6", ["von", "mit", "zu"], "Fórmula fija: <i>Das ist nett von Ihnen</i>."),
+        ],
+      },
+    },
+    {
+      id: "a2m2-schreiben", kind: "schreiben", label: "Schreiben", title: "Un correo a la escuela de idiomas", min: 20,
+      instr: "Escribe unas <b>40 palabras</b>. Trata los tres puntos. Es un correo formal: usa <i>Sie</i>.",
+      task: {
+        situation: "Quieres apuntarte a un curso de alemán por las tardes en la academia de idiomas «Sprachschule Lingua».",
+        prompt: "Sie möchten einen Deutschkurs am Abend besuchen. Schreiben Sie eine E-Mail an die Sprachschule Lingua.",
+        points: ["Sagen Sie, welchen Kurs Sie suchen.", "Fragen Sie nach dem Preis.", "Fragen Sie, wann der Kurs beginnt."],
+        words: 40,
+        model: [
+          "Sehr geehrte Damen und Herren,",
+          "ich möchte einen Deutschkurs auf Niveau A2 besuchen. Ich arbeite tagsüber, deshalb suche ich einen Kurs am Abend.",
+          "Wie viel kostet der Kurs? Und wann beginnt der nächste Kurs?",
+          "Vielen Dank für Ihre Antwort.",
+          "Mit freundlichen Grüßen, Diego Martín",
+        ],
+        phrases: [
+          ["Sehr geehrte Damen und Herren,", "Estimados señores:"],
+          ["Ich möchte einen Kurs besuchen.", "Quiero hacer un curso."],
+          ["Wie viel kostet …?", "¿Cuánto cuesta …?"],
+          ["Wann beginnt der nächste Kurs?", "¿Cuándo empieza el próximo curso?"],
+          ["Mit freundlichen Grüßen", "Atentamente"],
+        ],
+        check: [
+          "He tratado los tres puntos.",
+          "Empiezo con <i>Sehr geehrte Damen und Herren</i> y termino con <i>Mit freundlichen Grüßen</i>.",
+          "Uso <i>Sie</i> en todo el correo.",
+          "Las preguntas empiezan por <i>wie viel, wann</i> y el verbo va detrás.",
+          "Tiene unas 40 palabras.",
+        ],
+      },
+    },
+    {
+      id: "a2m2-sprechen", kind: "sprechen", label: "Sprechen", title: "Organizar una excursión", min: 6,
+      instr: "Prepárate un minuto y habla unos dos minutos. Si practicas solo, haz tú los dos papeles o grábate.",
+      task: {
+        situation: "Queréis hacer una excursión con el grupo del curso el próximo fin de semana.",
+        prompt: "Sie möchten mit Ihrem Deutschkurs am Wochenende einen Ausflug machen. Planen Sie zusammen.",
+        points: ["Wohin fahren wir?", "Wie fahren wir dorthin?", "Was nehmen wir mit?", "Wann treffen wir uns?"],
+        prep: 60, speak: 120,
+        model: [
+          "Wohin wollen wir fahren? Was meinst du?",
+          "Wie wäre es mit dem See? Da kann man spazieren gehen und picknicken.",
+          "Gute Idee! Fahren wir mit dem Zug oder mit dem Bus?",
+          "Mit dem Zug, das ist schneller. Die Fahrt dauert nur eine halbe Stunde.",
+          "Und was nehmen wir mit? Ich kann einen Kuchen backen.",
+          "Super! Ich bringe Getränke mit. Treffen wir uns um zehn am Bahnhof?",
+          "Ja, einverstanden. Ich schreibe allen eine Nachricht.",
+        ],
+        phrases: [
+          ["Wohin wollen wir fahren?", "¿Adónde queremos ir?"],
+          ["Wie wäre es mit …?", "¿Qué tal …?"],
+          ["Ich kann … mitbringen.", "Puedo llevar …"],
+          ["Treffen wir uns um … am …?", "¿Quedamos a las … en …?"],
+          ["Einverstanden.", "De acuerdo."],
+        ],
+        check: [
+          "He hablado de los cuatro puntos.",
+          "He propuesto algo y he reaccionado a las propuestas.",
+          "Uso <i>wir</i> y el verbo en segunda posición (<i>Wir fahren …</i>, <i>Morgen fahren wir …</i>).",
+          "He hablado unos dos minutos.",
+        ],
+      },
+    },
+  ],
+};
