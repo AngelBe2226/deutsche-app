@@ -440,7 +440,7 @@ export function checkText(text) {
       add(prev.s, w.e, "error", "Estilo", "Palabra repetida", `«${w.t}» aparece dos veces seguidas.`, { s: prev.e, e: w.e, text: "" });
     }
     // Sustantivo en minúscula
-    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke|weg|teil|statt|heim|preis|halt|kosten|reisen|treffen|wissen|ende)$/.test(w.low)) {
+    if (!w.cap && NOUNS.has(w.low) && !NON_NOUN.has(w.low) && !FORMS.has(w.low) && !INF.has(w.low) && !FUNC_CAP.has(w.low) && !MEHR_ADJ[w.low] && !COMPARATIVES.has(w.low) && !/^(morgen|abend|mittag|recht|leben|essen|spaß|angst|schuld|bitte|danke|weg|teil|statt|heim|preis|halt|kosten|reisen|treffen|wissen|ende|paar|junge|jungen|alter|unternehmen|vertrauen|regeln|rücken)$/.test(w.low)) {
       const n = NOUNS.get(w.low);
       const form = n.isPlural ? n.plural : n.sing;
       add(w.s, w.e, "error", "Mayúsculas", "Sustantivo con minúscula", `En alemán todos los sustantivos van con mayúscula: ${form}.`, fixWord(w, form));
@@ -605,7 +605,7 @@ export function checkText(text) {
       // Modal + infinitivo al final: Ich kann sprechen Deutsch
       for (let i = 0; i < Math.min(c.length, 4); i++) {
         if (!MODALS.has(lows[i])) continue;
-        const j = c.findIndex((x, k) => k > i && INF.has(x.low) && !x.cap);
+        const j = c.findIndex((x, k) => k > i && INF.has(x.low) && !x.cap && !(x.low === "sein" && c[k + 1]?.cap));
         if (j < 0 || j === c.length - 1) break;
         const rest = c.slice(j + 1);
         if (rest.some((x) => verbish(x) || /^(und|oder|aber|sowie|als|wie)$/.test(x.low))) break;
