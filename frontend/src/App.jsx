@@ -8,6 +8,7 @@ import { openSection } from "./components/SectionPager";
 import { startScrollMap } from "./scrollmap";
 import { BackToTop, TopbarMeter } from "./components/ScrollCues";
 import CommandPalette from "./components/CommandPalette";
+import MiniPlayer from "./components/MiniPlayer";
 import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
 import { toggleSpeed, useTTS } from "./tts";
@@ -348,6 +349,7 @@ export default function App() {
           )}
         </div>
         <BackToTop />
+        <MiniPlayer />
       </main>
 
       <WordTip />

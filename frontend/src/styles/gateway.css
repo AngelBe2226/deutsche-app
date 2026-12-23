@@ -6559,3 +6559,171 @@ button.bento-card:focus-visible,
   color: inherit;
   opacity: 0.75;
 }
+
+/* ================================================================
+   Mini reproductor (audio sonando)
+   ================================================================ */
+.mini-player {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: min(560px, calc(100vw - 2rem));
+  padding: 0.6rem 0.6rem 0.6rem 0.95rem;
+  border: var(--edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 4px 4px 0 var(--ink), 0 18px 40px -18px rgba(27, 23, 18, 0.45);
+  transform: translateX(-50%);
+  animation: mp-in 0.48s var(--ease-spring) both;
+}
+.mini-player.is-leaving {
+  animation: mp-out 0.3s var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes mp-in {
+  from { opacity: 0; transform: translate(-50%, 140%) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes mp-out {
+  to { opacity: 0; transform: translate(-50%, 120%) scale(0.95); }
+}
+.mp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 22px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.mp-bars i {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--red);
+  transform-origin: bottom;
+  animation: mp-eq 0.9s ease-in-out infinite;
+}
+.mp-bars i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.75s; }
+.mp-bars i:nth-child(3) { animation-delay: -0.55s; animation-duration: 1.05s; }
+.mp-bars i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.85s; }
+.mp-bars.is-paused i { animation-play-state: paused; opacity: 0.45; }
+@keyframes mp-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.mp-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.3rem;
+}
+.mp-text {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+.mp-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+.mp-speed {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.mp-bar {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+.mp-bar::before { /* zona de toque más alta que la barra */
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.mp-bar > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--red);
+  transform-origin: left;
+}
+.mp-bar:focus-visible { box-shadow: var(--ring); }
+.mp-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+.mp-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.18s, transform 0.26s var(--ease-spring);
+}
+.mp-btn:active { transform: scale(0.88); }
+.mp-play {
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--surface);
+}
+.mp-close { color: var(--ink-faint); }
+@media (hover: hover) {
+  .mp-btn:hover { background: var(--surface-3); }
+  .mp-play:hover { background: var(--red); color: #fff; }
+  .mp-close:hover { color: var(--ink); }
+  .mp-speed:hover { border-color: var(--ink); color: var(--ink); }
+}
+/* El botón «volver arriba» sube para no quedar debajo del reproductor. */
+body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
+  transform: translateY(calc(-1 * (64px + 0.75rem)));
+}
+@media (max-width: 640px) {
+  .mini-player {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    gap: 0.55rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+  }
+  .mp-meta .mp-count { display: none; }
+  .mp-btn { width: 34px; height: 34px; }
+  .mp-play { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-player, .mini-player.is-leaving { animation-duration: 0.01s; }
+  .mp-bars i { animation: none; transform: scaleY(0.6); }
+}

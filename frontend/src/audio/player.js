@@ -63,7 +63,14 @@ export function audioEnabled() {
   return Boolean(AUDIO_BASE);
 }
 
+let raf = 0;
+function stopTicker() {
+  cancelAnimationFrame(raf);
+  raf = 0;
+}
+
 export function stopClip() {
+  stopTicker();
   const a = audioEl();
   if (a) {
     a.onended = null;
@@ -72,10 +79,28 @@ export function stopClip() {
   }
 }
 
+// Pausa / reanuda / salta dentro del MP3 que suena (mini reproductor).
+export function pauseClip() {
+  const a = audioEl();
+  if (a && a.onended) a.pause();
+}
+export function resumeClip() {
+  const a = audioEl();
+  if (a && a.onended && a.paused) {
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+}
+export function seekClip(frac) {
+  const a = audioEl();
+  if (a && a.onended && a.duration) a.currentTime = Math.max(0, Math.min(0.999, frac)) * a.duration;
+}
+
 // Reproduce el MP3 de un texto. Resuelve true al terminar, false si no hay
 // audio (para usar la voz del sistema). `isCurrent()` permite abortar si el
-// usuario pulsó otra cosa mientras se descargaba.
-export async function playClip(text, { rate = 1, isCurrent = () => true } = {}) {
+// usuario pulsó otra cosa mientras se descargaba. `onProgress(0–1)` informa
+// del avance (karaoke, barra del reproductor).
+export async function playClip(text, { rate = 1, isCurrent = () => true, onProgress } = {}) {
   if (!AUDIO_BASE) return false;
   const t = normText(text);
   if (!t) return false;
@@ -95,9 +120,22 @@ export async function playClip(text, { rate = 1, isCurrent = () => true } = {}) 
   a.playbackRate = rate;
   a.preservesPitch = true;
   return new Promise((resolve) => {
-    a.onended = () => resolve(true);
-    a.onerror = () => resolve(false);
+    const done = (ok) => {
+      stopTicker();
+      if (ok && onProgress) onProgress(1);
+      resolve(ok);
+    };
+    a.onended = () => done(true);
+    a.onerror = () => done(false);
+    if (onProgress) {
+      stopTicker();
+      const tick = () => {
+        if (a.duration) onProgress(Math.min(1, a.currentTime / a.duration));
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
     const p = a.play();
-    if (p && p.catch) p.catch(() => resolve(false));
+    if (p && p.catch) p.catch(() => done(false));
   });
 }

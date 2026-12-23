@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { audioEnabled, playClip, stopClip, unlockAudio } from "./audio/player";
+import { audioEnabled, pauseClip, playClip, resumeClip, seekClip, stopClip, unlockAudio } from "./audio/player";
 import { speakable } from "./audio/texts.js";
 
 // Motor de voz (TTS) sobre la Web Speech API del navegador, con voz alemana.
@@ -14,6 +14,9 @@ const supported = hasSynth || audioEnabled();
 let state = {
   playing: null, // id del botón que está sonando
   cursor: null, // en una secuencia, índice de la frase que suena
+  total: 0, // frases de la secuencia
+  text: "", // frase que suena (para el mini reproductor)
+  paused: false,
   speed: readSpeed(),
   hasVoice: false,
 };
@@ -77,14 +80,59 @@ export { plainText, germanCells, isGerman, quizSentence } from "./audio/texts.js
 
 // ---- Reproducción: voz real (MP3 de Piper en R2) y, si falta, la del sistema ----
 let runId = 0;
-let echoTimer = null;
+let seq = null; // { id, list, opts } de lo que suena
+
+// Avance dentro de la frase actual (0–1): store aparte, porque cambia en cada
+// fotograma y no queremos repintar todos los botones «escuchar».
+let frac = 0;
+let mp3 = false; // la frase actual suena como MP3 (se puede saltar dentro)
+const progListeners = new Set();
+const setFrac = (f) => {
+  frac = f;
+  progListeners.forEach((l) => l());
+};
+
+// Pausa: la secuencia espera aquí entre frases y durante las pausas del eco.
+let gate = null;
+const waitIfPaused = () => (state.paused ? new Promise((r) => (gate = r)) : null);
+async function sleep(ms, isCurrent) {
+  let left = ms;
+  while (left > 0 && isCurrent()) {
+    if (state.paused) await waitIfPaused();
+    const step = Math.min(100, left);
+    await new Promise((r) => setTimeout(r, step));
+    left -= step;
+  }
+}
 
 function speakSystem(text, alt, isCurrent) {
   return new Promise((resolve) => {
     if (!hasSynth || !isCurrent()) return resolve();
     const u = utterance(text, alt);
-    u.onend = () => resolve();
-    u.onerror = () => resolve();
+    // Sin MP3 no hay tiempo exacto: el avance sale de los límites de palabra
+    // (onboundary) y, si el navegador no los da, de una estimación.
+    const est = Math.max(900, text.length * 62) / RATES[state.speed];
+    const t0 = Date.now();
+    let paused = 0;
+    let pausedAt = 0;
+    const iv = setInterval(() => {
+      if (state.paused) {
+        if (!pausedAt) pausedAt = Date.now();
+        return;
+      }
+      if (pausedAt) (paused += Date.now() - pausedAt), (pausedAt = 0);
+      if (isCurrent()) setFrac(Math.max(frac, Math.min(0.97, (Date.now() - t0 - paused) / est)));
+    }, 60);
+    u.onboundary = (e) => {
+      if (isCurrent() && e.charIndex != null) setFrac(Math.max(frac, e.charIndex / text.length));
+    };
+    const end = () => {
+      clearInterval(iv);
+      if (isCurrent()) setFrac(1);
+      resolve();
+    };
+    u.onend = end;
+    u.onerror = end;
     window.speechSynthesis.speak(u);
   });
 }
@@ -94,8 +142,13 @@ function speakSystem(text, alt, isCurrent) {
 async function sayOne(raw, alt, isCurrent) {
   const text = speakable(raw);
   if (!text) return;
-  const ok = await playClip(text, { rate: state.speed === "slow" ? 0.8 : 1, isCurrent });
-  if (!ok && isCurrent()) await speakSystem(text, alt, isCurrent);
+  setFrac(0);
+  mp3 = true;
+  const ok = await playClip(text, { rate: state.speed === "slow" ? 0.8 : 1, isCurrent, onProgress: (f) => isCurrent() && setFrac(f) });
+  if (!ok && isCurrent()) {
+    mp3 = false;
+    await speakSystem(text, alt, isCurrent);
+  }
 }
 
 export function speak(id, text) {
@@ -105,7 +158,7 @@ export function speak(id, text) {
 // Lee varias frases seguidas (p. ej. un diálogo). `alt: true` usa la segunda
 // voz del sistema cuando no hay MP3. `state.cursor` indica qué elemento está
 // sonando, para resaltarlo. Pulsar el mismo botón mientras suena lo detiene.
-export function speakSequence(id, items, { pauseFactor = 0, echoLast = false } = {}) {
+export function speakSequence(id, items, opts = {}) {
   if (!supported || !items?.length) return;
   if (state.playing === id) {
     stop();
@@ -115,25 +168,41 @@ export function speakSequence(id, items, { pauseFactor = 0, echoLast = false } =
   stop();
   const list = items.filter((it) => it.text);
   if (!list.length) return;
+  seq = { id, list, opts };
+  runFrom(0);
+}
+
+function runFrom(start) {
+  const { id, list, opts } = seq;
+  const { pauseFactor = 0, echoLast = false } = opts;
   const my = ++runId;
   const isCurrent = () => my === runId;
-  set({ playing: id, cursor: 0 });
+  set({ playing: id, cursor: start, total: list.length, text: plain(list[start].text), paused: false });
   (async () => {
-    for (let i = 0; i < list.length; i++) {
+    for (let i = start; i < list.length; i++) {
       if (!isCurrent()) return;
-      set({ cursor: i, phase: "listen" });
+      if (state.paused) await waitIfPaused();
+      if (!isCurrent()) return;
+      set({ cursor: i, phase: "listen", text: plain(list[i].text) });
       const t0 = Date.now();
       await sayOne(list[i].text, list[i].alt, isCurrent);
       // Modo eco: hueco proporcional a la frase para repetirla en voz alta
       // (también tras la última si `echoLast`: shadowing).
       if (pauseFactor && isCurrent() && (echoLast || i < list.length - 1)) {
         set({ phase: "repeat" });
-        const pause = Math.max(1500, (Date.now() - t0) * pauseFactor);
-        await new Promise((r) => (echoTimer = setTimeout(r, pause)));
+        await sleep(Math.max(1500, (Date.now() - t0) * pauseFactor), isCurrent);
       }
     }
-    if (isCurrent()) set({ playing: null, cursor: null, phase: null });
+    if (isCurrent()) finish();
   })();
+}
+
+const plain = (t) => speakable(t) || "";
+
+function finish() {
+  seq = null;
+  setFrac(0);
+  set({ playing: null, cursor: null, phase: null, total: 0, text: "", paused: false });
 }
 
 // Modo eco (método de grabación con pausas): dice cada frase y deja un hueco
@@ -146,12 +215,63 @@ export function speakEcho(id, texts, pauseFactor = 1.3) {
   );
 }
 
+function cutAudio() {
+  stopClip();
+  if (hasSynth) {
+    window.speechSynthesis.resume(); // Safari: si estaba en pausa, la siguiente frase no sonaría
+    window.speechSynthesis.cancel();
+  }
+}
+
 export function stop() {
   runId++;
-  clearTimeout(echoTimer);
-  stopClip();
-  if (hasSynth) window.speechSynthesis.cancel();
-  set({ playing: null, cursor: null, phase: null });
+  cutAudio();
+  const g = gate;
+  gate = null;
+  if (g) g();
+  finish();
+}
+
+// ---- Mando del mini reproductor ----
+export function pause() {
+  if (!state.playing || state.paused) return;
+  set({ paused: true });
+  pauseClip();
+  if (hasSynth) window.speechSynthesis.pause();
+}
+export function resume() {
+  if (!state.paused) return;
+  set({ paused: false });
+  resumeClip();
+  if (hasSynth) window.speechSynthesis.resume();
+  const g = gate;
+  gate = null;
+  if (g) g();
+}
+export const togglePause = () => (state.paused ? resume() : pause());
+
+// Salta a la frase anterior / siguiente de la secuencia. Hacia atrás, si la
+// frase ya va avanzada, vuelve a su principio (como en cualquier reproductor).
+export function skip(delta) {
+  if (!seq || state.cursor == null) return;
+  let to = state.cursor + delta;
+  if (delta < 0 && frac > 0.25) to = state.cursor;
+  if (to >= seq.list.length) return stop();
+  to = Math.max(0, to);
+  const g = gate;
+  gate = null;
+  runId++; // corta el bucle actual
+  cutAudio();
+  if (g) g();
+  runFrom(to);
+}
+
+// Mover la barra: dentro del MP3 se salta al punto; con la voz del sistema no
+// se puede, así que se reinicia la frase.
+export function seek(f) {
+  if (!state.playing) return;
+  if (mp3) seekClip(f);
+  else if (f < 0.1) skip(0);
 }
 
 export function toggleSpeed() {
@@ -170,4 +290,12 @@ const subscribe = (l) => {
 };
 export function useTTS() {
   return { ...useSyncExternalStore(subscribe, () => state), supported };
+}
+const subscribeProg = (l) => {
+  progListeners.add(l);
+  return () => progListeners.delete(l);
+};
+// Avance de la frase actual (0–1), para barras y karaoke.
+export function useTTSProgress() {
+  return useSyncExternalStore(subscribeProg, () => frac);
 }
