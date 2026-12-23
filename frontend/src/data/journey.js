@@ -113,6 +113,11 @@ export function openStage(id) {
 }
 export function takeOpenStage() {
   const id = pendingOpen;
-  pendingOpen = null;
+  // Se borra al terminar el render (React puede llamar dos veces al
+  // inicializador en desarrollo).
+  if (id)
+    setTimeout(() => {
+      if (pendingOpen === id) pendingOpen = null;
+    }, 0);
   return id;
 }
