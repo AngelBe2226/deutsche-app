@@ -98,6 +98,53 @@ export default function Sidebar({
 
   const toggle = (block) => setExpanded((prev) => (prev === block ? null : block));
 
+  // Apartados plegables: se recuerda cuáles están cerrados; el del contenido
+  // abierto se despliega solo.
+  const groupOf = (id) => {
+    if (id === "review") return "practice";
+    if (id === "verbs") return "annex";
+    if (id === "temario") return "grammar";
+    const panel = EXTRA_PANELS.find((p) => p.id === id);
+    if (panel) return panel.group;
+    const g = MENU_GROUPS.find((g) => g.blocks?.includes(id));
+    if (g) return g.id;
+    return /^\d+$/.test(id || "") ? "grammar" : null;
+  };
+  const [closed, setClosed] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("nav:closed") || "null");
+      if (Array.isArray(saved)) return new Set(saved);
+    } catch {
+      /* sin almacenamiento */
+    }
+    // Primera vez: abiertos Práctica y el apartado de lo que se está viendo.
+    return new Set(MENU_GROUPS.map((g) => g.id).filter((id) => id !== "practice" && id !== groupOf(current)));
+  });
+  const saveClosed = (set) => {
+    setClosed(set);
+    try {
+      localStorage.setItem("nav:closed", JSON.stringify([...set]));
+    } catch {
+      /* sin almacenamiento */
+    }
+  };
+  const toggleGroup = (id) => {
+    const next = new Set(closed);
+    next.has(id) ? next.delete(id) : next.add(id);
+    saveClosed(next);
+  };
+  useEffect(() => {
+    const g = groupOf(current);
+    if (g && closed.has(g)) {
+      const next = new Set(closed);
+      next.delete(g);
+      saveClosed(next);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current]);
+  const allClosed = MENU_GROUPS.every((g) => closed.has(g.id));
+  const foldAll = () => saveClosed(allClosed ? new Set() : new Set(MENU_GROUPS.map((g) => g.id).filter((id) => id !== groupOf(current))));
+
   // Progreso global (todos los bloques con quizzes).
   let correct = 0,
     total = 0;
@@ -197,58 +244,68 @@ export default function Sidebar({
         </div>
       </div>
 
-      {MENU_GROUPS.map((g) => (
-        <div className={"nav-group nav-group-" + g.id} key={g.id}>
-          {g.id === "grammar" ? (
-            <button
-              className={"nav-label nav-label-btn" + (current === "temario" ? " current" : "")}
-              onClick={() => onSelectBlock("temario")}
-              title="Ver todo el temario por temas"
-            >
-              <span>Temario</span>
-              <span className="nav-label-more">
-                Ver por temas <IconChevronRight size={12} />
-              </span>
-            </button>
-          ) : (
-            <span className="nav-label">{g.label}</span>
-          )}
-          {g.id === "practice" && (
-            <button
-              className={"nav-pin" + (current === "review" ? " current" : "")}
-              onClick={() => onSelectBlock("review")}
-            >
-              <IconRotate size={16} />
-              Repaso
-              {dueCount > 0 && <span className="nav-badge">{dueCount}</span>}
-            </button>
-          )}
-          {g.id === "annex" && (
-            <button
-              className={"nav-pin" + (current === "verbs" ? " current" : "")}
-              onClick={() => onSelectBlock("verbs")}
-            >
-              <IconBook size={16} />
-              Conjugador
-            </button>
-          )}
-          {EXTRA_PANELS.filter((p) => p.group === g.id).map((p) => {
-            const Icon = PANEL_ICONS[p.icon] || IconBook;
-            return (
-              <button
-                key={p.id}
-                className={"nav-pin" + (current === p.id ? " current" : "")}
-                onClick={() => onSelectBlock(p.id)}
-                title={p.label}
-              >
-                <Icon size={16} />
-                {p.short || p.label}
+      <div className="nav-groups-head">
+        <span>Apartados</span>
+        <button className="nav-fold-all" onClick={foldAll}>
+          {allClosed ? "Desplegar todo" : "Plegar todo"}
+        </button>
+      </div>
+
+      {MENU_GROUPS.map((g) => {
+        const open = !closed.has(g.id);
+        const extras = EXTRA_PANELS.filter((p) => p.group === g.id);
+        const chapters = g.blocks ? g.blocks.map((n) => byNum[n]).filter(Boolean) : grammar;
+        const count = extras.length + chapters.length + (g.id === "practice" || g.id === "annex" ? 1 : 0);
+        const hasCurrent = groupOf(current) === g.id;
+        return (
+          <div className={"nav-group nav-group-" + g.id + (open ? " is-open" : "") + (hasCurrent ? " has-current" : "")} key={g.id}>
+            <div className="nav-head">
+              <button className="nav-label nav-toggle" aria-expanded={open} onClick={() => toggleGroup(g.id)}>
+                <span className="nav-dot" aria-hidden="true" />
+                <span className="nav-head-label">{g.label}</span>
+                {!open && g.id === "practice" && dueCount > 0 ? (
+                  <span className="nav-badge">{dueCount}</span>
+                ) : (
+                  <span className="nav-count">{count}</span>
+                )}
+                <IconChevronRight size={13} className="nav-head-chev" />
               </button>
-            );
-          })}
-          <nav className="toc">{(g.blocks ? g.blocks.map((n) => byNum[n]).filter(Boolean) : grammar).map(chapter)}</nav>
-        </div>
-      ))}
+              {g.id === "grammar" && (
+                <button className={"nav-head-link" + (current === "temario" ? " current" : "")} onClick={() => onSelectBlock("temario")} title="Ver todo el temario por temas">
+                  Ver por temas
+                </button>
+              )}
+            </div>
+            <div className="nav-fold" {...(open ? {} : { inert: "" })}>
+              <div className="nav-fold-inner">
+                {g.id === "practice" && (
+                  <button className={"nav-pin" + (current === "review" ? " current" : "")} onClick={() => onSelectBlock("review")}>
+                    <IconRotate size={16} />
+                    Repaso
+                    {dueCount > 0 && <span className="nav-badge">{dueCount}</span>}
+                  </button>
+                )}
+                {g.id === "annex" && (
+                  <button className={"nav-pin" + (current === "verbs" ? " current" : "")} onClick={() => onSelectBlock("verbs")}>
+                    <IconBook size={16} />
+                    Conjugador
+                  </button>
+                )}
+                {extras.map((p) => {
+                  const Icon = PANEL_ICONS[p.icon] || IconBook;
+                  return (
+                    <button key={p.id} className={"nav-pin" + (current === p.id ? " current" : "")} onClick={() => onSelectBlock(p.id)} title={p.label}>
+                      <Icon size={16} />
+                      {p.short || p.label}
+                    </button>
+                  );
+                })}
+                <nav className="toc">{chapters.map(chapter)}</nav>
+              </div>
+            </div>
+          </div>
+        );
+      })}
 
       <div className="sidebar-foot">
         <div className="foot-card">

@@ -27,7 +27,7 @@ export default function SpeakButton({ id, text, alt = false, label = "Escuchar",
 // Altavoz con ondas; mientras suena, las ondas laten y aparece el «stop».
 export function SpeakerIcon({ playing }) {
   return (
-    <svg className="speak-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+    <svg className="speak-ico" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
       <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
       <path className="speak-wave w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <path className="speak-wave w2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

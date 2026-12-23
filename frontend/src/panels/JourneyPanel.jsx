@@ -9,9 +9,15 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
   const titles = Object.fromEntries(index.map((b) => [b.block, b.title]));
   const [asked] = useState(takeOpenStage); // etapa pedida desde Inicio
   const [open, setOpen] = useState(() => asked || currentStage(stats).id);
+  // La carpeta pedida recibe la tarjeta de Inicio (transición compartida) y
+  // App la pone arriba (data-scroll-target). Luego se suelta el nombre para
+  // que no se anime en otras navegaciones.
+  const [morph, setMorph] = useState(asked);
   useEffect(() => {
-    if (asked) document.getElementById("etapa-" + asked)?.scrollIntoView({ block: "start" });
-  }, [asked]);
+    if (!morph) return;
+    const t = setTimeout(() => setMorph(null), 900);
+    return () => clearTimeout(t);
+  }, [morph]);
   const now = currentStage(stats).id;
 
   return (
@@ -63,7 +69,8 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
                 className={`folder tab-${s.tab}` + (isOpen ? " open" : "")}
                 key={s.id}
                 id={"etapa-" + s.id}
-                style={{ "--i": i }}
+                style={{ "--i": i, ...(morph === s.id ? { viewTransitionName: "stage-folder" } : null) }}
+                {...(asked === s.id ? { "data-scroll-target": "" } : null)}
               >
                 <button className="folder-tab" onClick={() => setOpen(isOpen ? null : s.id)} aria-expanded={isOpen}>
                   <span className="folder-step">{String(i + 1).padStart(2, "0")}</span>

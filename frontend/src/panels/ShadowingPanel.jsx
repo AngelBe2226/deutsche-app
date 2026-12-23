@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { SHADOWING } from "../data/shadowing";
-import { speakSequence, stop, toggleSpeed, useTTS } from "../tts";
+import { speakSequence, stop, toggleSpeed, useTTS, useTTSProgress } from "../tts";
+import { unlockAudio } from "../audio/player";
 import { useProgress } from "../progress";
 import RichText from "../components/RichText";
 import SpeechCheck from "../components/SpeechCheck";
 import Recorder from "../components/Recorder";
 
-// Shadowing: escuchar una frase → pausa proporcional → repetirla en voz alta.
-// Modo guiado (todo el pasaje con pausas) o frase a frase; dos velocidades y
-// dos largos de pausa; «Dilo tú» por frase y grabación local.
+// Shadowing: hablar A LA VEZ que la voz. Modo karaoke (principal): cuenta
+// atrás y el pasaje seguido; cada palabra se ilumina cuando suena. Además:
+// guiado (frase → pausa → repites), frase a frase, «Dilo tú» y grabación.
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const PAUSES = [
   [1.2, "Pausa corta"],
@@ -49,13 +50,13 @@ export default function ShadowingPanel() {
           <b>Escucha</b> el pasaje entero una vez, leyendo.
         </li>
         <li>
-          <b>Frase a frase</b>: repite cada una hasta que salga sin pensar.
+          <b>Karaoke lento</b>: habla a la vez que la voz, siguiendo la palabra iluminada.
         </li>
         <li>
-          <b>Guiado</b>: todo seguido con pausas, primero lento y luego natural.
+          <b>Karaoke natural</b>: lo mismo a velocidad real, hasta que no te quedes atrás.
         </li>
         <li>
-          <b>Comprueba</b> con «Dilo tú» o grábate y compárate con el modelo.
+          <b>Comprueba</b> con «Dilo tú» o grábate. Si una frase se atasca, practícala sola o en modo guiado.
         </li>
       </ol>
       <div className="pill-tabs" role="tablist" aria-label="Nivel">
@@ -82,26 +83,69 @@ export default function ShadowingPanel() {
   );
 }
 
+const plainLine = (html) => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
 function Drill({ passage, onBack, done, onDone }) {
   const { playing, cursor, phase, speed, supported } = useTTS();
   const [pause, setPause] = useState(PAUSES[0][0]);
+  const [count, setCount] = useState(0); // cuenta atrás 3-2-1 del karaoke
+  const countRun = useRef(0);
   const gid = "shadow-" + passage.id;
   const last = useRef({ playing: null, cursor: null, phase: null });
-  useEffect(() => () => stop(), []);
+  const linesRef = useRef(null);
+  useEffect(
+    () => () => {
+      countRun.current++;
+      stop();
+    },
+    []
+  );
 
-  // Fin del guiado: la secuencia termina tras la pausa de la última frase.
+  // Fin del guiado o del karaoke: la secuencia llega al final por sí sola.
   useEffect(() => {
     const prev = last.current;
-    if (prev.playing === gid + "-g" && playing === null && prev.cursor === passage.lines.length - 1 && prev.phase === "repeat") onDone();
+    const n = passage.lines.length - 1;
+    if (playing === null && prev.cursor === n) {
+      if (prev.playing === gid + "-g" && prev.phase === "repeat") onDone();
+      if (prev.playing === gid + "-k") onDone();
+    }
     last.current = { playing, cursor, phase };
   }, [playing, cursor, phase, gid, passage.lines.length, onDone]);
 
   const lines = passage.lines.map((text) => ({ text }));
-  const running = playing?.startsWith(gid);
+  const running = playing?.startsWith(gid) || count > 0;
+  const karaoke = playing === gid + "-k";
   const guided = () => speakSequence(gid + "-g", lines, { pauseFactor: pause, echoLast: true });
   const listenAll = () => speakSequence(gid + "-all", lines);
   const one = (i) => speakSequence(gid + "-" + i, [lines[i]], { pauseFactor: pause, echoLast: true });
-  const activeIdx = playing === gid + "-g" || playing === gid + "-all" ? cursor : running ? Number(playing.slice(gid.length + 1)) : -1;
+  const startKaraoke = async () => {
+    unlockAudio(); // dentro del toque (iOS)
+    stop();
+    const my = ++countRun.current;
+    for (const n of [3, 2, 1]) {
+      setCount(n);
+      await wait(650);
+      if (my !== countRun.current) return;
+    }
+    setCount(0);
+    speakSequence(gid + "-k", lines);
+  };
+  const halt = () => {
+    countRun.current++;
+    setCount(0);
+    stop();
+  };
+  const activeIdx =
+    playing === gid + "-g" || playing === gid + "-all" || karaoke ? cursor : playing?.startsWith(gid) ? Number(playing.slice(gid.length + 1)) : -1;
+
+  // La frase que suena en el karaoke, siempre centrada.
+  useEffect(() => {
+    if (!karaoke || cursor == null) return;
+    const el = linesRef.current?.children[cursor];
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  }, [karaoke, cursor]);
 
   return (
     <div className="xp-body shadow-drill">
@@ -134,7 +178,7 @@ function Drill({ passage, onBack, done, onDone }) {
               </button>
             ))}
           </div>
-          <div className="comp-rate" role="radiogroup" aria-label="Pausa para repetir">
+          <div className="comp-rate" role="radiogroup" aria-label="Pausa para repetir (modo guiado)">
             {PAUSES.map(([p, label]) => (
               <button key={p} role="radio" aria-checked={pause === p} className={pause === p ? "active" : ""} disabled={running} onClick={() => setPause(p)}>
                 {label}
@@ -143,7 +187,7 @@ function Drill({ passage, onBack, done, onDone }) {
           </div>
           <div className="shadow-actions">
             {running ? (
-              <button className="shadow-btn is-stop" onClick={stop}>
+              <button className="shadow-btn is-stop" onClick={halt}>
                 ■ Parar
               </button>
             ) : (
@@ -151,8 +195,11 @@ function Drill({ passage, onBack, done, onDone }) {
                 <button className="shadow-btn" onClick={listenAll}>
                   Escuchar todo
                 </button>
-                <button className="shadow-btn is-main" onClick={guided}>
-                  ▶ Shadowing guiado
+                <button className="shadow-btn" onClick={guided}>
+                  Guiado con pausas
+                </button>
+                <button className="shadow-btn is-main" onClick={startKaraoke}>
+                  ▶ Karaoke: habla a la vez
                 </button>
               </>
             )}
@@ -160,19 +207,39 @@ function Drill({ passage, onBack, done, onDone }) {
         </div>
       )}
 
-      <ol className="shadow-lines">
+      {count > 0 && (
+        <div className="kara-count" aria-live="assertive">
+          <span key={count}>{count}</span>
+          <small>prepárate para hablar a la vez</small>
+        </div>
+      )}
+
+      {karaoke && <KaraMeter n={passage.lines.length} line={cursor} />}
+
+      <ol className={"shadow-lines" + (karaoke ? " is-karaoke" : "")} ref={linesRef}>
         {passage.lines.map((line, i) => {
-          const now = i === activeIdx && running;
+          const now = i === activeIdx && playing?.startsWith(gid);
+          const kState = karaoke ? (i < cursor ? " kara-past" : i === cursor ? " kara-now" : " kara-next") : "";
           return (
-            <li key={i} className={"shadow-line" + (now ? " is-" + (phase || "listen") : "")}>
-              <button className="shadow-one" onClick={() => one(i)} title="Escuchar y repetir esta frase" aria-label="Escuchar y repetir esta frase">
+            <li key={i} className={"shadow-line" + (now && !karaoke ? " is-" + (phase || "listen") : "") + kState}>
+              <button className="shadow-one" onClick={() => one(i)} disabled={karaoke} title="Escuchar y repetir esta frase" aria-label="Escuchar y repetir esta frase">
                 {i + 1}
               </button>
               <div className="shadow-main">
-                <RichText className="shadow-text" html={line} de="de" />
-                {passage.notes?.[i] && <RichText as="p" className="shadow-note" html={passage.notes[i]} />}
+                {karaoke ? (
+                  <KaraText text={plainLine(line)} state={i < cursor ? 1 : i === cursor ? "live" : 0} />
+                ) : (
+                  <RichText className="shadow-text" html={line} de="de" />
+                )}
+                {passage.notes?.[i] && !karaoke && <RichText as="p" className="shadow-note" html={passage.notes[i]} />}
               </div>
-              {now ? <span className="shadow-cue">{phase === "repeat" ? "¡repite!" : "escucha"}</span> : <SpeechCheck text={line} compact />}
+              {karaoke ? (
+                i === cursor && <span className="shadow-cue kara-cue">¡a la vez!</span>
+              ) : now ? (
+                <span className="shadow-cue">{phase === "repeat" ? "¡repite!" : "escucha"}</span>
+              ) : (
+                <SpeechCheck text={line} compact />
+              )}
             </li>
           );
         })}
@@ -180,6 +247,52 @@ function Drill({ passage, onBack, done, onDone }) {
 
       <Recorder key={passage.id} hint="Lee el pasaje en voz alta y escúchate después. La grabación se queda en este dispositivo." />
     </div>
+  );
+}
+
+// Barra por frases del karaoke (pegada arriba): las dichas, llenas; la actual
+// se va llenando con el audio.
+function KaraMeter({ n, line }) {
+  const f = useTTSProgress();
+  return (
+    <div className="kara-meter" aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <span key={i} className={"kara-meter-seg" + (i < line ? " done" : "")}>
+          {i === line && <span style={{ transform: `scaleX(${f})` }} />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// Una frase del karaoke: las palabras ya dichas se rellenan de tinta, la que
+// suena se ilumina y las siguientes esperan atenuadas. El avance (0–1) se
+// reparte por palabras según su longitud, con un extra en las pausas de
+// puntuación (la voz se detiene un poco ahí).
+function KaraText({ text, state }) {
+  const live = useTTSProgress();
+  const f = state === "live" ? live : state;
+  const words = text.split(/\s+/).filter(Boolean);
+  const weights = words.map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length + 2 + (/[,;:–]$/.test(w) ? 3 : /[.!?]$/.test(w) ? 4 : 0));
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  const pos = f * total;
+  let acc = 0;
+  return (
+    <span className="shadow-text kara-text" lang="de">
+      {words.map((w, i) => {
+        const start = acc;
+        acc += weights[i];
+        const cls = pos >= acc ? " said" : pos > start ? " now" : "";
+        const fill = cls === " now" ? (pos - start) / weights[i] : 0;
+        return (
+          <span key={i}>
+            <span className={"kara-w" + cls} style={cls === " now" ? { "--fill": fill } : undefined}>
+              {w}
+            </span>{" "}
+          </span>
+        );
+      })}
+    </span>
   );
 }
 

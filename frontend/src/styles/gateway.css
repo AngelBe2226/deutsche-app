@@ -6709,6 +6709,10 @@ button.bento-card:focus-visible,
   .mp-close:hover { color: var(--ink); }
   .mp-speed:hover { border-color: var(--ink); color: var(--ink); }
 }
+/* Centrado en la zona de contenido (a la derecha del menú lateral). */
+@media (min-width: 901px) {
+  .mini-player { left: calc(50% + 144px); width: min(560px, calc(100vw - 288px - 2rem)); }
+}
 /* El botón «volver arriba» sube para no quedar debajo del reproductor. */
 body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   transform: translateY(calc(-1 * (64px + 0.75rem)));
@@ -6726,4 +6730,383 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
 @media (prefers-reduced-motion: reduce) {
   .mini-player, .mini-player.is-leaving { animation-duration: 0.01s; }
   .mp-bars i { animation: none; transform: scaleY(0.6); }
+}
+
+/* ================================================================
+   Shadowing · karaoke
+   ================================================================ */
+.kara-count {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: kara-fade 0.25s var(--ease-out) both;
+}
+.kara-count span {
+  font-family: var(--serif);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--red);
+  animation: kara-count 0.65s var(--ease-out) both;
+}
+.kara-count small {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+@keyframes kara-fade { from { opacity: 0; } }
+@keyframes kara-count {
+  from { opacity: 0; transform: scale(1.6); }
+  30% { opacity: 1; }
+  to { opacity: 0.2; transform: scale(0.9); }
+}
+.kara-meter {
+  position: sticky;
+  top: 4.6rem;
+  z-index: 20;
+  display: flex;
+  gap: 3px;
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 0.6rem;
+  border: var(--edge);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: kara-fade 0.3s var(--ease-out) both;
+}
+.kara-meter-seg {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--line);
+}
+.kara-meter-seg.done { background: var(--red); }
+.kara-meter-seg > span {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: left;
+}
+.shadow-lines.is-karaoke .shadow-line {
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.shadow-line.kara-next { opacity: 0.45; }
+.shadow-line.kara-past { opacity: 0.6; }
+.shadow-line.kara-now {
+  transform: scale(1.025);
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 30%, var(--surface));
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.kara-text { font-size: 1.05rem; line-height: 1.55; }
+.shadow-line.kara-now .kara-text { font-size: 1.18rem; }
+.kara-w {
+  padding: 0 0.08em;
+  border-radius: 4px;
+  transition: color 0.12s linear;
+}
+.shadow-line.kara-now .kara-w { color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.kara-w.said { color: var(--ink) !important; }
+.kara-w.now {
+  color: var(--ink) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 28%, transparent) calc(var(--fill) * 100%), transparent 0);
+  box-shadow: inset 0 -2px 0 var(--red);
+}
+.kara-cue {
+  color: var(--red);
+  font-weight: 700;
+  animation: kara-bump 0.5s ease infinite alternate;
+}
+@keyframes kara-bump { to { transform: scale(1.08); } }
+@media (max-width: 820px) {
+  .kara-meter { top: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shadow-line.kara-now { transform: none; }
+  .kara-count span, .kara-cue { animation: none; }
+}
+
+/* ================================================================
+   Recuadros con acento amarillo: forma redondeada como el resto de
+   tarjetas; el acento es una barra-píldora por dentro, no un borde que
+   deforma la esquina izquierda.
+   ================================================================ */
+.lesson-def,
+.panel-note,
+.exam-instr {
+  position: relative;
+  border: 1.5px solid color-mix(in srgb, var(--yellow) 55%, var(--line));
+  border-radius: var(--r);
+  padding-left: 1.45rem;
+}
+.lesson-def::before,
+.panel-note::before,
+.exam-instr::before {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  width: 4px;
+  border-radius: 99px;
+  background: var(--yellow);
+}
+.lx-use-ex,
+.lx-card-ex,
+.vocab-ex {
+  position: relative;
+  border-left: none;
+  border-radius: 10px;
+  padding-left: 0.85rem;
+}
+.lx-use-ex::before,
+.lx-card-ex::before,
+.vocab-ex::before {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--yellow);
+}
+
+/* ================================================================
+   Botones «Escuchar» y «Favorito» más grandes (toda la web)
+   ================================================================ */
+.speak-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+.hl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  opacity: 0.6;
+}
+.ref-table tbody .speak-btn {
+  width: 34px;
+  height: 34px;
+}
+.examples li {
+  padding-right: 6rem;
+}
+.examples li .hl-btn {
+  right: 0.4rem;
+  width: 36px;
+  height: 36px;
+}
+.examples li > .speak-btn {
+  right: 2.9rem;
+}
+.speak-btn:focus-visible,
+.hl-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+@media (hover: none) {
+  .speak-btn { width: 42px; height: 42px; }
+  .hl-btn { width: 40px; height: 40px; opacity: 0.75; }
+  .examples li { padding-right: 6.4rem; }
+  .examples li > .speak-btn { right: 3.1rem; }
+}
+
+/* ================================================================
+   Menú lateral: apartados plegables
+   ================================================================ */
+.nav-groups-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.nav-fold-all {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav-group {
+  gap: 0;
+  margin-bottom: 0.15rem;
+}
+.nav-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0;
+  background: var(--surface-2);
+}
+.nav-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.nav-head-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nav-group.has-current .nav-toggle { color: var(--ink); }
+.nav-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #1b1712;
+  border-radius: 2px;
+  background: var(--yellow);
+  transition: transform 0.35s var(--ease-spring);
+}
+.nav-group-practice .nav-dot { background: var(--tab-red); }
+.nav-group-grammar .nav-dot { background: var(--tab-blue); border-radius: 50%; }
+.nav-group-vocab .nav-dot { background: var(--tab-green); }
+.nav-group-pro .nav-dot { background: var(--tab-blue); }
+.nav-group-sound .nav-dot { background: var(--tab-purple); }
+.nav-group-readwrite .nav-dot { background: var(--yellow); }
+.nav-group-annex .nav-dot { background: var(--tab-black); }
+.nav-group.is-open .nav-dot { transform: rotate(45deg); }
+.nav-count {
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+  opacity: 0.8;
+}
+.nav-head-chev {
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-out);
+}
+.nav-group.is-open .nav-head-chev { transform: rotate(90deg); }
+.nav-head-link {
+  flex-shrink: 0;
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav-head-link.current { border-color: var(--line-strong); color: var(--ink); }
+/* Plegado suave: la altura se anima con grid (0fr → 1fr). */
+.nav-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s var(--ease-out), opacity 0.3s ease;
+}
+.nav-group.is-open > .nav-fold {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.nav-fold-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: hidden;
+}
+.nav-group.is-open > .nav-fold > .nav-fold-inner { padding-bottom: 0.7rem; }
+@media (hover: hover) {
+  .nav-toggle:hover { color: var(--ink); background: var(--surface); }
+  .nav-fold-all:hover,
+  .nav-head-link:hover { border-color: var(--line-strong); color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-fold, .nav-head-chev, .nav-dot { transition: none; }
+}
+
+/* ================================================================
+   Transiciones entre secciones (View Transitions, viewTransition.js)
+   Lo que sale se desvanece rápido; lo que entra sube despacio y con
+   un desenfoque que se aclara. Curvas largas y suaves (ease-out).
+   ================================================================ */
+html[data-vt] .page { view-transition-name: page; }
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+::view-transition-old(page) {
+  animation: vt-page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(page) {
+  animation: vt-page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+@keyframes vt-page-out {
+  to { opacity: 0; transform: translateY(-6px) scale(0.992); filter: blur(3px); }
+}
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+}
+/* Carpeta de etapa: la tarjeta de Inicio crece hasta ser el fondo de la
+   carpeta abierta en el Recorrido. */
+::view-transition-group(stage-folder) {
+  z-index: 10;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+::view-transition-old(stage-folder) {
+  animation: vt-fold-old 0.35s ease both;
+}
+::view-transition-new(stage-folder) {
+  animation: vt-fold-new 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vt-fold-old { to { opacity: 0; } }
+@keyframes vt-fold-new { from { opacity: 0; } 40% { opacity: 1; } }
+html[data-vt="stage"]::view-transition-new(page) {
+  animation-delay: 0.12s;
+}
+.folder { scroll-margin-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 }

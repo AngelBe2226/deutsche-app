@@ -124,7 +124,11 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
             <button
               className={`level-folder tab-${s.tab}` + (s.id === stage.id ? " now" : "")}
               key={s.id}
-              onClick={() => {
+              onClick={(e) => {
+                // La tarjeta se expande hasta ser la carpeta abierta del
+                // Recorrido (View Transitions; sin soporte, cambio normal).
+                e.currentTarget.style.viewTransitionName = "stage-folder";
+                document.documentElement.dataset.vtKind = "stage";
                 openStage(s.id);
                 onSelectBlock("journey");
               }}

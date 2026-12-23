@@ -22,7 +22,7 @@ export default function HighlightButton({ id, label = "destacado" }) {
       aria-pressed={active}
       title={active ? `Quitar de Destacados` : `Marcar como ${label}`}
     >
-      <IconStar size={15} filled={active} />
+      <IconStar size={19} filled={active} />
     </button>
   );
 }

@@ -9,6 +9,7 @@ import { startScrollMap } from "./scrollmap";
 import { BackToTop, TopbarMeter } from "./components/ScrollCues";
 import CommandPalette from "./components/CommandPalette";
 import MiniPlayer from "./components/MiniPlayer";
+import { viewTransition } from "./viewTransition";
 import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
 import { toggleSpeed, useTTS } from "./tts";
@@ -166,7 +167,12 @@ export default function App() {
     if (PANELS.has(current)) {
       setBlock(null);
       setLoadingBlock(false);
-      requestAnimationFrame(scrollContentTop);
+      // En el acto (no en el siguiente fotograma), para que la transición
+      // capture ya la posición final. Un panel puede pedir otro destino
+      // (p. ej. la etapa abierta desde Inicio) con data-scroll-target.
+      const target = contentRef.current?.querySelector("[data-scroll-target]");
+      if (target) target.scrollIntoView({ block: "start" });
+      else scrollContentTop();
       return;
     }
     setLoadingBlock(true);
@@ -189,8 +195,10 @@ export default function App() {
   }, [current]);
 
   function selectBlock(b) {
-    setNavOpen(false);
-    setCurrent(b);
+    viewTransition(() => {
+      setNavOpen(false);
+      setCurrent(b);
+    });
   }
 
   const goToSectionRef = useRef(null);
