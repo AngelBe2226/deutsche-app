@@ -7180,3 +7180,17 @@ html[data-vt="stage"]::view-transition-new(page) {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .xp-card-done:not(.is-low) { color: #15120D; }
 }
+
+/* Hueco mientras llega el trozo diferido de una sección (sin saltos). */
+.panel-loading {
+  min-height: 60vh;
+  margin-top: 1.5rem;
+  border-radius: var(--r-xl);
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2, var(--surface)) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: panel-loading 1.4s ease-in-out infinite;
+  opacity: 0.6;
+}
+@keyframes panel-loading { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .panel-loading { animation: none; } }
+.home-today-loading { min-height: 340px; }

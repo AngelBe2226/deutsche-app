@@ -1,22 +1,60 @@
-import GuidePanel from "./GuidePanel";
+import { Suspense, lazy } from "react";
 import RichText from "../components/RichText";
 import { EXTRA_PANELS } from "../data/menu";
-import { TENSES } from "../data/tenses";
-import VocabularyPanel from "./VocabularyPanel";
-import ComprehensionPanel from "./ComprehensionPanel";
-import { LISTENING } from "../data/listening";
-import { READING } from "../data/reading";
-import { WRITING } from "../data/writing";
-import { CULTURE } from "../data/culture";
-import ShadowingPanel from "./ShadowingPanel";
-import LiteraturePanel from "./LiteraturePanel";
-import PronunciationPanel from "./PronunciationPanel";
-import ExamsPanel from "./ExamsPanel";
-import PlacementPanel from "./PlacementPanel";
-import TriviaPanel from "./TriviaPanel";
-import RoutePanel from "./RoutePanel";
-import ConversationPanel from "./ConversationPanel";
-import CorrectorPanel from "./CorrectorPanel";
+
+// Cada sección y sus datos van en su propio trozo de JS: se descargan solo al
+// abrirla (estándar de rendimiento: nada de contenido completo al arrancar).
+const VocabularyPanel = lazy(() => import("./VocabularyPanel"));
+const ShadowingPanel = lazy(() => import("./ShadowingPanel"));
+const LiteraturePanel = lazy(() => import("./LiteraturePanel"));
+const PronunciationPanel = lazy(() => import("./PronunciationPanel"));
+const ExamsPanel = lazy(() => import("./ExamsPanel"));
+const PlacementPanel = lazy(() => import("./PlacementPanel"));
+const TriviaPanel = lazy(() => import("./TriviaPanel"));
+const RoutePanel = lazy(() => import("./RoutePanel"));
+const ConversationPanel = lazy(() => import("./ConversationPanel"));
+const CorrectorPanel = lazy(() => import("./CorrectorPanel"));
+
+// Componente + datos en un solo trozo diferido. `render(mod, data)` devuelve
+// el cuerpo; así la introducción que vive en los datos llega con ellos.
+const withData = (loadPanel, loadData, render) =>
+  lazy(() =>
+    Promise.all([loadPanel(), loadData()]).then(([p, d]) => ({
+      default: ({ shell }) => render(p.default, d, shell),
+    }))
+  );
+const guideView = (loadData, key, storeKey) =>
+  withData(
+    () => import("./GuidePanel"),
+    loadData,
+    (G, d, shell) => shell(d[key].intro, <G guide={d[key]} storeKey={storeKey} />)
+  );
+const TensesView = guideView(() => import("../data/tenses"), "TENSES", "tenses");
+const WritingView = guideView(() => import("../data/writing"), "WRITING", "writing");
+const CultureView = guideView(() => import("../data/culture"), "CULTURE", "culture");
+const compView = (loadData, key, mode, intro) =>
+  withData(
+    () => import("./ComprehensionPanel"),
+    loadData,
+    (C, d, shell) => shell(intro, <C items={d[key]} mode={mode} />)
+  );
+const ListeningView = compView(
+  () => import("../data/listening"),
+  "LISTENING",
+  "listen",
+  "Diálogos, avisos, pódcasts y conferencias de A1 a C1. <b>Escucha sin leer</b>, a velocidad lenta o natural, responde a las preguntas y solo después abre la transcripción."
+);
+const ReadingView = compView(
+  () => import("../data/reading"),
+  "READING",
+  "read",
+  "Textos reales en su forma (avisos, correos, blogs, noticias, ensayos) de A1 a C1. Toca las palabras subrayadas para ver su significado, consulta el glosario y comprueba con las preguntas si lo has entendido."
+);
+
+// Mientras llega el trozo: la cabecera ya pintada y un hueco con altura, sin saltos.
+function PanelLoading() {
+  return <div className="panel-loading" role="status" aria-label="Cargando…" />;
+}
 
 // Cabecera común de las secciones propias: misma carpeta que los capítulos.
 function Shell({ kicker, title, intro, children }) {
@@ -46,9 +84,7 @@ const GROUP_KICKER = {
 };
 
 // Las secciones propias de la Fase 3 (data/menu.js → EXTRA_PANELS).
-export default function ExtraPanel({ id, index, dueCount }) {
-  const meta = EXTRA_PANELS.find((p) => p.id === id);
-  if (!meta) return null;
+function ExtraBody({ id, index, dueCount, meta }) {
   const shell = (intro, body) => (
     <Shell kicker={GROUP_KICKER[meta.group]} title={meta.label} intro={intro}>
       {body}
@@ -81,26 +117,20 @@ export default function ExtraPanel({ id, index, dueCount }) {
         <PlacementPanel index={index} />
       );
     case "tenses":
-      return shell(TENSES.intro, <GuidePanel guide={TENSES} storeKey="tenses" />);
+      return <TensesView shell={shell} />;
     case "vocabulary":
       return shell(
         "Palabras por temas de A1 a C1, con <b>artículo y plural</b>, audio y ejemplo. Filtra por nivel, tapa el español para ponerte a prueba y marca las que ya sabes. Además: <b>Funktionsverbgefüge</b>, verbos por <b>prefijo</b> y <b>formación de palabras</b>.",
         <VocabularyPanel />
       );
     case "listening":
-      return shell(
-        "Diálogos, avisos, pódcasts y conferencias de A1 a C1. <b>Escucha sin leer</b>, a velocidad lenta o natural, responde a las preguntas y solo después abre la transcripción.",
-        <ComprehensionPanel items={LISTENING} mode="listen" />
-      );
+      return <ListeningView shell={shell} />;
     case "reading":
-      return shell(
-        "Textos reales en su forma (avisos, correos, blogs, noticias, ensayos) de A1 a C1. Toca las palabras subrayadas para ver su significado, consulta el glosario y comprueba con las preguntas si lo has entendido.",
-        <ComprehensionPanel items={READING} mode="read" />
-      );
+      return <ReadingView shell={shell} />;
     case "writing":
-      return shell(WRITING.intro, <GuidePanel guide={WRITING} storeKey="writing" />);
+      return <WritingView shell={shell} />;
     case "culture":
-      return shell(CULTURE.intro, <GuidePanel guide={CULTURE} storeKey="culture" />);
+      return <CultureView shell={shell} />;
     case "shadowing":
       return shell(
         "<b>Shadowing</b> es hablar «a la sombra» de un nativo: escuchas una frase, la app deja una pausa y la repites en voz alta copiando el <b>ritmo</b>, el <b>acento</b> y la <b>entonación</b>, no solo las palabras. Con «Dilo tú» la app comprueba lo que ha entendido.",
@@ -124,4 +154,20 @@ export default function ExtraPanel({ id, index, dueCount }) {
     default:
       return null;
   }
+}
+
+export default function ExtraPanel({ id, index, dueCount }) {
+  const meta = EXTRA_PANELS.find((p) => p.id === id);
+  if (!meta) return null;
+  return (
+    <Suspense
+      fallback={
+        <Shell kicker={GROUP_KICKER[meta.group]} title={meta.label}>
+          <PanelLoading />
+        </Shell>
+      }
+    >
+      <ExtraBody id={id} index={index} dueCount={dueCount} meta={meta} />
+    </Suspense>
+  );
 }

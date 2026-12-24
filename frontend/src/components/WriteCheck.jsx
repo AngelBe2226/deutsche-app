@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { applyFix, checkText } from "../writecheck";
+
+// El corrector y su lista de palabras (~140 KB) se descargan al pulsar
+// «Revisar» por primera vez, no al abrir la página.
+let engine = null;
+const loadEngine = () => (engine ??= import("../writecheck"));
 
 // Revisión automática de un texto escrito (reglas, sin IA). Subraya en el
 // propio texto los posibles errores, explica cada uno en español y, cuando
@@ -13,8 +17,10 @@ export default function WriteCheck({ text, onApply, compact = false, label = "Re
   const autoRef = useRef(false);
   const boxRef = useRef(null);
 
-  const run = (t = text) => {
-    const r = checkText(t);
+  const engineRef = useRef(null);
+  const run = async (t = text) => {
+    engineRef.current ??= await loadEngine();
+    const r = engineRef.current.checkText(t);
     setRes({ text: t, ...r });
     setIgnored(new Set());
     setActive(null);
@@ -37,7 +43,7 @@ export default function WriteCheck({ text, onApply, compact = false, label = "Re
 
   const apply = (it) => {
     autoRef.current = true;
-    onApply(applyFix(res.text, it.fix));
+    onApply(engineRef.current.applyFix(res.text, it.fix));
   };
   const focus = (i) => {
     setActive(i);

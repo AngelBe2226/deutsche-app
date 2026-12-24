@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { useProgress } from "./progress";
 import { useAllBlocks, useBlockStats } from "./useAllBlocks";
@@ -14,12 +14,12 @@ import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
 import { toggleSpeed, useTTS } from "./tts";
 import PracticePage from "./panels/PracticePage";
-import HighlightsPanel from "./panels/HighlightsPanel";
-import ReviewPanel from "./panels/ReviewPanel";
-import VerbsPanel from "./panels/VerbsPanel";
+const HighlightsPanel = lazy(() => import("./panels/HighlightsPanel"));
+const ReviewPanel = lazy(() => import("./panels/ReviewPanel"));
+const VerbsPanel = lazy(() => import("./panels/VerbsPanel"));
 import HomePanel from "./panels/HomePanel";
 import JourneyPanel from "./panels/JourneyPanel";
-import TemarioPanel from "./panels/TemarioPanel";
+const TemarioPanel = lazy(() => import("./panels/TemarioPanel"));
 import ExtraPanel from "./panels/ExtraPanel";
 import { EXTRA_PANELS, EXTRA_TITLES } from "./data/menu";
 import WordTip from "./components/WordTip";
@@ -322,6 +322,7 @@ export default function App() {
           }
         >
           <MacImportBanner />
+          <Suspense fallback={<Skeleton />}>
           {!loaded || loadingBlock ? (
             <Skeleton />
           ) : current === "home" ? (
@@ -355,6 +356,7 @@ export default function App() {
               stats={stats}
             />
           )}
+          </Suspense>
         </div>
         <BackToTop />
         <MiniPlayer />

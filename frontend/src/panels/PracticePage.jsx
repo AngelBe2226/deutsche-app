@@ -1,16 +1,18 @@
 import RichText from "../components/RichText";
 import ProduceBox from "../components/ProduceBox";
 import ProgressPanel from "./ProgressPanel";
-import IdiomFlashcards from "./IdiomFlashcards";
-import ExamSimulator from "./ExamSimulator";
+import { Suspense, lazy } from "react";
+const IdiomFlashcards = lazy(() => import("./IdiomFlashcards"));
+const ExamSimulator = lazy(() => import("./ExamSimulator"));
+const Deferred = ({ children }) => <Suspense fallback={<div className="panel-loading" />}>{children}</Suspense>;
 import Pager from "../components/Pager";
 
 // El bloque 20 es un panel funcional, no contenido estático. El texto fijo de
 // cada sección viene de block_20.json; los widgets en vivo se conectan por idx.
 const PANELS = {
   "20.1": (props) => <ProgressPanel index={props.index} />,
-  "20.2": () => <IdiomFlashcards />,
-  "20.3": () => <ExamSimulator />,
+  "20.2": () => <Deferred><IdiomFlashcards /></Deferred>,
+  "20.3": () => <Deferred><ExamSimulator /></Deferred>,
 };
 
 export default function PracticePage({ block, index, prev, next, onSelectBlock }) {

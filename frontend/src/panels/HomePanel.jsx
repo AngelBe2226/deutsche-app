@@ -1,6 +1,8 @@
 import { STAGES, currentStage, openStage, stageOf, stageProgress } from "../data/journey";
 import { IconArrowRight, IconBook, IconRotate, IconStar } from "../components/Icons";
-import HomeToday from "../components/HomeToday";
+import { Suspense, lazy } from "react";
+// «Hoy» calcula el plan con exámenes, trivia y vocabulario: va en su propio trozo.
+const HomeToday = lazy(() => import("../components/HomeToday"));
 
 // Inicio: un bento con lo que más se usa. Seguir donde lo dejaste, la etapa
 // del recorrido en la que estás, el repaso pendiente y las herramientas.
@@ -108,7 +110,9 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
       </div>
 
       {/* Hoy: el plan del día y la curiosidad del día */}
-      <HomeToday index={index} dueCount={dueCount} />
+      <Suspense fallback={<div className="home-today-loading" aria-hidden="true" />}>
+        <HomeToday index={index} dueCount={dueCount} />
+      </Suspense>
 
       {/* Niveles: una tarjeta por etapa, como fichas de curso */}
       <div className="j-section-head">

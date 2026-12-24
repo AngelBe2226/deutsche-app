@@ -1,6 +1,7 @@
 import RichText from "./RichText";
 import Examples from "./Examples";
-import SentenceBuilder from "./SentenceBuilder";
+import { Suspense, lazy } from "react";
+const SentenceBuilder = lazy(() => import("./SentenceBuilder"));
 import StudyPlan from "./StudyPlan";
 import Table from "./Table";
 import Quiz from "./Quiz";
@@ -126,7 +127,11 @@ export default function SectionCard({ section }) {
 
       {section.writing && <Writing w={section.writing} />}
 
-      {section.builder && <SentenceBuilder />}
+      {section.builder && (
+        <Suspense fallback={<div className="panel-loading" style={{ minHeight: 320 }} />}>
+          <SentenceBuilder />
+        </Suspense>
+      )}
 
       {section.plan && <StudyPlan plan={section.plan} />}
 
