@@ -237,3 +237,15 @@ export const IconWave = (p) => (
     <path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" />
   </Svg>
 );
+export const IconCloudOff = (p) => (
+  <Svg {...p}>
+    <path d="M3 3l18 18" />
+    <path d="M9.5 6.2A6 6 0 0 1 17.7 10H18a4 4 0 0 1 2.2 7.3M17 19H7a5 5 0 0 1-2.1-9.5" />
+  </Svg>
+);
+export const IconCloudUp = (p) => (
+  <Svg {...p}>
+    <path d="M7 19a5 5 0 0 1-.6-10A6 6 0 0 1 17.7 10H18a4 4 0 0 1 0 9h-1" />
+    <path d="M12 12v8M9 15l3-3 3 3" />
+  </Svg>
+);

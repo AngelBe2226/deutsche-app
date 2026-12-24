@@ -7196,3 +7196,28 @@ html[data-vt="stage"]::view-transition-new(page) {
 .home-today-loading { min-height: 340px; }
 /* Mientras llega el trozo de la app tras el login. */
 .app-boot { min-height: 100vh; background: var(--bg); }
+
+/* Indicador de guardado (solo visible si algo no va bien). */
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sync-badge.is-error { color: var(--red-text); border-color: currentColor; }
+@media (max-width: 560px) {
+  .sync-badge { padding: 0; width: 34px; justify-content: center; }
+  .sync-badge-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+.load-error { display: grid; justify-items: center; gap: 1rem; text-align: center; }

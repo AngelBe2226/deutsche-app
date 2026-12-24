@@ -45,6 +45,12 @@ const localProgress = {
     lsSave(o);
     return { ok: true };
   },
+  deleteMany: async (keys) => {
+    const o = lsLoad();
+    for (const k of keys) delete o[k];
+    lsSave(o);
+    return { ok: true };
+  },
   resetPrefix: async (prefix) => {
     const o = lsLoad();
     for (const k of Object.keys(o)) if (k.startsWith(prefix)) delete o[k];
@@ -101,6 +107,12 @@ async function runOp(uid, op) {
     );
   } else if (op.type === "del") {
     res = await t.delete().eq("user_id", uid).eq("key", op.key);
+  } else if (op.type === "delmany") {
+    // Una sola petición por cada 100 claves (antes, una por clave).
+    for (let i = 0; i < op.keys.length; i += 100) {
+      res = await t.delete().eq("user_id", uid).in("key", op.keys.slice(i, i + 100));
+      if (res?.error) break;
+    }
   } else if (op.type === "prefix") {
     res = await t.delete().eq("user_id", uid).like("key", `${op.prefix.replace(/[%_]/g, "\\$&")}%`);
   } else if (op.type === "import") {
@@ -115,12 +127,33 @@ async function runOp(uid, op) {
   if (res?.error) throw res.error;
 }
 
+// ---- Estado de sincronización (indicador de la barra superior) ----
+// pending: cambios guardados en este dispositivo que aún no han subido.
+// failed: el último guardado falló (modo backend, sin cola).
+const syncListeners = new Set();
+let sync = { pending: 0, online: typeof navigator === "undefined" ? true : navigator.onLine, failed: false };
+function setSync(patch) {
+  const next = { ...sync, ...patch };
+  if (next.pending === sync.pending && next.online === sync.online && next.failed === sync.failed) return;
+  sync = next;
+  syncListeners.forEach((fn) => fn(sync));
+}
+export const getSync = () => sync;
+export function onSync(fn) {
+  syncListeners.add(fn);
+  return () => syncListeners.delete(fn);
+}
+export const reportSaveError = () => setSync({ failed: true });
+export const reportSaveOk = () => setSync({ failed: false });
+
 async function flushOutbox(uid) {
   const queue = readJSON(outboxKey(uid), []);
+  setSync({ pending: queue.length });
   while (queue.length) {
     await runOp(uid, queue[0]); // si falla, se corta y queda en cola
     queue.shift();
     writeJSON(outboxKey(uid), queue);
+    setSync({ pending: queue.length });
   }
 }
 
@@ -132,6 +165,7 @@ async function cloudWrite(uid, op) {
     const queue = readJSON(outboxKey(uid), []);
     queue.push(op);
     writeJSON(outboxKey(uid), queue);
+    setSync({ pending: queue.length });
   }
   return { ok: true };
 }
@@ -165,6 +199,10 @@ const cloudProgress = {
   deleteProgress: (uid, key) => {
     updateCache(uid, (c) => delete c[key]);
     return cloudWrite(uid, { type: "del", key });
+  },
+  deleteMany: (uid, keys) => {
+    updateCache(uid, (c) => keys.forEach((k) => delete c[k]));
+    return cloudWrite(uid, { type: "delmany", keys });
   },
   resetPrefix: (uid, prefix) => {
     updateCache(uid, (c) => {
@@ -224,9 +262,11 @@ export async function importMacProgress(items) {
 
 if (typeof window !== "undefined") {
   window.addEventListener("online", async () => {
+    setSync({ online: true });
     const uid = await currentUserId();
     if (uid) flushOutbox(uid).catch(() => {});
   });
+  window.addEventListener("offline", () => setSync({ online: false }));
 }
 
 // En modo estático: nube si hay sesión, si no localStorage.
@@ -271,6 +311,7 @@ const staticApi = {
   getProgress: () => withProgress("getProgress"),
   setProgress: (key, value) => withProgress("setProgress", key, value),
   deleteProgress: (key) => withProgress("deleteProgress", key),
+  deleteMany: (keys) => withProgress("deleteMany", keys),
   resetPrefix: (prefix) => withProgress("resetPrefix", prefix),
   importProgress: (items) => withProgress("importProgress", items),
 };
@@ -290,6 +331,9 @@ const backendApi = {
     }).then(json),
   deleteProgress: (key) =>
     fetch(`/api/progress/${encodeURIComponent(key)}`, { method: "DELETE" }).then(json),
+  // SQLite local: sin endpoint de lote; varias peticiones locales en paralelo.
+  deleteMany: (keys) =>
+    Promise.all(keys.map((k) => fetch(`/api/progress/${encodeURIComponent(k)}`, { method: "DELETE" }).then(json))),
   resetPrefix: (prefix) =>
     fetch(`/api/progress/reset?prefix=${encodeURIComponent(prefix)}`, {
       method: "POST",

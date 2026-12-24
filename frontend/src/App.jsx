@@ -9,6 +9,7 @@ import { startScrollMap } from "./scrollmap";
 import { BackToTop, TopbarMeter } from "./components/ScrollCues";
 import CommandPalette from "./components/CommandPalette";
 import MiniPlayer from "./components/MiniPlayer";
+import SyncBadge from "./components/SyncBadge";
 import { viewTransition } from "./viewTransition";
 import { GradientDefs } from "./components/ProgressRing";
 import { IconMenu, IconMoon, IconSearch, IconSun, IconClose, IconSpeaker, IconTurtle } from "./components/Icons";
@@ -60,6 +61,23 @@ function useTheme() {
   const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = theme ? theme === "dark" : systemDark();
 
+  // Sin elección guardada, seguir los cambios del sistema en vivo.
+  const [, setSys] = useState(0);
+  useEffect(() => {
+    if (theme) return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const on = () => setSys((n) => n + 1);
+    mq.addEventListener?.("change", on);
+    return () => mq.removeEventListener?.("change", on);
+  }, [theme]);
+
+  // La barra del navegador / del sistema con el mismo fondo que la app.
+  useEffect(() => {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && bg) meta.setAttribute("content", bg);
+  });
+
   const toggle = useCallback(() => {
     const next = isDark ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -100,6 +118,7 @@ export default function App() {
   const [loadingBlock, setLoadingBlock] = useState(true);
   const [navOpen, setNavOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [retry, setRetry] = useState(0); // «Reintentar» tras un fallo de carga
   const [verbTarget, setVerbTarget] = useState(null);
   const pendingSection = useRef(null);
   const contentRef = useRef(null);
@@ -197,7 +216,7 @@ export default function App() {
       })
       .catch(() => setBlock(null))
       .finally(() => setLoadingBlock(false));
-  }, [current]);
+  }, [current, retry]);
 
   function selectBlock(b) {
     viewTransition(() => {
@@ -288,6 +307,7 @@ export default function App() {
           </nav>
           {block && !PANELS.has(current) && current !== PRACTICE_BLOCK && <TopbarMeter block={block} />}
           <div className="topbar-actions">
+            <SyncBadge />
             <button className="search-mini" onClick={() => setCmdOpen(true)}>
               <IconSearch size={15} />
               <span>Buscar</span>
@@ -345,8 +365,11 @@ export default function App() {
           ) : EXTRA_TITLES[current] ? (
             <ExtraPanel id={current} index={index} dueCount={dueCount} />
           ) : !block ? (
-            <div className="empty-state">
-              <p>No se pudo cargar el bloque {current}.</p>
+            <div className="empty-state load-error" role="alert">
+              <p>No se pudo cargar este capítulo. Puede que no haya conexión.</p>
+              <button className="btn-pill" onClick={() => setRetry((n) => n + 1)}>
+                Reintentar
+              </button>
             </div>
           ) : current === PRACTICE_BLOCK ? (
             <PracticePage block={block} index={index} prev={prev} next={next} onSelectBlock={selectBlock} />

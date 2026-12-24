@@ -1,5 +1,9 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { api } from "./api";
+import { api, reportSaveError, reportSaveOk } from "./api";
+
+// Cada escritura informa al indicador de sincronización: un fallo ya no se
+// pierde en silencio (en la nube, además, queda en cola y se reintenta).
+const track = (p) => p.then((r) => (reportSaveOk(), r), (e) => (reportSaveError(), undefined));
 
 // Global progress store. Loads every saved key once, keeps it in memory,
 // and writes through to the backend on each change (optimistic update).
@@ -21,14 +25,14 @@ export function ProgressProvider({ children }) {
 
   const setVal = useCallback((key, value) => {
     setProgress((prev) => ({ ...prev, [key]: value }));
-    api.setProgress(key, value).catch(() => {});
+    track(api.setProgress(key, value));
   }, []);
 
   // Varias claves de una vez (una sola escritura en lote).
   const setMany = useCallback((items) => {
     if (!items || !Object.keys(items).length) return;
     setProgress((prev) => ({ ...prev, ...items }));
-    api.importProgress(items).catch(() => {});
+    track(api.importProgress(items));
   }, []);
 
   const delVal = useCallback((key) => {
@@ -38,7 +42,7 @@ export function ProgressProvider({ children }) {
       delete next[key];
       return next;
     });
-    return api.deleteProgress(key).catch(() => {});
+    return track(api.deleteProgress(key));
   }, []);
 
   // Deletes an explicit list of keys (not a prefix) — used to reset just
@@ -56,7 +60,7 @@ export function ProgressProvider({ children }) {
       }
       return changed ? next : prev;
     });
-    return Promise.all(keys.map((k) => api.deleteProgress(k).catch(() => {})));
+    return keys.length ? track(api.deleteMany(keys)) : Promise.resolve(); // una escritura en lote
   }, []);
 
   const resetPrefix = useCallback((prefix) => {
@@ -65,7 +69,7 @@ export function ProgressProvider({ children }) {
       for (const k of Object.keys(prev)) if (!k.startsWith(prefix)) next[k] = prev[k];
       return next;
     });
-    return api.resetPrefix(prefix).catch(() => {});
+    return track(api.resetPrefix(prefix));
   }, []);
 
   return (
