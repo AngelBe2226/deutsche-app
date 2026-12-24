@@ -283,15 +283,6 @@
 .block-page .hero .ring-track {
   stroke: #E9DDB8;
 }
-.hero-stage {
-  display: inline-flex;
-  margin: 0 0 1rem 0.4rem;
-  cursor: pointer;
-}
-.hero-stage:hover {
-  background: #1B1712;
-  color: var(--yellow);
-}
 
 /* ---------- Tarjetas de epígrafe ---------- */
 .section-card {
@@ -894,49 +885,6 @@ button.bento-card {
 .crumb-root:hover {
   color: var(--red-text);
   text-decoration-color: currentColor;
-}
-.nav-label-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin: 0 0 0.35rem;
-  padding: 0.4rem 0.65rem;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  background: none;
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-.nav-label-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-.nav-label-btn:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-.nav-label-btn:hover .nav-label-more {
-  color: var(--red-text);
-}
-.nav-label-btn.current {
-  background: var(--yellow);
-  border-color: #1B1712;
-  color: #1B1712;
-}
-.nav-label-btn.current .nav-label-more {
-  color: #1B1712;
 }
 .temario-jump {
   display: flex;
@@ -1885,20 +1833,6 @@ button.bento-card:focus-visible,
   gap: 0.45rem;
   padding-top: 0.2rem;
 }
-.nav-group > span.nav-label::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--yellow);
-  border: 1px solid #1b1712;
-}
-.nav-group-practice > span.nav-label::before { background: var(--tab-red); }
-.nav-group-vocab > span.nav-label::before { background: var(--tab-green); }
-.nav-group-pro > span.nav-label::before { background: var(--tab-blue); }
-.nav-group-sound > span.nav-label::before { background: var(--tab-purple); }
-.nav-group-readwrite > span.nav-label::before { background: var(--yellow); }
-.nav-group-annex > span.nav-label::before { background: var(--tab-black); }
 .nav-group .toc {
   flex: none;
 }

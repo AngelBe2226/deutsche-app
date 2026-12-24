@@ -183,11 +183,6 @@ kbd {
 .nav-pin svg {
   flex-shrink: 0;
 }
-.nav-pin-ext {
-  margin-left: auto;
-  font-size: 0.8rem;
-  color: var(--ink-faint);
-}
 
 .nav-label {
   font-size: 0.7rem;
@@ -3934,12 +3929,6 @@ b.hl,
   border-color: var(--iris);
   box-shadow: var(--ring);
   background: var(--surface);
-}
-.login-code {
-  font-family: var(--mono);
-  letter-spacing: 0.3em;
-  font-size: 1.2rem;
-  text-align: center;
 }
 .login-btn {
   margin-top: 0.3rem;
