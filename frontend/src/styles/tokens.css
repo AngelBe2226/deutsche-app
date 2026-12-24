@@ -99,6 +99,11 @@
   --topbar-bg:rgba(244,234,208,.86);
   --edge:1.5px solid var(--ink);   /* borde de «pegatina» */
 
+  /* Tinta y papel FIJOS: para piezas de color propio (amarillo, pestañas,
+     «pegatinas») que no cambian en modo oscuro. No se redefinen en oscuro. */
+  --ink-fixed:#1B1712;
+  --paper-fixed:#FFF9EA;
+
   /* Escala tipográfica (rem). Todo font-size nuevo usa uno de estos tokens.
      --fs-2xs es el MÍNIMO: nada de texto por debajo de 12 px. */
   --fs-2xs:0.75rem;   /* 12 px · etiquetas, contadores, mono en mayúsculas */

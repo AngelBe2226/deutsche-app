@@ -7,8 +7,10 @@
 //     el del interruptor manual) son idénticos.
 //  2. Contraste WCAG AA de los tokens de texto sobre todas las superficies,
 //     en claro y en oscuro: texto ≥ 4,5:1, estrella/iconos ≥ 3:1.
-//  3. Ninguna clave nueva de emoji como icono en los componentes (usar SVG de
+//  3. Ningún emoji como icono en los componentes (usar SVG de
 //     components/Icons.jsx).
+//  4. Trinquete: font-size sin token, colores literales y !important no
+//     pueden aumentar (scripts/design-baseline.json).
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -104,6 +106,39 @@ for await (const f of walk(src)) {
       }
     }
   });
+}
+
+// ---- 4. trinquete: la deuda de estilos no puede crecer ---------------------
+// Cuenta en app.css y gateway.css los font-size sin token, los colores
+// literales (#hex) y los !important. Si sube alguno, falla. Si baja, se fija
+// la nueva cifra con:  npm run check -- --update
+const baselinePath = path.join(here, "design-baseline.json");
+let css = "";
+for (const f of ["app.css", "gateway.css"]) css += await readFile(path.join(src, "styles", f), "utf8");
+css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+const counts = {
+  "font-size sin token": (css.match(/font-size:\s*(?!var\(|inherit|clamp\()[^;]+;/g) || []).length,
+  "colores literales (#hex)": (css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length,
+  "!important": (css.match(/!important/g) || []).length,
+};
+const { writeFile } = await import("node:fs/promises");
+let baseline = {};
+try {
+  baseline = JSON.parse(await readFile(baselinePath, "utf8"));
+} catch {
+  /* primera vez: se crea */
+}
+if (process.argv.includes("--update") || !Object.keys(baseline).length) {
+  await writeFile(baselinePath, JSON.stringify(counts, null, 2) + "\n");
+  console.log("[check-design] Línea base actualizada:", counts);
+  baseline = counts;
+}
+for (const [k, v] of Object.entries(counts)) {
+  if (v > (baseline[k] ?? Infinity)) {
+    errors.push(`${k}: ${v} (máximo ${baseline[k]}). Usa los tokens de tokens.css en vez de valores sueltos.`);
+  } else if (v < baseline[k]) {
+    console.log(`[check-design] ${k} bajó de ${baseline[k]} a ${v}: fíjalo con «npm run check -- --update».`);
+  }
 }
 
 if (errors.length) {

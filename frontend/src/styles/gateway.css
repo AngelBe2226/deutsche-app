@@ -8,7 +8,7 @@
 
 ::selection {
   background: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 
 /* ---------- Tipografía de titulares ---------- */
@@ -84,8 +84,8 @@
 }
 .chip-solid {
   background: var(--yellow);
-  color: #1B1712;
-  border-color: #1B1712;
+  color: var(--ink-fixed);
+  border-color: var(--ink-fixed);
 }
 .chip-light {
   background: transparent;
@@ -97,14 +97,14 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.65rem 1.25rem;
-  border: 1.5px solid #1B1712;
+  border: 1.5px solid var(--ink-fixed);
   border-radius: 999px;
-  background: #FFF9EA;
-  color: #1B1712;
+  background: var(--paper-fixed);
+  color: var(--ink-fixed);
   font-weight: 600;
   font-size: 0.92rem;
   cursor: pointer;
-  box-shadow: 0 3px 0 #1B1712;
+  box-shadow: 0 3px 0 var(--ink-fixed);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .btn-pill.ghost {
@@ -156,8 +156,8 @@
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 400;
-  box-shadow: 0 2px 0 #1B1712;
-  border: 1.5px solid #1B1712;
+  box-shadow: 0 2px 0 var(--ink-fixed);
+  border: 1.5px solid var(--ink-fixed);
 }
 .brand-name {
   font-family: var(--serif);
@@ -181,11 +181,11 @@
 }
 .nav-pin.current {
   background: var(--yellow);
-  color: #1B1712;
-  border-color: #1B1712;
+  color: var(--ink-fixed);
+  border-color: var(--ink-fixed);
 }
 .nav-pin.current svg {
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 .nav-label {
   font-family: var(--mono);
@@ -221,8 +221,8 @@
 }
 .crumb-num {
   background: var(--yellow);
-  color: #1B1712;
-  border-color: #1B1712;
+  color: var(--ink-fixed);
+  border-color: var(--ink-fixed);
 }
 
 /* Páginas anchas (Inicio y Recorrido) */
@@ -233,20 +233,20 @@
 /* ---------- Cabecera de bloque: tarjeta amarilla ---------- */
 .block-page .hero {
   background: var(--yellow);
-  color: #1B1712;
-  border: 1.5px solid #1B1712;
+  color: var(--ink-fixed);
+  border: 1.5px solid var(--ink-fixed);
   border-radius: var(--r-xl);
   padding: 1.6rem 1.8rem 1.4rem;
-  box-shadow: 0 4px 0 #1B1712;
+  box-shadow: 0 4px 0 var(--ink-fixed);
   margin-bottom: 2.2rem;
 }
 .hero-glow {
   display: none;
 }
 .block-kicker {
-  background: #FFF9EA;
-  color: #1B1712;
-  border: 1.5px solid #1B1712;
+  background: var(--paper-fixed);
+  color: var(--ink-fixed);
+  border: 1.5px solid var(--ink-fixed);
   box-shadow: none;
 }
 .kicker-dot {
@@ -257,7 +257,7 @@
   font-size: clamp(2.4rem, 1.6rem + 3vw, 3.9rem);
   line-height: 0.98;
   letter-spacing: -0.005em;
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 .block-page .hero .block-intro {
   color: #3A3226;
@@ -267,9 +267,9 @@
 }
 .block-page .hero .stat-card,
 .block-page .hero .legend {
-  background: #FFF9EA;
-  color: #1B1712;
-  border: 1.5px solid #1B1712;
+  background: var(--paper-fixed);
+  color: var(--ink-fixed);
+  border: 1.5px solid var(--ink-fixed);
   box-shadow: none;
 }
 .block-page .hero .stat-label,
@@ -278,7 +278,7 @@
 }
 .block-page .hero .stat-icon {
   background: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 .block-page .hero .ring-track {
   stroke: #E9DDB8;
@@ -383,8 +383,8 @@ button.bento-card {
 }
 .tone-yellow {
   background: var(--yellow);
-  color: #1B1712;
-  border-color: #1B1712;
+  color: var(--ink-fixed);
+  border-color: var(--ink-fixed);
 }
 .tone-cream {
   background: var(--surface);
@@ -600,8 +600,8 @@ button.bento-card {
 }
 .process-card:nth-child(2) {
   background: var(--yellow);
-  color: #1B1712;
-  border-color: #1B1712;
+  color: var(--ink-fixed);
+  border-color: var(--ink-fixed);
 }
 .process-n {
   font-family: var(--mono);
@@ -625,7 +625,7 @@ button.bento-card {
 }
 
 /* Carpetas apiladas con pestañas de color */
-.tab-yellow { --tab-bg: var(--tab-yellow); --tab-ink: #1B1712; }
+.tab-yellow { --tab-bg: var(--tab-yellow); --tab-ink: var(--ink-fixed); }
 .tab-red    { --tab-bg: var(--tab-red);    --tab-ink: #FFFFFF; }
 .tab-green  { --tab-bg: var(--tab-green);  --tab-ink: #FFFFFF; }
 .tab-blue   { --tab-bg: var(--tab-blue);   --tab-ink: #FFFFFF; }
@@ -767,10 +767,10 @@ button.bento-card {
   gap: 0.5rem;
   min-height: 132px;
   padding: 0.9rem 1rem 1rem;
-  border: 1.5px solid #1B1712;
+  border: 1.5px solid var(--ink-fixed);
   border-radius: 18px;
-  background: #FFF9EA;
-  color: #1B1712;
+  background: var(--paper-fixed);
+  color: var(--ink-fixed);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -896,7 +896,7 @@ button.bento-card {
   cursor: pointer;
   background: var(--tab-bg);
   color: var(--tab-ink);
-  border-color: #1B1712;
+  border-color: var(--ink-fixed);
 }
 .chip-tab:hover {
   transform: translateY(-1px);
@@ -911,7 +911,7 @@ button.bento-card {
   margin-right: 0.45em;
   border-radius: 4px;
   background: var(--tab-bg);
-  border: 1.5px solid #1B1712;
+  border: 1.5px solid var(--ink-fixed);
   vertical-align: 0.08em;
 }
 .temario-theme .block-card {
@@ -1026,11 +1026,11 @@ button.bento-card {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1.1rem 0.42rem 1rem;
-  border: 1.5px solid #1B1712;
+  border: 1.5px solid var(--ink-fixed);
   border-bottom: 0;
   border-radius: 14px 14px 0 0;
   background: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   font-weight: 600;
@@ -1046,7 +1046,7 @@ button.bento-card {
   height: 0.72rem;
   border-radius: 3px;
   background: var(--tab-bg);
-  border: 1.5px solid #1B1712;
+  border: 1.5px solid var(--ink-fixed);
 }
 .block-page .hero .hl-inline-star {
   color: #B8151B;
@@ -1182,10 +1182,10 @@ button.bento-card {
 /* ---------- Portada del bloque: siempre «papel», también en modo oscuro ---------- */
 .block-page .hero {
   color-scheme: light;
-  --surface: #FFF9EA;
+  --surface: var(--paper-fixed);
   --surface-2: #FAF0D6;
   --surface-3: #F0E3BF;
-  --ink: #1B1712;
+  --ink: var(--ink-fixed);
   --ink-soft: #4D453A;
   --ink-faint: #6A604E;
   --red-text: #B8151B;
@@ -1232,7 +1232,7 @@ button.bento-card {
 }
 .rule-box > .rule-tag {
   background: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 .note > .note-tag {
   background: var(--tone);
@@ -1286,7 +1286,7 @@ button.bento-card {
   transform: none;
   background: var(--yellow);
   border-color: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
 }
 .ex-tools:not(:empty) + .examples {
   position: relative;
@@ -1302,7 +1302,7 @@ button.bento-card {
 .table-wrap thead th,
 .table-wrap th {
   background: var(--yellow);
-  color: #1B1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   letter-spacing: 0.04em;
 }
@@ -1380,7 +1380,7 @@ button.bento-card,
   }
   /* La tarjeta de bloque es de papel también en modo oscuro: borde negro */
   .block-card:hover {
-    border-color: #1b1712;
+    border-color: var(--ink-fixed);
   }
   .level-folder:hover {
     transform: translateY(-4px);
@@ -1397,13 +1397,13 @@ button.bento-card,
   .pager-card:hover,
   .pager-card:hover .pager-dir,
   .pager-card:hover .pager-num {
-    color: #1b1712;
+    color: var(--ink-fixed);
   }
 
   /* Botones */
   .btn-pill:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 0 #1b1712;
+    box-shadow: 0 5px 0 var(--ink-fixed);
   }
   .primary-btn:hover:not(:disabled),
   .produce .save:hover:not(:disabled) {
@@ -1424,8 +1424,8 @@ button.bento-card,
   }
   .opts button:hover:not(:disabled) .opt-key {
     background: var(--yellow);
-    border-color: #1b1712;
-    color: #1b1712;
+    border-color: var(--ink-fixed);
+    color: var(--ink-fixed);
   }
 
   /* Chips y botones pequeños: subrayador amarillo */
@@ -1469,7 +1469,7 @@ button.bento-card:active,
 }
 .btn-pill:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #1b1712;
+  box-shadow: 0 1px 0 var(--ink-fixed);
   transition-duration: 0.08s;
 }
 .primary-btn:active:not(:disabled),
@@ -1624,7 +1624,7 @@ button.bento-card:focus-visible,
   padding: 0 0.4rem;
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   letter-spacing: 0.04em;
@@ -1711,14 +1711,14 @@ button.bento-card:focus-visible,
   vertical-align: 0.1em;
 }
 .sec-chip.active {
-  border-color: #1b1712;
+  border-color: var(--ink-fixed);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-weight: 650;
   box-shadow: 0 3px 0 var(--ink);
 }
 .sec-chip.active .sec-chip-idx {
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 @media (hover: hover) {
   .sec-chip:not(.active):hover {
@@ -1790,12 +1790,12 @@ button.bento-card:focus-visible,
     transform: translateY(-4px);
     border-color: var(--ink);
     background: var(--yellow);
-    color: #1b1712;
+    color: var(--ink-fixed);
     box-shadow: 0 5px 0 var(--ink);
   }
   .sec-nav-btn:hover .sec-nav-dir,
   .sec-nav-btn:hover .sec-nav-idx {
-    color: #1b1712;
+    color: var(--ink-fixed);
   }
 }
 .sec-nav-btn:active {
@@ -2016,19 +2016,19 @@ button.bento-card:focus-visible,
 }
 .lx-chunk {
   padding: 0.4rem 0.7rem;
-  border: 1.5px solid #1b1712;
+  border: 1.5px solid var(--ink-fixed);
   border-radius: 10px;
   font-family: var(--mono);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1b1712;
-  box-shadow: 0 2px 0 #1b1712;
+  color: var(--ink-fixed);
+  box-shadow: 0 2px 0 var(--ink-fixed);
 }
 .lx-chunk--0 { background: var(--yellow); }
 .lx-chunk--1 { background: var(--tab-red); color: #FFFFFF; }
-.lx-chunk--2 { background: color-mix(in srgb, var(--tab-blue) 30%, #fff9ea); }
-.lx-chunk--3 { background: color-mix(in srgb, var(--tab-green) 30%, #fff9ea); }
-.lx-chunk--4 { background: color-mix(in srgb, var(--tab-purple) 28%, #fff9ea); }
+.lx-chunk--2 { background: color-mix(in srgb, var(--tab-blue) 30%, var(--paper-fixed)); }
+.lx-chunk--3 { background: color-mix(in srgb, var(--tab-green) 30%, var(--paper-fixed)); }
+.lx-chunk--4 { background: color-mix(in srgb, var(--tab-purple) 28%, var(--paper-fixed)); }
 .lx-op {
   font-family: var(--mono);
   font-weight: 700;
@@ -2152,14 +2152,14 @@ button.bento-card:focus-visible,
 .lx-tl-now { stroke: var(--red); stroke-width: 2; stroke-dasharray: 5 4; }
 .lx-tl-nowt { fill: var(--red); font: 700 13px var(--mono); }
 .lx-tl-lbl { fill: var(--ink-faint); font: 12px var(--mono); }
-.lx-tl-span { fill: var(--yellow); stroke: #1b1712; stroke-width: 1.5; }
+.lx-tl-span { fill: var(--yellow); stroke: var(--ink-fixed); stroke-width: 1.5; }
 .lx-tl-span--1 { fill: var(--tab-blue); }
 .lx-tl-span--2 { fill: var(--tab-green); }
 .lx-tl-span--3 { fill: var(--tab-purple); }
 .lx-tl-span.is-dashed { fill: none; stroke: var(--ink); stroke-dasharray: 5 4; }
 .lx-tl-slbl,
 .lx-tl-plbl { fill: var(--ink); font: 600 13px var(--display); }
-.lx-tl-pt { fill: var(--red); stroke: #1b1712; stroke-width: 1.5; }
+.lx-tl-pt { fill: var(--red); stroke: var(--ink-fixed); stroke-width: 1.5; }
 
 /* Barras */
 .lx-bar {
@@ -2207,7 +2207,7 @@ button.bento-card:focus-visible,
   padding: 0.12rem 0.5rem;
   border-radius: 6px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   font-weight: 600;
@@ -2318,7 +2318,7 @@ button.bento-card:focus-visible,
 .pill.active {
   border-color: var(--ink);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   box-shadow: 0 3px 0 var(--ink);
 }
 .pill-tabs--sm {
@@ -2342,7 +2342,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 6px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
@@ -2500,7 +2500,7 @@ button.bento-card:focus-visible,
 .vocab-mark.on {
   border-color: var(--ink);
   background: var(--tab-green);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 .vocab-groups {
   display: grid;
@@ -2520,7 +2520,7 @@ button.bento-card:focus-visible,
   padding: 0.7rem 0.95rem;
   border-bottom: 1.5px solid var(--ink);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 .vocab-group header b {
   font-family: var(--serif);
@@ -2530,12 +2530,12 @@ button.bento-card:focus-visible,
 .vocab-group header > span {
   font-size: 0.82rem;
 }
-.vg-insep header { background: color-mix(in srgb, var(--tab-blue) 35%, #fff9ea); }
-.vg-both header { background: color-mix(in srgb, var(--tab-purple) 32%, #fff9ea); }
+.vg-insep header { background: color-mix(in srgb, var(--tab-blue) 35%, var(--paper-fixed)); }
+.vg-both header { background: color-mix(in srgb, var(--tab-purple) 32%, var(--paper-fixed)); }
 .vg-type {
   margin-right: 0.3rem;
   padding: 0.05rem 0.4rem;
-  border: 1.5px solid #1b1712;
+  border: 1.5px solid var(--ink-fixed);
   border-radius: 6px;
   font-family: var(--mono);
   font-size: var(--fs-2xs);
@@ -2637,7 +2637,7 @@ button.bento-card:focus-visible,
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   background: var(--tab-green);
-  color: #fff9ea;
+  color: var(--paper-fixed);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2685,7 +2685,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: var(--r-lg);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   box-shadow: 0 4px 0 var(--ink);
 }
 .comp-player--read {
@@ -2698,9 +2698,9 @@ button.bento-card:focus-visible,
   width: 3.1rem;
   height: 3.1rem;
   flex-shrink: 0;
-  border: 2px solid #1b1712;
+  border: 2px solid var(--ink-fixed);
   border-radius: 50%;
-  background: #1b1712;
+  background: var(--ink-fixed);
   color: var(--yellow);
   font-size: 1.15rem;
   cursor: pointer;
@@ -2708,7 +2708,7 @@ button.bento-card:focus-visible,
 }
 .comp-play.is-on {
   background: var(--red-fill);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 @media (hover: hover) {
   .comp-play:hover {
@@ -2725,7 +2725,7 @@ button.bento-card:focus-visible,
 }
 .comp-rate {
   display: inline-flex;
-  border: 1.5px solid #1b1712;
+  border: 1.5px solid var(--ink-fixed);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -2743,7 +2743,7 @@ button.bento-card:focus-visible,
   cursor: pointer;
 }
 .comp-rate button.active {
-  background: #1b1712;
+  background: var(--ink-fixed);
   color: var(--yellow);
 }
 .comp-rate button:disabled {
@@ -2853,7 +2853,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2892,11 +2892,11 @@ button.bento-card:focus-visible,
 }
 .shadow-btn.is-main {
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 .shadow-btn.is-stop {
   background: var(--red-fill);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 @media (hover: hover) {
   .shadow-btn:hover {
@@ -2939,7 +2939,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -3023,7 +3023,7 @@ button.bento-card:focus-visible,
 }
 .say-btn.is-on {
   background: var(--red-fill);
-  color: #fff9ea;
+  color: var(--paper-fixed);
   animation: say-pulse 1.2s ease-in-out infinite;
 }
 @keyframes say-pulse {
@@ -3059,7 +3059,7 @@ button.bento-card:focus-visible,
   border-radius: 6px;
   font-family: var(--mono);
   font-weight: 700;
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 .is-great .say-score { background: var(--tab-green); }
 .is-good .say-score { background: var(--tab-orange, #d98a1e); }
@@ -3190,7 +3190,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font: inherit;
   font-family: var(--sans, inherit);
   font-size: 0.78rem;
@@ -3201,7 +3201,7 @@ button.bento-card:focus-visible,
 }
 .lit-play.is-on {
   background: var(--red-fill);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 .lit-analysis {
   display: grid;
@@ -3403,11 +3403,11 @@ button.bento-card:focus-visible,
 }
 .pron-opt.is-right {
   background: var(--tab-green);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 .pron-opt.is-wrong {
   background: var(--red-fill);
-  color: #fff9ea;
+  color: var(--paper-fixed);
 }
 .pron-opt.is-right small,
 .pron-opt.is-wrong small {
@@ -3614,7 +3614,7 @@ button.bento-card:focus-visible,
 }
 .xp-card-done.is-low {
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 
 /* Parte */
@@ -3713,7 +3713,7 @@ button.bento-card:focus-visible,
   border: 2px solid var(--ink);
   border-radius: 7px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-weight: 700;
 }
@@ -4148,7 +4148,7 @@ button.bento-card:focus-visible,
   bottom: 0;
   width: 100%;
   height: 3px;
-  background: #1b1712;
+  background: var(--ink-fixed);
   transform-origin: left center;
   transform: scaleX(var(--read, 0));
 }
@@ -4457,14 +4457,14 @@ button.bento-card:focus-visible,
 .rail-next.is-ready,
 .rail-chapter.is-ready {
   border-style: solid;
-  border-color: #1b1712;
+  border-color: var(--ink-fixed);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   box-shadow: 0 3px 0 var(--ink);
 }
 .rail-next.is-ready span,
 .rail-chapter.is-ready span {
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 @media (hover: hover) {
   .rail-next:hover,
@@ -4778,7 +4778,7 @@ button.bento-card:focus-visible,
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-weight: 600;
   box-shadow: 0 3px 0 var(--ink);
   cursor: pointer;
@@ -4827,13 +4827,13 @@ button.bento-card:focus-visible,
   min-width: 8.5rem;
   padding: 0.9rem 1rem;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   border: 2px solid var(--ink);
   border-radius: var(--r);
   animation: pl-pop 0.5s var(--ease-spring);
 }
 .pl-level .mono-label {
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 .pl-level-big {
   font-family: var(--serif);
@@ -5100,7 +5100,7 @@ button.bento-card:focus-visible,
   height: 6px;
 }
 .tv-card.is-de::before {
-  background: linear-gradient(90deg, #1b1712 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
+  background: linear-gradient(90deg, var(--ink-fixed) 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
 }
 .tv-card.is-ch::before {
   background: #d52b1e;
@@ -5211,7 +5211,7 @@ button.bento-card:focus-visible,
   border-radius: 50%;
   background: var(--yellow);
   border: 2px solid var(--ink);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -5285,7 +5285,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -5298,7 +5298,7 @@ button.bento-card:focus-visible,
   width: 1.3rem;
   height: 1.3rem;
   border-radius: 50%;
-  background: #1b1712;
+  background: var(--ink-fixed);
   color: var(--yellow);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -5500,7 +5500,7 @@ button.bento-card:focus-visible,
 }
 .rt-task.is-now .rt-go {
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 .rt-today-foot {
   display: flex;
@@ -5682,7 +5682,7 @@ button.bento-card:focus-visible,
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
@@ -5783,7 +5783,7 @@ button.bento-card:focus-visible,
   background: #d52b1e;
 }
 .ht-fact.is-de::before {
-  background: linear-gradient(90deg, #1b1712 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
+  background: linear-gradient(90deg, var(--ink-fixed) 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
 }
 .ht-fact-q {
   font-weight: 600;
@@ -5981,7 +5981,7 @@ button.bento-card:focus-visible,
 .cv-msg.is-you .cv-bubble {
   border-radius: 16px 16px 4px 16px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
 }
 .cv-msg.is-you.is-miss .cv-bubble {
   background: var(--warn-bg);
@@ -6080,7 +6080,7 @@ button.bento-card:focus-visible,
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   box-shadow: 0 3px 0 var(--ink);
   cursor: pointer;
   transition: transform var(--hover-t) var(--ease-out), box-shadow var(--hover-t);
@@ -6362,7 +6362,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   background: var(--yellow);
-  color: #1b1712;
+  color: var(--ink-fixed);
   font: inherit;
   font-size: 0.86rem;
   cursor: pointer;
@@ -6940,7 +6940,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   flex-shrink: 0;
   width: 8px;
   height: 8px;
-  border: 1px solid #1b1712;
+  border: 1px solid var(--ink-fixed);
   border-radius: 2px;
   background: var(--yellow);
   transition: transform 0.35s var(--ease-spring);
@@ -7151,3 +7151,10 @@ html[data-vt="stage"]::view-transition-new(page) {
   }
 }
 .load-error { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+
+/* Tarjetas de cifras en móvil: menos relleno e icono algo menor para que la
+   etiqueta («aprendidas», «fallos registrados») quepa sin partirse. */
+@media (max-width: 480px) {
+  .stat-cards .stat-card { padding: 0.75rem 0.8rem; gap: 0.6rem; }
+  .stat-cards .stat-card .stat-icon { width: 34px; height: 34px; }
+}

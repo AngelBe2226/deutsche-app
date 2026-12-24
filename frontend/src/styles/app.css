@@ -572,9 +572,11 @@ kbd {
 .stat-label {
   font-size: 0.78rem;
   color: var(--ink-faint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Dos líneas antes que cortar la etiqueta («fallos registrados»); si una
+     palabra no cabe, se divide por sílabas (lang="es"), nunca a mitad. */
+  line-height: 1.25;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .stat-levels {
   display: flex;
@@ -1886,7 +1888,7 @@ b.hl,
     grid-template-columns: 1fr 1fr;
   }
   .stat-bar {
-    grid-template-columns: 1fr 70px 70px;
+    grid-template-columns: 1fr 70px auto;
     gap: 0.5rem;
   }
   .pager {
