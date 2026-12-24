@@ -615,7 +615,7 @@ button.bento-card {
 .process-n {
   font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
 }
 .process-de {
   font-size: 2rem;
@@ -793,7 +793,7 @@ button.bento-card {
 .block-card-order {
   font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
 }
 .block-card-title {
   font-family: var(--serif);
@@ -1133,14 +1133,21 @@ button.bento-card {
   box-shadow: none;
   font-weight: 600;
 }
+/* Pestañas inactivas: color rebajado con el papel (no con opacidad, que
+   bajaba el contraste del texto a ~2:1). */
+.hl-filter:not(.on) {
+  background: color-mix(in srgb, var(--tab-bg) 38%, var(--surface));
+  color: var(--ink);
+}
 .hl-filter {
-  opacity: 0.55;
   transform: translateY(5px);
-  transition: opacity 0.15s, transform 0.15s;
+  transition: background-color 0.2s, transform 0.2s var(--ease-out);
 }
 .hl-filter:hover:not(:disabled) {
-  opacity: 0.9;
   transform: translateY(2px);
+}
+.hl-filter:not(.on) .hl-filter-count {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .hl-filter.on,
 .hl-filter.on:hover {
@@ -1233,6 +1240,7 @@ button.bento-card {
   --ink: #1B1712;
   --ink-soft: #4D453A;
   --ink-faint: #6A604E;
+  --red-text: #B8151B;
   --line: #E6D9B5;
   --line-strong: #CDBB8C;
   --role-nom: #1D4ED8;
@@ -1976,7 +1984,7 @@ button.bento-card:focus-visible,
 .lx-es {
   display: block;
   font-size: 0.86rem;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 .lx-de {
   font-weight: 500;
@@ -7165,4 +7173,10 @@ html[data-vt="stage"]::view-transition-new(page) {
     display: inline-flex;
     align-items: center;
   }
+}
+
+/* Tarjeta «hecho» (verde): en oscuro el verde es claro → texto oscuro. */
+:root[data-theme="dark"] .xp-card-done:not(.is-low) { color: #15120D; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .xp-card-done:not(.is-low) { color: #15120D; }
 }

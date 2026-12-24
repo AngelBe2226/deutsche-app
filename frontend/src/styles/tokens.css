@@ -15,6 +15,9 @@
   --ink:#1B1712;
   --ink-soft:#4D453A;
   --ink-faint:#6A604E;
+  /* Texto atenuado que funciona sobre CUALQUIER superficie (también las de
+     color o las «papel» que no cambian en oscuro): el color del texto al 72 %. */
+  --ink-dim:color-mix(in srgb, currentColor 72%, transparent);
   --line:#E6D9B5;
   --line-strong:#CDBB8C;
 

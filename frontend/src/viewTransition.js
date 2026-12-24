@@ -20,7 +20,11 @@ export function viewTransition(update) {
   html.dataset.vt = kind;
   const t = document.startViewTransition(() => flushSync(update));
   running = t;
-  t.finished.finally(() => {
+  // Si otra transición la interrumpe, «ready» se rechaza con AbortError:
+  // es esperado, así que se silencia para no ensuciar la consola.
+  t.ready.catch(() => {});
+  t.updateCallbackDone.catch(() => {});
+  t.finished.catch(() => {}).finally(() => {
     if (running === t) {
       running = null;
       delete html.dataset.vt;
