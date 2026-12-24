@@ -249,3 +249,10 @@ export const IconCloudUp = (p) => (
     <path d="M12 12v8M9 15l3-3 3 3" />
   </Svg>
 );
+export const IconShuffle = (p) => (
+  <Svg {...p}>
+    <path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21" />
+    <path d="M3 17h3.5c1.4 0 2.4-.5 3.3-1.4M14.2 8.4c.9-.9 1.9-1.4 3.3-1.4H21" />
+    <path d="M18 4l3 3-3 3M18 14l3 3-3 3" />
+  </Svg>
+);

@@ -98,6 +98,29 @@
   --ring:0 0 0 2.5px var(--ink);   /* foco: tinta, ≥3:1 en ambos modos */
   --topbar-bg:rgba(244,234,208,.86);
   --edge:1.5px solid var(--ink);   /* borde de «pegatina» */
+
+  /* Escala tipográfica (rem). Todo font-size nuevo usa uno de estos tokens.
+     --fs-2xs es el MÍNIMO: nada de texto por debajo de 12 px. */
+  --fs-2xs:0.75rem;   /* 12 px · etiquetas, contadores, mono en mayúsculas */
+  --fs-xs:0.82rem;    /* 13 px · texto secundario, chips */
+  --fs-sm:0.9rem;     /* 14,4 px · ayudas, notas */
+  --fs-md:1rem;       /* 16 px · texto base */
+  --fs-lg:1.15rem;    /* 18,4 px · destacados */
+  --fs-xl:1.45rem;    /* 23 px · subtítulos */
+  --fs-2xl:2rem;      /* 32 px · títulos de sección */
+  --fs-display:clamp(2.4rem, 6vw, 4rem); /* portadas */
+
+  /* Espaciado (múltiplos de 4 px) */
+  --sp-1:0.25rem; --sp-2:0.5rem; --sp-3:0.75rem; --sp-4:1rem;
+  --sp-5:1.25rem; --sp-6:1.5rem; --sp-8:2rem; --sp-10:2.5rem; --sp-12:3rem;
+
+  /* Movimiento: duraciones y curvas comunes */
+  --dur-fast:150ms;   /* hover, foco */
+  --dur-base:220ms;   /* aparecer, plegar */
+  --dur-slow:420ms;   /* transiciones de página */
+  --hover-t:0.26s;    /* hover de tarjetas y botones */
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Modo oscuro: «cuaderno de noche». Sigue al sistema salvo tema fijado. */
@@ -115,7 +138,7 @@
     --line-strong:#4A4132;
     --red:#FF4B3E;
     --red-ink:#FF7A6E;
-    --red-text:#FF4B3E;
+    --red-text:#FF5A4C;
     --red-fill:#C8322A;
     --yellow:#FFD23F;
     --yellow-soft:#5C4B12;
@@ -167,7 +190,7 @@
   --line-strong:#4A4132;
   --red:#FF4B3E;
   --red-ink:#FF7A6E;
-  --red-text:#FF4B3E;
+  --red-text:#FF5A4C;
   --red-fill:#C8322A;
   --yellow:#FFD23F;
   --yellow-soft:#5C4B12;

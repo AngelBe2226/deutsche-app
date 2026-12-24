@@ -4,6 +4,7 @@ import { useShownSection } from "./ScrollCues";
 import { useProgress } from "../progress";
 import { stageOf } from "../data/journey";
 import ProgressRing from "./ProgressRing";
+import { fmtPct } from "../format";
 
 // Mapa de lectura (columna derecha en pantallas anchas). Tres escalas a la
 // vez, de lo cercano a lo lejano:
@@ -113,7 +114,7 @@ export default function ReadingRail({ block, index, stats, next, onSelectBlock }
           <div className="rail-overall">
             <ProgressRing pct={overall} size={30} stroke={3.5} />
             <span>
-              <b>{overall} %</b> del temario dominado
+              <b>{fmtPct(overall)}</b> del temario dominado
               {stage && (
                 <>
                   <br />

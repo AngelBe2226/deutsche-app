@@ -3,6 +3,7 @@ import RichText from "./RichText";
 import SpeakButton from "./SpeakButton";
 import { plainText, speakSequence, useTTS } from "../tts";
 import { IconSpeaker } from "./Icons";
+import { fmtPct } from "../format";
 
 // Diálogo con turnos por rol. Esquema (en la sección, campo `dialog`):
 //   { id, setting, roles: { R: { name, label } , G: {...} },
@@ -145,7 +146,7 @@ function GapTurn({ line }) {
           {text.trim() && (
             <div className="gap-yours">
               <span className={"gap-score " + (score >= 0.8 ? "ok" : score >= 0.5 ? "mid" : "low")}>
-                {Math.round(score * 100)} %
+                {fmtPct(Math.round(score * 100))}
               </span>
               {text}
             </div>

@@ -75,7 +75,7 @@ export const TOOLS_BLOCKS = ["19", "20"];
 // Cómo se estudia cada tema (el «proceso»): igual en todas las etapas.
 export const PROCESS = [
   { n: "01", de: "Verstehen", es: "Entiende la regla", text: "Lee la regla y los colores: cada caso y cada función tiene el suyo." },
-  { n: "02", de: "Hören", es: "Escucha y repite", text: "Pulsa 🔊 en los ejemplos y repítelos en voz alta, a velocidad normal o lenta." },
+  { n: "02", de: "Hören", es: "Escucha y repite", text: "Pulsa el altavoz de los ejemplos y repítelos en voz alta, a velocidad normal o lenta." },
   { n: "03", de: "Üben", es: "Practica", text: "Responde los ejercicios del final de cada epígrafe: cada respuesta trae su explicación." },
   { n: "04", de: "Wiederholen", es: "Repasa", text: "El Repaso te devuelve lo que falló, justo cuando estás a punto de olvidarlo." },
 ];

@@ -1,6 +1,7 @@
 import { STAGES, currentStage, openStage, stageOf, stageProgress } from "../data/journey";
 import { IconArrowRight, IconBook, IconRotate, IconStar } from "../components/Icons";
 import { Suspense, lazy } from "react";
+import { fmtPct } from "../format";
 // «Hoy» calcula el plan con exámenes, trivia y vocabulario: va en su propio trozo.
 const HomeToday = lazy(() => import("../components/HomeToday"));
 
@@ -102,7 +103,7 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
         </button>
         <section className="bento-card tone-ink home-overall">
           <span className="mono-label">Dominado en total</span>
-          <span className="display-num">{overall}%</span>
+          <span className="display-num">{fmtPct(overall)}</span>
           <span className="bento-sub">
             {correct} de {total} ejercicios
           </span>
@@ -147,7 +148,7 @@ export default function HomePanel({ index, stats, dueCount, lastBlock, onSelectB
                 <span className="level-card-es">{s.es}</span>
                 <span className="level-folder-foot">
                   {s.id === stage.id ? <span className="folder-now">estás aquí</span> : <span>{s.blocks.length} bloques</span>}
-                  <span>{p.pct}%</span>
+                  <span>{fmtPct(p.pct)}</span>
                 </span>
                 <span className="j-bar">
                   <span style={{ width: p.pct + "%" }} />

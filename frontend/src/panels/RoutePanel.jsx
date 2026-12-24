@@ -4,6 +4,7 @@ import { BANDS, BAND_INFO } from "../data/placement";
 import { useProgress } from "../progress";
 import { goTo } from "../navigate";
 import { openExamPart } from "./ExamsPanel";
+import { fmtPct } from "../format";
 
 // Tu ruta y el plan de hoy (route.js). Sin prueba de nivel, primero se pide
 // el nivel; después: el plan del día arriba y la ruta completa debajo.
@@ -183,7 +184,7 @@ function RouteMap({ route, placement }) {
           <p className="pl-note">{BAND_INFO[to]?.can || "Pule registro, matiz y textos auténticos."}</p>
         </div>
         <div className="rt-map-pct">
-          <span className="rt-map-n">{pct}%</span>
+          <span className="rt-map-n">{fmtPct(pct)}</span>
           <span className="mono-label">
             {route.done} de {route.total} epígrafes
           </span>
@@ -250,7 +251,7 @@ function Group({ g, next }) {
                     <span className="rt-item-title">{it.title}</span>
                     <span className="rt-item-sub">
                       {it.why || it.blockTitle}
-                      {it.answered > 0 && ` · ${Math.round(it.acc * 100)} % de aciertos`}
+                      {it.answered > 0 && ` · ${fmtPct(Math.round(it.acc * 100))} de aciertos`}
                     </span>
                   </span>
                   {here && <span className="rt-here">Estás aquí</span>}

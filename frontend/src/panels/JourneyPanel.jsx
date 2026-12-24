@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PROCESS, STAGES, TOOLS_BLOCKS, currentStage, stageProgress, takeOpenStage } from "../data/journey";
 import { IconArrowRight } from "../components/Icons";
+import { fmtPct } from "../format";
 
 // Recorrido: proceso de estudio (cómo se trabaja cada tema) y el camino en
 // seis etapas, como carpetas apiladas con pestañas de color. Abrir una
@@ -118,7 +119,7 @@ export default function JourneyPanel({ index, stats, onSelectBlock }) {
                               </span>
                               <span className="block-card-title">{titles[b] || "…"}</span>
                               <span className="block-card-foot">
-                                {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${pct}% dominado`}
+                                {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${fmtPct(pct)} dominado`}
                                 <IconArrowRight size={14} />
                               </span>
                               {pct > 0 && (

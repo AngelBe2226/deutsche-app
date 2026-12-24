@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SpeakButton from "./SpeakButton";
+import { IconShuffle } from "./Icons";
 import { figurada } from "../figurada";
 import { MODALS, SUBJECTS, TYPES, VERBS, build } from "../data/builder";
 
@@ -78,7 +79,7 @@ export default function SentenceBuilder() {
           </button>
         ))}
         <button className="chip-btn sm" onClick={random}>
-          🎲 Al azar
+          <IconShuffle size={15} /> Al azar
         </button>
         <label className="builder-challenge">
           <input

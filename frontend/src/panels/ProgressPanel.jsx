@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 import { useProgress } from "../progress";
+import { fmtPct } from "../format";
 
 // Progreso agregado en todos los bloques de contenido. Carga el contenido de
 // cada bloque (para conocer la respuesta correcta de cada quiz) y lo compara
@@ -48,7 +49,7 @@ export default function ProgressPanel({ index }) {
   return (
     <div className="progress-panel">
       <div className="overall">
-        <span className="overall-pct">{pct}%</span>
+        <span className="overall-pct">{fmtPct(pct)}</span>
         <span className="overall-count">
           {stats.overallCorrect} / {stats.overallTotal} ejercicios correctos en total
         </span>
@@ -69,7 +70,7 @@ export default function ProgressPanel({ index }) {
                 <div className="fill" style={{ width: p + "%" }} />
               </div>
               <span className="pct">
-                {b.correct}/{b.total} · {p}%
+                {b.correct}/{b.total} · {fmtPct(p)}
               </span>
             </div>
           );

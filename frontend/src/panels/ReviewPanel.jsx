@@ -12,6 +12,7 @@ import {
   weakSpots,
 } from "../srs";
 import { IconArrowRight, IconCheck, IconRotate, IconTarget, IconX } from "../components/Icons";
+import { fmtPct } from "../format";
 
 const DAYS = ["hoy", "mañana"];
 // Los temas de vocabulario tienen idx "v-…": se muestran como «VOC».
@@ -267,7 +268,7 @@ function ReviewSession({ session, onExit, onGoToSection: goRaw }) {
       <article className="block-page">
         <div className="review-done">
           <div className="review-done-ring">
-            {total ? Math.round((score.right / total) * 100) : 0}%
+            {fmtPct(total ? Math.round((score.right / total) * 100) : 0)}
           </div>
           <h2>¡Sesión terminada!</h2>
           <p>

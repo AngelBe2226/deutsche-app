@@ -6,6 +6,7 @@ import { COUNTRIES, TOPICS, TRIVIA } from "../data/trivia";
 import { Flag } from "../panels/TriviaPanel";
 import RichText from "./RichText";
 import SpeakButton from "./SpeakButton";
+import { fmtPct } from "../format";
 
 // Inicio: el plan de hoy en pequeño y la curiosidad del día.
 export default function HomeToday({ index, dueCount }) {
@@ -84,7 +85,7 @@ function TodayCard({ index, dueCount }) {
         <span className="bento-title rt-complete">{plan.tasks.length ? "Plan de hoy hecho." : "Hoy no hay nada pendiente."}</span>
       )}
       <button className="link-btn ht-route" onClick={() => goTo("route")}>
-        Tu ruta {placement.level || "A0"} → {to} · {pct}% · ver el plan completo →
+        Tu ruta {placement.level || "A0"} → {to} · {fmtPct(pct)} · ver el plan completo →
       </button>
     </section>
   );

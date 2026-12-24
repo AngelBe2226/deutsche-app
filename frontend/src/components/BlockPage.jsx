@@ -8,6 +8,7 @@ import { IconLayers, IconRotate, IconTarget } from "./Icons";
 import { useProgress } from "../progress";
 import { stageOf } from "../data/journey";
 import { goTo } from "../navigate";
+import { fmtPct } from "../format";
 
 // Cada entrada de la leyenda puede declarar su rol gramatical ("role": "nom",
 // "akk", "dat"...) para que el punto de color coincida con el color real de
@@ -72,7 +73,7 @@ export default function BlockPage({ block, onReset, prev, next, onSelectBlock, i
             <div className="stat-card stat-progress">
               <ProgressRing pct={pct} size={44} stroke={4.5} />
               <div className="stat-body">
-                <div className="stat-value">{pct}%</div>
+                <div className="stat-value">{fmtPct(pct)}</div>
                 <div className="stat-label">
                   {correct}/{total} aciertos · {answered} respondidas
                 </div>

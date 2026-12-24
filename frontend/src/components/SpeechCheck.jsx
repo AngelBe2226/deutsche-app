@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { stop as stopAudio } from "../tts";
+import { fmtPct } from "../format";
 
 // «Dilo tú»: reconocimiento de voz del navegador (Web Speech API, de-DE).
 // Compara lo que entiende con la frase modelo palabra a palabra (subsecuencia
@@ -95,7 +96,7 @@ export default function SpeechCheck({ text, compact = false }) {
       {state === "error" && <span className="say-err">Sin micrófono o sin conexión.</span>}
       {result && (
         <div className={"say-result is-" + grade}>
-          <span className="say-score">{result.score}%</span>
+          <span className="say-score">{fmtPct(result.score)}</span>
           <span className="say-words">
             {result.tokens.map((w, k) => (
               <span key={k} className={result.ok[k] ? "say-ok" : "say-miss"}>

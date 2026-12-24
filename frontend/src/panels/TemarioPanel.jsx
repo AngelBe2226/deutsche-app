@@ -1,5 +1,6 @@
 import { THEMES } from "../data/temario";
 import { IconArrowRight } from "../components/Icons";
+import { fmtPct } from "../format";
 
 // Temario: todos los bloques en tarjetas, agrupados por tema. Cada tarjeta
 // abre su bloque; el número es el de siempre.
@@ -63,7 +64,7 @@ export default function TemarioPanel({ index, stats, onSelectBlock }) {
                     </span>
                     <span className="block-card-title">{byId[b].title}</span>
                     <span className="block-card-foot">
-                      {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${pct}% dominado`}
+                      {pct === null ? "Sin ejercicios" : pct === 0 ? "Sin empezar" : `${fmtPct(pct)} dominado`}
                       <IconArrowRight size={14} />
                     </span>
                     {pct > 0 && (

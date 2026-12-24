@@ -6,6 +6,7 @@ import RichText from "../components/RichText";
 import SpeakButton from "../components/SpeakButton";
 import Recorder from "../components/Recorder";
 import WriteCheck from "../components/WriteCheck";
+import { fmtPct } from "../format";
 
 // Simulacros de examen A2–C1. A diferencia de los quizzes del temario, aquí
 // no se ve nada hasta pulsar «Corregir», como en un examen. Cada parte guarda
@@ -133,7 +134,7 @@ export default function ExamsPanel() {
       </div>
       <p className="panel-note">
         Puedes hacer las partes en orden y con cronómetro, como en el examen, o sueltas. Como referencia, en los
-        certificados oficiales suele hacer falta en torno al <b>{PASS} %</b> en cada módulo. Los textos y tareas son
+        certificados oficiales suele hacer falta en torno al <b>{fmtPct(PASS)}</b> en cada módulo. Los textos y tareas son
         originales: imitan el formato, no copian exámenes reales.
       </p>
 
@@ -151,7 +152,7 @@ export default function ExamsPanel() {
               <span className="xp-card-es">{p.title}</span>
               {r && (
                 <span className={"xp-card-done" + (r.t && (r.c / r.t) * 100 < PASS ? " is-low" : "")}>
-                  {r.t ? `✓ ${r.c}/${r.t} · ${Math.round((r.c / r.t) * 100)} %` : "✓ hecha" + (r.n ? ` · ${r.self}/${r.n} en la autoevaluación` : "")}
+                  {r.t ? `✓ ${r.c}/${r.t} · ${fmtPct(Math.round((r.c / r.t) * 100))}` : "✓ hecha" + (r.n ? ` · ${r.self}/${r.n} en la autoevaluación` : "")}
                 </span>
               )}
             </button>
@@ -244,7 +245,7 @@ function Part({ part, exam, onBack, onNext }) {
               {score}/{items.length}
             </b>
             <span>
-              {Math.round((score / items.length) * 100)} % ·{" "}
+              {fmtPct(Math.round((score / items.length) * 100))} ·{" "}
               {(score / items.length) * 100 >= PASS ? "por encima de la referencia del 60 %" : "por debajo de la referencia del 60 %: repasa las explicaciones"}
             </span>
             <div className="vocab-actions">

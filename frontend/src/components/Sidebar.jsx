@@ -21,6 +21,7 @@ import {
   IconTarget, IconGauge, IconRoute, IconSparkle, IconChat, IconSpell,
   IconWave,
 } from "./Icons";
+import { fmtPct } from "../format";
 
 const PANEL_ICONS = {
   clock: IconClock,
@@ -311,7 +312,7 @@ export default function Sidebar({
         <div className="foot-card">
           <ProgressRing pct={overall} size={40} stroke={4} />
           <div>
-            <div className="foot-title">{overall}% dominado</div>
+            <div className="foot-title">{fmtPct(overall)} dominado</div>
             <div className="foot-sub">
               {correct} de {total} ejercicios
             </div>

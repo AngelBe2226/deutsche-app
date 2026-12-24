@@ -54,7 +54,7 @@
 }
 .mono-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   font-weight: 550;
   line-height: 1.3;
   white-space: nowrap;
@@ -167,7 +167,7 @@
 }
 .brand-sub {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -301,7 +301,7 @@
   background: var(--red-fill);
   border: 0;
   border-radius: 10px 10px 10px 2px;
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   height: 1.6rem;
 }
 .level-badge {
@@ -447,7 +447,7 @@ button.bento-card {
 
 .block-card-num {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   padding: 0.12rem 0.45rem;
   border-radius: 8px;
@@ -514,7 +514,7 @@ button.bento-card {
 }
 .level-card-pill {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
@@ -710,7 +710,7 @@ button.bento-card {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.03em;
 }
 .folder-now {
@@ -797,7 +797,7 @@ button.bento-card {
   justify-content: space-between;
   margin-top: auto;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: #5A4E3A;
 }
 .block-card-bar {
@@ -952,7 +952,7 @@ button.bento-card {
   border-radius: 12px 12px 0 0;
   background: var(--tab-bg);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -993,7 +993,7 @@ button.bento-card {
   padding-top: 0.9rem;
   padding-bottom: 0.4rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
 }
 .level-folder:focus-visible {
   outline: none;
@@ -1032,7 +1032,7 @@ button.bento-card {
   background: var(--yellow);
   color: #1B1712;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -1227,7 +1227,7 @@ button.bento-card {
   padding: 0.32rem 0.8rem 0.26rem 0.7rem;
   border-radius: 10px 10px 0 0;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
 }
 .rule-box > .rule-tag {
@@ -1317,11 +1317,7 @@ button.bento-card {
    Todo dentro de (hover: hover): en el iPhone el hover se quedaba pegado
    después de tocar. El :active (pulsar) sí vale en pantallas táctiles.
    ================================================================== */
-:root {
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --hover-t: 0.26s;
-}
+/* (Curvas y duración del hover: tokens --ease-spring, --ease-out y --hover-t en tokens.css.) */
 
 /* Transiciones de base */
 .block-card,
@@ -1546,7 +1542,7 @@ button.bento-card:focus-visible,
   border-radius: 999px;
   border: 1px solid currentColor;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   opacity: 0.85;
@@ -1613,7 +1609,7 @@ button.bento-card:focus-visible,
 .why-list .why-mark {
   width: 1.15rem;
   height: 1.15rem;
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   color: var(--surface);
 }
 .why-ok .why-mark {
@@ -1630,7 +1626,7 @@ button.bento-card:focus-visible,
   background: var(--yellow);
   color: #1b1712;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   vertical-align: 0.1em;
@@ -1684,7 +1680,7 @@ button.bento-card:focus-visible,
 }
 .sec-chip-idx {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .sec-chip-title {
@@ -1701,7 +1697,7 @@ button.bento-card:focus-visible,
   border-radius: 50%;
   background: var(--ok);
   color: var(--surface);
-  font-size: 0.62rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
 }
 .sec-chip.is-started .sec-chip-idx::after {
@@ -1765,7 +1761,7 @@ button.bento-card:focus-visible,
   align-items: center;
   gap: 0.3rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -1862,7 +1858,7 @@ button.bento-card:focus-visible,
   background: var(--ink);
   color: var(--surface);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1909,7 +1905,7 @@ button.bento-card:focus-visible,
   gap: 0.5rem;
   margin-bottom: 0.45rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2088,7 +2084,7 @@ button.bento-card:focus-visible,
   background: var(--tone);
   color: var(--surface);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2131,7 +2127,7 @@ button.bento-card:focus-visible,
 }
 .lx-cmp-idx {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   color: var(--red-text);
 }
 @media (hover: hover) {
@@ -2213,7 +2209,7 @@ button.bento-card:focus-visible,
   background: var(--yellow);
   color: #1b1712;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2248,7 +2244,7 @@ button.bento-card:focus-visible,
 }
 .lx-card-sub {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .lx-card-p {
@@ -2348,7 +2344,7 @@ button.bento-card:focus-visible,
   background: var(--yellow);
   color: #1b1712;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   line-height: 1.4;
   vertical-align: middle;
@@ -2457,7 +2453,7 @@ button.bento-card:focus-visible,
 .art-das { color: var(--tab-green); }
 .vocab-pl {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .vocab-es {
@@ -2542,7 +2538,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid #1b1712;
   border-radius: 6px;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -2622,7 +2618,7 @@ button.bento-card:focus-visible,
 }
 .xp-card-kind {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
@@ -2971,7 +2967,7 @@ button.bento-card:focus-visible,
   background: var(--ink);
   color: var(--bg);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3127,14 +3123,14 @@ button.bento-card:focus-visible,
   position: absolute;
   top: 1.65rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .lit-year--min { left: 0; }
 .lit-year--max { right: 0; }
 .lit-year-chip {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   color: var(--red-text);
 }
@@ -3324,7 +3320,7 @@ button.bento-card:focus-visible,
 }
 .pron-vs {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .pron-word {
@@ -3504,7 +3500,7 @@ button.bento-card:focus-visible,
   border: 1.5px solid var(--line-strong);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-soft);
 }
 .vocab-srs.is-due {
@@ -3586,7 +3582,7 @@ button.bento-card:focus-visible,
 }
 .exam-gauge span {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   text-align: center;
 }
 .exam-gauge.is-pass {
@@ -3607,13 +3603,13 @@ button.bento-card:focus-visible,
   background: var(--ink);
   color: var(--cream);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
 }
 .exam-min {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .xp-card-done.is-low {
@@ -3646,7 +3642,7 @@ button.bento-card:focus-visible,
 }
 .exam-timer-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
@@ -3723,7 +3719,7 @@ button.bento-card:focus-visible,
 }
 .exam-listen {
   flex-shrink: 0;
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
 }
 
 .exam-items {
@@ -3832,7 +3828,7 @@ button.bento-card:focus-visible,
 }
 .exam-gap-n {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .exam-gap {
@@ -4072,7 +4068,7 @@ button.bento-card:focus-visible,
 .tb-sec-idx {
   flex: none;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   color: var(--red-text);
 }
@@ -4116,7 +4112,7 @@ button.bento-card:focus-visible,
 .tb-count {
   flex: none;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 @media (max-width: 760px) {
@@ -4308,7 +4304,7 @@ button.bento-card:focus-visible,
   gap: 0.5rem;
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -4343,7 +4339,7 @@ button.bento-card:focus-visible,
 .rail-idx {
   margin-right: 0.35rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   color: var(--red-text);
 }
 .rail-lms {
@@ -4448,7 +4444,7 @@ button.bento-card:focus-visible,
 .rail-next span,
 .rail-chapter span {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -4521,7 +4517,7 @@ button.bento-card:focus-visible,
 .rail-chip-idx {
   flex: none;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .rail-chip-t {
@@ -4655,7 +4651,7 @@ button.bento-card:focus-visible,
   font-size: 1rem;
 }
 .pl-step span {
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-soft);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4720,7 +4716,7 @@ button.bento-card:focus-visible,
 }
 .pl-band-name {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -5130,7 +5126,7 @@ button.bento-card:focus-visible,
   text-transform: uppercase;
 }
 .tv-tag.small {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
 }
 .tv-dot {
   color: var(--ink-faint);
@@ -5471,7 +5467,7 @@ button.bento-card:focus-visible,
 }
 .rt-task-kind {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -5581,7 +5577,7 @@ button.bento-card:focus-visible,
   display: block;
   padding: 0 0.5rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   line-height: 1.45rem;
   white-space: nowrap;
@@ -5688,7 +5684,7 @@ button.bento-card:focus-visible,
   background: var(--yellow);
   color: #1b1712;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -5865,7 +5861,7 @@ button.bento-card:focus-visible,
 .cv-badge {
   flex: none;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ok);
 }
 .cv-roles {
@@ -5994,7 +5990,7 @@ button.bento-card:focus-visible,
 }
 .cv-name {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.7;
@@ -6339,7 +6335,7 @@ button.bento-card:focus-visible,
 }
 .wc-cat {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -6497,7 +6493,7 @@ button.bento-card:focus-visible,
 }
 .exam-set-done {
   margin-left: 0.45em;
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--ok);
 }
 .exam-sets .pill.active .exam-set-done {
@@ -6585,7 +6581,7 @@ button.bento-card:focus-visible,
   align-items: center;
   gap: 0.4rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   color: var(--ink-faint);
 }
 .mp-speed {
@@ -6881,7 +6877,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   margin: 0.2rem 0 0.4rem;
   padding: 0 0.65rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -6924,7 +6920,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   background: transparent;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -6975,7 +6971,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   border-radius: 999px;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 0.74rem;
+  font-size: var(--fs-2xs);
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
