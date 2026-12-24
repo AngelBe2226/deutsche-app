@@ -21,7 +21,7 @@
   /* Marca: rojo y amarillo planos (sin degradados) */
   --red:#E3262B;
   --red-ink:#B8151B;
-  --red-text:#C8191F;   /* rojo para TEXTO: ≥4,5:1 sobre papel */
+  --red-text:#B8151B;   /* rojo para TEXTO: ≥4,5:1 sobre papel */
   --red-fill:#E3262B;   /* rojo de FONDO con texto blanco (≥4,5:1) */
   --yellow:#FFCC00;
   --yellow-soft:#FFE68A;
@@ -64,7 +64,7 @@
   --role-sub:#0F766E;   /* conector subordinante (teal) */
   --role-adj:#A21CAF;   /* terminación de adjetivo declinada (magenta) */
 
-  --ok:#15803D;
+  --ok:#12713A;
   --ok-bg:#E7F6E4;
   --ok-line:#B5DDB0;
   --no:#C81E1E;
@@ -127,7 +127,7 @@
     --iris-ink:#FF8A80;
     --iris-soft:rgba(255,75,62,.13);
     --iris-line:rgba(255,75,62,.35);
-    --grad:linear-gradient(135deg,#FF4B3E 0%,#FF4B3E 100%);
+    --grad:linear-gradient(135deg,#C8322A 0%,#C8322A 100%);
     --grad-soft:linear-gradient(135deg,rgba(255,210,63,.12),rgba(255,210,63,.06));
     --role-nom:#7FA6FF;
     --role-akk:#FF9A5C;
@@ -179,7 +179,7 @@
   --iris-ink:#FF8A80;
   --iris-soft:rgba(255,75,62,.13);
   --iris-line:rgba(255,75,62,.35);
-  --grad:linear-gradient(135deg,#FF4B3E 0%,#FF4B3E 100%);
+  --grad:linear-gradient(135deg,#C8322A 0%,#C8322A 100%);
   --grad-soft:linear-gradient(135deg,rgba(255,210,63,.12),rgba(255,210,63,.06));
   --role-nom:#7FA6FF;
   --role-akk:#FF9A5C;

@@ -739,7 +739,7 @@ kbd {
   line-height: 1;
   padding: 0.3rem 0.5rem;
   border-radius: 999px;
-  color: var(--lv);
+  color: color-mix(in srgb, var(--lv) 65%, var(--ink));
   background: color-mix(in srgb, var(--lv) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--lv) 28%, transparent);
 }
@@ -1498,7 +1498,7 @@ b.hl,
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--hl-color);
+  color: color-mix(in srgb, var(--hl-color) 65%, var(--ink));
   background: color-mix(in srgb, var(--hl-color) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--hl-color) 26%, transparent);
   border-radius: 999px;
@@ -1572,7 +1572,6 @@ b.hl,
 .hl-filter-count {
   font-family: var(--mono);
   font-size: 0.7rem;
-  opacity: 0.8;
 }
 
 .hl-quiz-q {
@@ -2000,9 +1999,9 @@ b.hl,
 }
 .fnum {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   margin-right: 0.15rem;
 }
 .fhead .speak-btn {

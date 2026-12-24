@@ -89,7 +89,7 @@
 }
 .chip-light {
   background: transparent;
-  color: #FFF6E0;
+  color: #FFFFFF;
   border: 1.5px solid rgba(255, 246, 224, 0.85);
 }
 .btn-pill {
@@ -109,7 +109,7 @@
 }
 .btn-pill.ghost {
   background: transparent;
-  color: #FFF6E0;
+  color: #FFFFFF;
   border-color: #FFF6E0;
   box-shadow: none;
 }
@@ -151,8 +151,8 @@
 }
 .brand-mark {
   border-radius: 12px;
-  background: var(--red);
-  color: #FFF6E0;
+  background: var(--red-fill);
+  color: #FFFFFF;
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 400;
@@ -197,11 +197,11 @@
   box-shadow: inset 0 0 0 1.5px var(--line-strong);
 }
 .nav-row.current::before {
-  background: var(--red);
+  background: var(--red-fill);
 }
 .nav-row.current .nav-num {
-  background: var(--red);
-  color: #FFF6E0;
+  background: var(--red-fill);
+  color: #FFFFFF;
   border-color: var(--red);
 }
 .foot-card {
@@ -250,7 +250,7 @@
   box-shadow: none;
 }
 .kicker-dot {
-  background: var(--red);
+  background: var(--red-fill);
   box-shadow: none;
 }
 .block-title {
@@ -306,8 +306,8 @@
   align-items: center;
 }
 .sec-idx {
-  color: #FFF6E0;
-  background: var(--red);
+  color: #FFFFFF;
+  background: var(--red-fill);
   border: 0;
   border-radius: 10px 10px 10px 2px;
   font-size: 0.72rem;
@@ -460,8 +460,8 @@ button.bento-card {
   font-weight: 600;
   padding: 0.12rem 0.45rem;
   border-radius: 8px;
-  background: var(--red);
-  color: #FFF6E0;
+  background: var(--red-fill);
+  color: #FFFFFF;
 }
 .block-card-num.big {
   font-size: 0.9rem;
@@ -614,8 +614,8 @@ button.bento-card {
 }
 .process-n {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  opacity: 0.6;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
 }
 .process-de {
   font-size: 2rem;
@@ -635,11 +635,16 @@ button.bento-card {
 
 /* Carpetas apiladas con pestañas de color */
 .tab-yellow { --tab-bg: var(--tab-yellow); --tab-ink: #1B1712; }
-.tab-red    { --tab-bg: var(--tab-red);    --tab-ink: #FFF6E0; }
-.tab-green  { --tab-bg: var(--tab-green);  --tab-ink: #FFF6E0; }
-.tab-blue   { --tab-bg: var(--tab-blue);   --tab-ink: #FFF6E0; }
-.tab-purple { --tab-bg: var(--tab-purple); --tab-ink: #FFF6E0; }
+.tab-red    { --tab-bg: var(--tab-red);    --tab-ink: #FFFFFF; }
+.tab-green  { --tab-bg: var(--tab-green);  --tab-ink: #FFFFFF; }
+.tab-blue   { --tab-bg: var(--tab-blue);   --tab-ink: #FFFFFF; }
+.tab-purple { --tab-bg: var(--tab-purple); --tab-ink: #FFFFFF; }
 .tab-black  { --tab-bg: var(--tab-black);  --tab-ink: var(--bg); }
+/* En oscuro las pestañas son claras: texto oscuro para mantener ≥4,5:1. */
+:root[data-theme="dark"] :is(.tab-red, .tab-green, .tab-blue, .tab-purple) { --tab-ink: #15120D; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.tab-red, .tab-green, .tab-blue, .tab-purple) { --tab-ink: #15120D; }
+}
 
 .folders {
   display: flex;
@@ -685,8 +690,7 @@ button.bento-card {
 }
 .folder-step {
   font-family: var(--mono);
-  font-size: 0.7rem;
-  opacity: 0.7;
+  font-size: 0.75rem;
 }
 .folder-band {
   display: flex;
@@ -788,8 +792,8 @@ button.bento-card {
 }
 .block-card-order {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  opacity: 0.55;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
 }
 .block-card-title {
   font-family: var(--serif);
@@ -816,7 +820,7 @@ button.bento-card {
 .block-card-bar > span {
   display: block;
   height: 100%;
-  background: var(--red);
+  background: var(--red-fill);
 }
 .j-bar {
   color: inherit;
@@ -1031,7 +1035,6 @@ button.bento-card {
 }
 .level-folder .level-card-es {
   color: inherit;
-  opacity: 0.78;
 }
 .level-folder-foot {
   display: flex;
@@ -1098,7 +1101,7 @@ button.bento-card {
   border: 1.5px solid #1B1712;
 }
 .block-page .hero .hl-inline-star {
-  color: #E3262B;
+  color: #B8151B;
 }
 
 /* Destacados: cada filtro es la pestaña de la carpeta; la lista, su contenido */
@@ -1695,7 +1698,7 @@ button.bento-card:focus-visible,
   margin: 1.6rem 0 1rem;
 }
 .sec-index-label {
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 .sec-chips {
   display: flex;
@@ -2026,8 +2029,8 @@ button.bento-card:focus-visible,
   width: 1.8rem;
   height: 1.8rem;
   border-radius: 8px;
-  background: var(--red);
-  color: #fff6e0;
+  background: var(--red-fill);
+  color: #FFFFFF;
   font-family: var(--mono);
   font-weight: 700;
   font-size: 0.85rem;
@@ -2084,7 +2087,7 @@ button.bento-card:focus-visible,
   box-shadow: 0 2px 0 #1b1712;
 }
 .lx-chunk--0 { background: var(--yellow); }
-.lx-chunk--1 { background: var(--tab-red); color: #fff6e0; }
+.lx-chunk--1 { background: var(--tab-red); color: #FFFFFF; }
 .lx-chunk--2 { background: color-mix(in srgb, var(--tab-blue) 30%, #fff9ea); }
 .lx-chunk--3 { background: color-mix(in srgb, var(--tab-green) 30%, #fff9ea); }
 .lx-chunk--4 { background: color-mix(in srgb, var(--tab-purple) 28%, #fff9ea); }
@@ -2766,7 +2769,7 @@ button.bento-card:focus-visible,
   transition: transform var(--hover-t) var(--ease-spring);
 }
 .comp-play.is-on {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff9ea;
 }
 @media (hover: hover) {
@@ -2954,7 +2957,7 @@ button.bento-card:focus-visible,
   color: #1b1712;
 }
 .shadow-btn.is-stop {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff9ea;
 }
 @media (hover: hover) {
@@ -3081,7 +3084,7 @@ button.bento-card:focus-visible,
   padding: 0.4rem;
 }
 .say-btn.is-on {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff9ea;
   animation: say-pulse 1.2s ease-in-out infinite;
 }
@@ -3122,7 +3125,7 @@ button.bento-card:focus-visible,
 }
 .is-great .say-score { background: var(--tab-green); }
 .is-good .say-score { background: var(--tab-orange, #d98a1e); }
-.is-low .say-score { background: var(--red); }
+.is-low .say-score { background: var(--red-fill); }
 .say-words {
   display: flex;
   flex-wrap: wrap;
@@ -3259,7 +3262,7 @@ button.bento-card:focus-visible,
   cursor: pointer;
 }
 .lit-play.is-on {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff9ea;
 }
 .lit-analysis {
@@ -3465,7 +3468,7 @@ button.bento-card:focus-visible,
   color: #fff9ea;
 }
 .pron-opt.is-wrong {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff9ea;
 }
 .pron-opt.is-right small,
@@ -4219,7 +4222,7 @@ button.bento-card:focus-visible,
   bottom: 2px;
   height: 2px;
   border-radius: 2px;
-  background: var(--red);
+  background: var(--red-fill);
   transform-origin: left center;
   transform: scaleX(var(--read, 0));
   opacity: 0.8;
@@ -4618,7 +4621,7 @@ button.bento-card:focus-visible,
   background: var(--ok);
 }
 .rail-strip .is-now {
-  background: var(--red);
+  background: var(--red-fill);
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink);
 }
 .rail-overall {
@@ -4954,7 +4957,7 @@ button.bento-card:focus-visible,
   animation: pl-grow 0.7s var(--ease-out) both;
 }
 .pl-bar-row.is-fail .pl-bar > span {
-  background: var(--red);
+  background: var(--red-fill);
 }
 .pl-bar i {
   position: absolute;
@@ -5629,7 +5632,7 @@ button.bento-card:focus-visible,
   transition: width 0.6s var(--ease-out);
 }
 .rt-leg.is-reinforce .rt-leg-fill {
-  background: var(--red);
+  background: var(--red-fill);
 }
 .rt-leg-name {
   position: relative;
@@ -6153,7 +6156,7 @@ button.bento-card:focus-visible,
   box-shadow: 0 1px 0 var(--ink);
 }
 .cv-mic.is-on {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff;
 }
 .cv-mic.is-on::after {
@@ -6605,7 +6608,7 @@ button.bento-card:focus-visible,
   flex: 1;
   height: 100%;
   border-radius: 2px;
-  background: var(--red);
+  background: var(--red-fill);
   transform-origin: bottom;
   animation: mp-eq 0.9s ease-in-out infinite;
 }
@@ -6672,7 +6675,7 @@ button.bento-card:focus-visible,
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--red);
+  background: var(--red-fill);
   transform-origin: left;
 }
 .mp-bar:focus-visible { box-shadow: var(--ring); }
@@ -6705,7 +6708,7 @@ button.bento-card:focus-visible,
 .mp-close { color: var(--ink-faint); }
 @media (hover: hover) {
   .mp-btn:hover { background: var(--surface-3); }
-  .mp-play:hover { background: var(--red); color: #fff; }
+  .mp-play:hover { background: var(--red-fill); color: #fff; }
   .mp-close:hover { color: var(--ink); }
   .mp-speed:hover { border-color: var(--ink); color: var(--ink); }
 }
@@ -6798,11 +6801,11 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   border-radius: 99px;
   background: var(--line);
 }
-.kara-meter-seg.done { background: var(--red); }
+.kara-meter-seg.done { background: var(--red-fill); }
 .kara-meter-seg > span {
   position: absolute;
   inset: 0;
-  background: var(--red);
+  background: var(--red-fill);
   transform-origin: left;
 }
 .shadow-lines.is-karaoke .shadow-line {
@@ -7150,7 +7153,9 @@ html[data-vt="stage"]::view-transition-new(page) {
   .examples li { padding-right: 7rem; }
   .examples li .hl-btn { right: 0.35rem; }
   .examples li > .speak-btn { right: 3.35rem; }
-  :is(.chip-btn, .pill, .sec-chip, .folder-tab, .conj-chip, .hl-jump, .hl-filter, .tv-discover,
+  .chip-btn { min-width: 44px; }
+  :is([role="tab"], button.chip, .save, .opts button, .factions button, .conj-row-main, .conj-ex-toggle, .hero-tab, .lx-cmp,
+      .chip-btn, .pill, .sec-chip, .folder-tab, .conj-chip, .hl-jump, .hl-filter, .tv-discover,
       .link-btn, .btn-pill, .primary-btn, .shadow-btn, .ghost-btn, .vocab-mark, .nav-pin, .nav-row,
       .nav-item, .nav-toggle, .nav-head-link, .nav-fold-all, .mp-speed, .xp-back, .comp-reveal,
       .reset-section-btn, .sec-nav-btn, .lit-compare, .vocab-peek, .crumb-root) {
