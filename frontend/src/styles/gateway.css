@@ -7194,3 +7194,5 @@ html[data-vt="stage"]::view-transition-new(page) {
 @keyframes panel-loading { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .panel-loading { animation: none; } }
 .home-today-loading { min-height: 340px; }
+/* Mientras llega el trozo de la app tras el login. */
+.app-boot { min-height: 100vh; background: var(--bg); }
