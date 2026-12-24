@@ -235,9 +235,38 @@ async function withProgress(method, ...args) {
   return uid ? cloudProgress[method](uid, ...args) : localProgress[method](...args);
 }
 
+// Versión (hash) de cada bloque, generada en el build (scripts/copy-content.mjs).
+// Con ella la URL del bloque cambia solo cuando cambia su contenido, y el
+// service worker puede guardarlo para siempre. Sin versiones (build antiguo o
+// sin red), se pide como antes, sin caché HTTP.
+let versionsP = null;
+const versions = () =>
+  (versionsP ??= fetch(`${BASE}content/_versions.json`, { cache: "no-cache" })
+    .then(json)
+    .catch(() => {
+      versionsP = null;
+      return {};
+    }));
+
+const blockMemo = {};
 const staticApi = {
   listBlocks: () => fetch(`${BASE}content/_index.json`, { cache: "no-cache" }).then(json),
-  getBlock: (block) => fetch(`${BASE}content/block_${block}.json`, { cache: "no-cache" }).then(json),
+  // Una sola petición por bloque y sesión, aunque lo pidan a la vez la página,
+  // el menú lateral y el buscador.
+  getBlock: (block) =>
+    (blockMemo[block] ??= versions()
+      .then((vs) =>
+        vs[block]
+          ? fetch(`${BASE}content/block_${block}.json?v=${vs[block]}`).then(json)
+          : fetch(`${BASE}content/block_${block}.json`, { cache: "no-cache" }).then(json)
+      )
+      .catch((e) => {
+        delete blockMemo[block];
+        throw e;
+      })),
+  // Índice ligero (ids de quiz por epígrafe) para estadísticas y repaso
+  // pendiente, sin descargar los 48 bloques al arrancar.
+  getSummary: () => fetch(`${BASE}content/_summary.json`, { cache: "no-cache" }).then(json),
 
   getProgress: () => withProgress("getProgress"),
   setProgress: (key, value) => withProgress("setProgress", key, value),
@@ -250,6 +279,7 @@ const staticApi = {
 const backendApi = {
   listBlocks: () => fetch("/api/blocks").then(json),
   getBlock: (block) => fetch(`/api/blocks/${block}`).then(json),
+  getSummary: async () => null, // sin índice ligero: se usan los bloques completos
 
   getProgress: () => fetch("/api/progress").then(json),
   setProgress: (key, value) =>

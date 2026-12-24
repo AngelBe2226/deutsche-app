@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { api } from "../api";
+import { useMemo, useState } from "react";
+import { useAllBlocks } from "../useAllBlocks";
 import { useProgress } from "../progress";
 import RichText from "../components/RichText";
 
@@ -23,14 +23,8 @@ const CAT_TAB = { todos: "yellow", regla: "red", ejemplo: "green", nota: "purple
 // sección de origen.
 export default function HighlightsPanel({ index, onGoToSection }) {
   const { progress } = useProgress();
-  const [blocks, setBlocks] = useState(null);
+  const blocks = useAllBlocks(index); // texto completo (caché compartida)
   const [filter, setFilter] = useState("todos");
-
-  useEffect(() => {
-    Promise.all(index.map((b) => api.getBlock(b.block)))
-      .then(setBlocks)
-      .catch(() => setBlocks([]));
-  }, [index]);
 
   const items = useMemo(() => {
     if (!blocks) return [];

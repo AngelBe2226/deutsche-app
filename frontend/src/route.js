@@ -10,7 +10,7 @@
 // simulacro) se marcan solas; las demás, a mano. Sin rachas ni puntos.
 import { useEffect, useMemo } from "react";
 import { useProgress } from "./progress";
-import { useAllBlocks } from "./useAllBlocks";
+import { useBlocksLite } from "./useAllBlocks";
 import { STAGES } from "./data/journey";
 import { EXAMS } from "./data/exams";
 import { parse as parseSrs } from "./srs";
@@ -217,7 +217,7 @@ export function taskState(task, plan, ctx) {
 // Hook común (panel de la ruta e Inicio): ruta, plan de hoy y su estado.
 export function useTodayPlan(index, dueCount) {
   const { progress, getVal, setVal } = useProgress();
-  const blocks = useAllBlocks(index);
+  const blocks = useBlocksLite(index);
   const placement = parseJSON(getVal(K_PLACEMENT));
   const route = useMemo(() => buildRoute(blocks, progress, placement), [blocks, progress, getVal(K_PLACEMENT)]); // eslint-disable-line react-hooks/exhaustive-deps
   const stored = parseJSON(getVal(K_TODAY));

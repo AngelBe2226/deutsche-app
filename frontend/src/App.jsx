@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { useProgress } from "./progress";
-import { useAllBlocks, useBlockStats } from "./useAllBlocks";
+import { useAllBlocks, useBlockStats, useBlockSummary } from "./useAllBlocks";
 import Sidebar from "./components/Sidebar";
 import BlockPage from "./components/BlockPage";
 import { openSection } from "./components/SectionPager";
@@ -106,9 +106,14 @@ export default function App() {
   const { isDark, toggle: toggleTheme } = useTheme();
   const tts = useTTS();
 
-  const allBlocks = useAllBlocks(index);
-  const stats = useBlockStats(allBlocks);
-  const reviewItems = useReviewItems(allBlocks);
+  // Estadísticas y repaso pendiente salen del índice ligero; los bloques
+  // completos solo se piden para el buscador y el Repaso (o si no hay índice).
+  const summary = useBlockSummary();
+  const needFull = summary === null || cmdOpen || current === "review";
+  const allBlocks = useAllBlocks(index, needFull);
+  const statBlocks = allBlocks || summary;
+  const stats = useBlockStats(statBlocks);
+  const reviewItems = useReviewItems(statBlocks);
   const dueCount = summarize(reviewItems).due;
 
   // Mapa de lectura: progreso y apartado actual mientras haces scroll.

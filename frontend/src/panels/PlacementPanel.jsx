@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BANDS, BAND_INFO, PASS, PER_BAND, bandDecided, bandQuestions, placementSpeech, scorePlacement } from "../data/placement";
 import { speakSequence, stop } from "../tts";
 import { useProgress } from "../progress";
-import { useAllBlocks } from "../useAllBlocks";
+import { useBlocksLite } from "../useAllBlocks";
 import { goTo } from "../navigate";
 import RichText from "../components/RichText";
 import SpeakButton from "../components/SpeakButton";
@@ -358,7 +358,7 @@ export function sectionLookup(blocks) {
 }
 
 function ResultView({ p, index, onRetake, onChoose }) {
-  const blocks = useAllBlocks(index);
+  const blocks = useBlocksLite(index);
   const secs = useMemo(() => sectionLookup(blocks), [blocks]);
   const [manual, setManual] = useState(false);
   const level = p.level;

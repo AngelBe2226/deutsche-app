@@ -2,8 +2,11 @@
 //  - Página y contenido (HTML, JSON, manifest): red primero → cada cambio
 //    publicado se ve en la siguiente apertura; la caché solo se usa sin red.
 //  - /assets/ (nombres con hash, inmutables): caché primero.
+//  - Bloques versionados (content/block_XX.json?v=<hash>): caché primero; el
+//    hash cambia cuando cambia el bloque, así que nunca se sirve uno viejo.
+//    Al guardar uno nuevo se borran sus versiones anteriores.
 //  - Otros orígenes (Supabase, fuentes) no se tocan.
-const CACHE = "german-index-v2";
+const CACHE = "german-index-v3";
 // Audios de voz (MP3 en R2): su nombre es el hash del texto, así que nunca
 // cambian. Caché primero y en una caché aparte que sobrevive a las versiones.
 // 2026-12-21: renombrada al rehacer todo a 64 kbps; la de 48 kbps se borra al
@@ -57,6 +60,22 @@ async function voiceFirst(req) {
   return res;
 }
 
+async function versionedBlock(req) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(req);
+  if (cached) return cached;
+  const res = await fetch(req);
+  if (res && res.ok) {
+    const path = new URL(req.url).pathname;
+    for (const k of await cache.keys()) {
+      const u = new URL(k.url);
+      if (u.pathname === path && u.search !== new URL(req.url).search) cache.delete(k);
+    }
+    cache.put(req, res.clone());
+  }
+  return res;
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -67,5 +86,7 @@ self.addEventListener("fetch", (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(url.pathname.includes("/assets/") ? cacheFirst(req) : networkFirst(req));
+  if (url.pathname.includes("/assets/")) event.respondWith(cacheFirst(req));
+  else if (/\/content\/block_\w+\.json$/.test(url.pathname) && url.searchParams.has("v")) event.respondWith(versionedBlock(req));
+  else event.respondWith(networkFirst(req));
 });
