@@ -27,9 +27,8 @@ button {
   background: color-mix(in srgb, var(--yellow) 55%, transparent);
 }
 :focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
-  border-radius: var(--r-sm);
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
 }
 kbd {
   font-family: var(--mono);
@@ -258,7 +257,7 @@ kbd {
   flex-shrink: 0;
 }
 .nav-row.current .nav-num {
-  color: var(--iris);
+  color: var(--red-text);
 }
 .nav-title {
   flex: 1;
@@ -562,7 +561,7 @@ kbd {
   flex-shrink: 0;
   border-radius: 11px;
   background: var(--iris-soft);
-  color: var(--iris);
+  color: var(--red-text);
 }
 .stat-body {
   flex: 1;
@@ -778,7 +777,7 @@ kbd {
   margin-bottom: 0.4rem;
 }
 .rule-tag {
-  color: var(--iris);
+  color: var(--red-text);
 }
 .rule {
   color: var(--ink);
@@ -881,12 +880,12 @@ kbd {
 .r-adj { color: var(--role-adj); font-weight: 600; }
 b.hl,
 .hl {
-  color: var(--iris);
+  color: var(--red-text);
   font-weight: 650;
 }
 .blank {
   font-family: var(--mono);
-  color: var(--iris);
+  color: var(--red-text);
   font-weight: 600;
 }
 .badge {
@@ -1081,7 +1080,7 @@ b.hl,
   right: 0.6rem;
 }
 .produce-tag {
-  color: var(--iris);
+  color: var(--red-text);
   display: flex;
 }
 .produce-label {
@@ -1369,7 +1368,7 @@ b.hl,
   font-weight: 600;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--iris);
+  color: var(--red-text);
   min-width: 90px;
 }
 .exam-timer.danger {
@@ -1524,7 +1523,7 @@ b.hl,
 }
 .hl-jump:hover {
   border-color: var(--iris-line);
-  color: var(--iris);
+  color: var(--red-text);
 }
 .hl-card-body {
   margin: 0;
@@ -1706,7 +1705,7 @@ b.hl,
   color: var(--ink-faint);
 }
 .cmd-item.active .cmd-icon {
-  color: var(--iris);
+  color: var(--red-text);
   border-color: var(--iris-line);
   background: var(--iris-soft);
 }
@@ -1927,7 +1926,7 @@ b.hl,
   transition: color 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
 }
 .speak-btn:hover {
-  color: var(--iris);
+  color: var(--red-text);
   background: var(--iris-soft);
   border-color: var(--iris-line);
 }
@@ -2628,7 +2627,7 @@ b.hl,
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--iris);
+  color: var(--red-text);
 }
 .sc-situation {
   margin: 0.6rem 0 0.8rem;
@@ -2847,7 +2846,7 @@ b.hl,
   background: none;
   padding: 0;
   font-size: 0.74rem;
-  color: var(--iris);
+  color: var(--red-text);
   cursor: pointer;
 }
 
@@ -2871,7 +2870,7 @@ b.hl,
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--iris);
+  color: var(--red-text);
 }
 .order-list {
   list-style: none;
@@ -3677,7 +3676,7 @@ b.hl,
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--iris);
+  color: var(--red-text);
 }
 .wr-task {
   font-size: 0.95rem;
@@ -3844,7 +3843,7 @@ b.hl,
   transition: 0.15s;
 }
 .wr-model-toggle:hover {
-  color: var(--iris);
+  color: var(--red-text);
   border-color: var(--iris);
 }
 .wr-model {
@@ -3961,7 +3960,7 @@ b.hl,
 .login-link {
   background: none;
   border: none;
-  color: var(--iris);
+  color: var(--red-text);
   font-size: 0.85rem;
   cursor: pointer;
   padding: 0.3rem;
@@ -4050,7 +4049,7 @@ b.hl,
   transform: translateY(-50%);
   border: none;
   background: none;
-  color: var(--iris);
+  color: var(--red-text);
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.4rem 0.6rem;

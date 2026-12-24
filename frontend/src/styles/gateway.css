@@ -128,7 +128,7 @@
   text-decoration-thickness: 1.5px;
 }
 .link-btn:hover {
-  color: var(--red);
+  color: var(--red-text);
 }
 
 /* ---------- Barra lateral ---------- */
@@ -386,9 +386,9 @@ button.bento-card {
   margin-bottom: auto;
 }
 .tone-red {
-  background: var(--red);
-  color: #FFF6E0;
-  border-color: var(--red);
+  background: var(--red-fill);
+  color: #FFFFFF;
+  border-color: var(--red-fill);
 }
 .tone-yellow {
   background: var(--yellow);
@@ -427,7 +427,7 @@ button.bento-card {
   font-size: 1rem;
   line-height: 1.5;
   margin: 0 0 1.4rem;
-  color: #FFE9DA;
+  color: #FFFFFF;
 }
 .home-hero-actions {
   display: flex;
@@ -440,7 +440,7 @@ button.bento-card {
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   background: #FFF6E0;
-  color: var(--red);
+  color: var(--red-text);
   font-family: var(--serif);
   font-size: 1.05rem;
   font-style: italic;
@@ -888,7 +888,7 @@ button.bento-card {
   text-underline-offset: 3px;
 }
 .crumb-root:hover {
-  color: var(--red);
+  color: var(--red-text);
   text-decoration-color: currentColor;
 }
 .nav-label-btn {
@@ -924,7 +924,7 @@ button.bento-card {
   color: var(--ink);
 }
 .nav-label-btn:hover .nav-label-more {
-  color: var(--red);
+  color: var(--red-text);
 }
 .nav-label-btn.current {
   background: var(--yellow);
@@ -1229,7 +1229,7 @@ button.bento-card {
   --surface-3: #F0E3BF;
   --ink: #1B1712;
   --ink-soft: #4D453A;
-  --ink-faint: #6E6452;
+  --ink-faint: #6A604E;
   --line: #E6D9B5;
   --line-strong: #CDBB8C;
   --role-nom: #1D4ED8;
@@ -1823,7 +1823,7 @@ button.bento-card:focus-visible,
 .sec-nav-idx {
   font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--red);
+  color: var(--red-text);
 }
 .sec-nav-end {
   align-self: center;
@@ -2187,7 +2187,7 @@ button.bento-card:focus-visible,
 .lx-cmp-idx {
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--red);
+  color: var(--red-text);
 }
 @media (hover: hover) {
   .lx-cmp:hover {
@@ -2508,7 +2508,7 @@ button.bento-card:focus-visible,
   font-weight: 700;
 }
 .art-der { color: var(--tab-blue); }
-.art-die { color: var(--red); }
+.art-die { color: var(--red-text); }
 .art-das { color: var(--tab-green); }
 .vocab-pl {
   font-family: var(--mono);
@@ -2840,7 +2840,7 @@ button.bento-card:focus-visible,
   font-size: 0.76rem;
   font-weight: 700;
   line-height: 1.9;
-  color: var(--red);
+  color: var(--red-text);
 }
 .comp-reveal {
   display: block;
@@ -3096,7 +3096,7 @@ button.bento-card:focus-visible,
 }
 .say-err {
   font-size: 0.8rem;
-  color: var(--red);
+  color: var(--red-text);
 }
 .say-result {
   display: flex;
@@ -3129,7 +3129,7 @@ button.bento-card:focus-visible,
   gap: 0.25rem;
 }
 .say-ok { color: var(--tab-green); font-weight: 700; }
-.say-miss { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.say-miss { color: var(--red-text); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .say-heard {
   flex-basis: 100%;
   font-size: 0.78rem;
@@ -3191,7 +3191,7 @@ button.bento-card:focus-visible,
   font-family: var(--mono);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--red);
+  color: var(--red-text);
 }
 .lit-text {
   margin: 0 0 1rem;
@@ -3564,7 +3564,7 @@ button.bento-card:focus-visible,
 }
 .vocab-srs.is-due {
   border-color: var(--red);
-  color: var(--red);
+  color: var(--red-text);
 }
 .vocab-more {
   margin-top: 1rem;
@@ -3596,7 +3596,7 @@ button.bento-card:focus-visible,
   background: var(--yellow);
 }
 .nav-sub.current .sub-idx {
-  color: var(--red);
+  color: var(--red-text);
   font-weight: 700;
 }
 
@@ -3721,7 +3721,7 @@ button.bento-card:focus-visible,
 }
 .exam-timer.is-over b,
 .exam-timer.is-over .exam-timer-label {
-  color: var(--red);
+  color: var(--red-text);
 }
 .exam-part > .exam-timer {
   margin-bottom: 0.8rem;
@@ -4129,7 +4129,7 @@ button.bento-card:focus-visible,
   font-family: var(--mono);
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--red);
+  color: var(--red-text);
 }
 .tb-sec-t {
   overflow: hidden;
@@ -4399,7 +4399,7 @@ button.bento-card:focus-visible,
   margin-right: 0.35rem;
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--red);
+  color: var(--red-text);
 }
 .rail-lms {
   position: relative;
@@ -4592,7 +4592,7 @@ button.bento-card:focus-visible,
   font-weight: 650;
 }
 .rail-chip.is-now .rail-chip-idx {
-  color: var(--red);
+  color: var(--red-text);
 }
 @media (hover: hover) {
   .rail-chip:not(.is-now):hover {
@@ -4780,7 +4780,7 @@ button.bento-card:focus-visible,
   letter-spacing: 0.04em;
 }
 .pl-band.is-now .pl-band-name {
-  color: var(--red);
+  color: var(--red-text);
 }
 .pl-band.is-pass .pl-band-name::after {
   content: " ✓";
@@ -4918,7 +4918,7 @@ button.bento-card:focus-visible,
   line-height: 1.5;
 }
 .pl-target b {
-  color: var(--red);
+  color: var(--red-text);
 }
 .pl-bands ul {
   margin: 0.6rem 0 0;
@@ -4993,7 +4993,7 @@ button.bento-card:focus-visible,
 .pl-miss-idx {
   font-family: var(--mono);
   font-weight: 700;
-  color: var(--red);
+  color: var(--red-text);
 }
 .pl-miss-t {
   overflow: hidden;
@@ -5224,7 +5224,7 @@ button.bento-card:focus-visible,
   color: var(--warn);
 }
 .tv-know {
-  color: var(--red);
+  color: var(--red-text);
 }
 .tv-fact {
   margin: 0;
@@ -5517,7 +5517,7 @@ button.bento-card:focus-visible,
   animation: rt-pop 0.4s var(--ease-spring);
 }
 .rt-task.is-reinforce:not(.is-done) .rt-check {
-  color: var(--red);
+  color: var(--red-text);
 }
 .rt-task-body {
   display: grid;
@@ -5532,7 +5532,7 @@ button.bento-card:focus-visible,
   color: var(--ink-soft);
 }
 .rt-task.is-reinforce .rt-task-kind {
-  color: var(--red);
+  color: var(--red-text);
 }
 .rt-task-title {
   font-weight: 600;
@@ -5596,7 +5596,7 @@ button.bento-card:focus-visible,
   font-size: 1.6rem;
 }
 .rt-arrow {
-  color: var(--red);
+  color: var(--red-text);
 }
 .rt-map-pct {
   display: grid;
@@ -5658,7 +5658,7 @@ button.bento-card:focus-visible,
   font-size: 1rem;
 }
 .rt-group.is-reinforce h3 {
-  color: var(--red);
+  color: var(--red-text);
 }
 .rt-group-head .pl-note {
   margin: 0;
@@ -5721,7 +5721,7 @@ button.bento-card:focus-visible,
 .rt-item-idx {
   font-family: var(--mono);
   font-weight: 700;
-  color: var(--red);
+  color: var(--red-text);
 }
 .rt-item-t {
   display: grid;
@@ -6761,7 +6761,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   font-family: var(--serif);
   font-size: 8rem;
   line-height: 1;
-  color: var(--red);
+  color: var(--red-text);
   animation: kara-count 0.65s var(--ease-out) both;
 }
 .kara-count small {
@@ -6831,7 +6831,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   box-shadow: inset 0 -2px 0 var(--red);
 }
 .kara-cue {
-  color: var(--red);
+  color: var(--red-text);
   font-weight: 700;
   animation: kara-bump 0.5s ease infinite alternate;
 }
@@ -6924,12 +6924,7 @@ body:has(.mini-player:not(.is-leaving)) .to-top.is-on {
   outline: none;
   box-shadow: var(--ring);
 }
-@media (hover: none) {
-  .speak-btn { width: 42px; height: 42px; }
-  .hl-btn { width: 40px; height: 40px; opacity: 0.75; }
-  .examples li { padding-right: 6.4rem; }
-  .examples li > .speak-btn { right: 3.1rem; }
-}
+
 
 /* ================================================================
    Menú lateral: apartados plegables
@@ -7117,4 +7112,52 @@ html[data-vt="stage"]::view-transition-new(page) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ================================================================
+   ESTÁNDAR · Foco visible (WCAG 2.4.7 / 1.4.11)
+   Todo control que se pueda usar con teclado muestra un contorno de
+   tinta de 2,5 px separado 2 px (≥3:1 en claro y oscuro). El !important
+   es intencionado: garantiza el foco aunque un componente se defina su
+   propia sombra u outline. Los campos de texto usan --ring (tinta).
+   ================================================================ */
+:is(button, a[href], summary, select, [role="button"], [role="tab"], [role="radio"],
+    [role="checkbox"], [role="slider"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2.5px solid var(--ink) !important;
+  outline-offset: 2px !important;
+}
+:is(input, textarea):focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 1px !important;
+}
+
+/* ================================================================
+   ESTÁNDAR · Zonas táctiles (WCAG 2.5.5): en pantallas táctiles todo
+   control mide al menos 44×44 px. Un control nuevo que sea pequeño en
+   escritorio se añade a esta lista.
+   ================================================================ */
+@media (pointer: coarse) {
+  .topbar button,
+  .speak-btn,
+  .hl-btn,
+  .say-btn,
+  .mp-btn,
+  .to-top {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .hl-btn { opacity: 0.75; }
+  .examples li { padding-right: 7rem; }
+  .examples li .hl-btn { right: 0.35rem; }
+  .examples li > .speak-btn { right: 3.35rem; }
+  :is(.chip-btn, .pill, .sec-chip, .folder-tab, .conj-chip, .hl-jump, .hl-filter, .tv-discover,
+      .link-btn, .btn-pill, .primary-btn, .shadow-btn, .ghost-btn, .vocab-mark, .nav-pin, .nav-row,
+      .nav-item, .nav-toggle, .nav-head-link, .nav-fold-all, .mp-speed, .xp-back, .comp-reveal,
+      .reset-section-btn, .sec-nav-btn, .lit-compare, .vocab-peek, .crumb-root) {
+    min-height: 44px;
+  }
+  :is(.link-btn, .nav-head-link, .nav-fold-all, .mp-speed, .crumb-root) {
+    display: inline-flex;
+    align-items: center;
+  }
 }
