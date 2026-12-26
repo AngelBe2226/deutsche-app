@@ -31,6 +31,12 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      # Tests de lógica e integridad del contenido (docs/estandares.md):
+      # si fallan, no se publica.
+      - name: Tests
+        working-directory: frontend
+        run: npm test
+
       - name: Build (estático, base de Pages)
         working-directory: frontend
         env:

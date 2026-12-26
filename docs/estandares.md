@@ -80,6 +80,12 @@ lo demás se revisa a mano antes de publicar.
 - **Errores de carga con salida.** Cualquier carga que pueda fallar ofrece
   «Reintentar».
 
+- **Tests (`npm test`, Vitest).** Lógica del repaso espaciado, la ruta y el
+  plan, el corrector, los formatos y la integridad de TODO el contenido (ids
+  de quiz únicos, respuesta correcta válida, niveles CEFR). Corren en cada
+  despliegue: si fallan, no se publica. Lógica nueva → test nuevo en
+  `frontend/tests/`.
+
 ## 6. Seguridad y operaciones
 
 - Claves solo en `.env.local` (nunca en git ni por chat). Nunca la clave
@@ -87,5 +93,5 @@ lo demás se revisa a mano antes de publicar.
 - Parar procesos solo por PID y solo los de german-index.
 - Pedir permiso antes de descargar paquetes, fuentes o herramientas, indicando
   cuánto ocupan.
-- Tras cada pieza: `npm run build` → vista previa (claro, oscuro, 375 px) →
+- Tras cada pieza: `npm test` y `npm run build` → vista previa (claro, oscuro, 375 px) →
   commit → push → comprobar el despliegue.
