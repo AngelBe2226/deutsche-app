@@ -62,7 +62,37 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
   const ready = useScrollMap((s) => s.ready);
   const topRef = useRef(null);
   const chipsRef = useRef(null);
+  const sectionsRef = useRef(null);
+  const ghostRef = useRef(null);
   const wantScroll = useRef(false);
+  const [dir, setDir] = useState(null);
+
+  // Paso de epígrafe con deslizamiento lateral según el sentido: el
+  // epígrafe que se va (una copia estática de su HTML, sin React) sale hacia
+  // un lado mientras el nuevo entra por el otro.
+  const activeRef = useRef(active);
+  activeRef.current = active;
+  const change = (idx) => {
+    const from = secs.findIndex((s) => s.idx === activeRef.current);
+    const to = secs.findIndex((s) => s.idx === idx);
+    if (to < 0 || to === from) return;
+    const d = to > from ? "next" : "prev";
+    const box = ghostRef.current;
+    const card = sectionsRef.current?.querySelector(":scope > .section-card");
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (box && card && !reduce) {
+      const ghost = card.cloneNode(true);
+      ghost.removeAttribute("id");
+      ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      box.replaceChildren(ghost);
+      box.dataset.dir = d;
+      box.classList.remove("run");
+      void box.offsetWidth; // reinicia la animación si se encadenan pasos
+      box.classList.add("run");
+    }
+    setDir(reduce ? null : d);
+    setActive(idx);
+  };
 
   useEffect(() => {
     if (belongs(pendingIdx)) pendingIdx = null;
@@ -70,7 +100,7 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
       if (!belongs(e.detail)) return;
       pendingIdx = null;
       wantScroll.current = true;
-      setActive(e.detail);
+      change(e.detail);
     };
     window.addEventListener("open-section", onOpen);
     return () => window.removeEventListener("open-section", onOpen);
@@ -114,7 +144,7 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
   const next = secs[i + 1];
   const go = (idx) => {
     wantScroll.current = true;
-    setActive(idx);
+    change(idx);
   };
 
   return (
@@ -149,8 +179,15 @@ export default function SectionPager({ block, getVal, prevBlock, nextBlock, onSe
         </div>
       </nav>
 
-      <div className="sections">
+      <div className="sections sec-slide" ref={sectionsRef} data-dir={dir || undefined}>
         <SectionCard key={cur.idx} section={cur} />
+        <div
+          className="sec-ghost"
+          ref={ghostRef}
+          aria-hidden="true"
+          inert=""
+          onAnimationEnd={(e) => e.target === ghostRef.current && ghostRef.current.replaceChildren()}
+        />
       </div>
 
       <nav className="sec-nav" aria-label="Pasar de epígrafe">

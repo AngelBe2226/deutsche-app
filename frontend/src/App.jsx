@@ -44,6 +44,34 @@ const readLast = () => {
   }
 };
 
+// Página actual en la URL («#/24», «#/journey»; Inicio sin hash): al recargar
+// se vuelve a la misma página, y Atrás/Adelante del navegador funcionan.
+// Solo se usan hashes que empiezan por «#/» (los de Supabase no se tocan).
+const VIEW_RE = /^#\/([\w-]+)$/;
+function viewFromHash() {
+  const m = VIEW_RE.exec(window.location.hash);
+  return m ? m[1] : "home";
+}
+function writeHash(view) {
+  const has = VIEW_RE.test(window.location.hash);
+  if (view === "home") {
+    if (has) history.pushState(null, "", window.location.pathname + window.location.search);
+  } else if (window.location.hash !== "#/" + view) {
+    history.pushState(null, "", "#/" + view);
+  }
+}
+// Posición de lectura al recargar (solo para la misma página).
+const SCROLL_KEY = "view:scroll";
+function takeSavedScroll(view) {
+  try {
+    // Sin borrar aquí: en modo estricto React evalúa esto dos veces.
+    const v = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null");
+    return v && v.view === view ? v.top : null;
+  } catch {
+    return null;
+  }
+}
+
 // Abre un epígrafe concreto: el paginador de epígrafes (SectionPager) lo
 // muestra y lo lleva a la vista. En las páginas que no paginan (práctica),
 // basta con desplazarse hasta él.
@@ -112,7 +140,10 @@ function Skeleton() {
 export default function App() {
   const { loaded, resetPrefix } = useProgress();
   const [index, setIndex] = useState([]);
-  const [current, setCurrent] = useState("home");
+  const [current, setCurrent] = useState(viewFromHash);
+  const [initialScroll] = useState(() => takeSavedScroll(viewFromHash()));
+  const savedScroll = useRef(initialScroll);
+  const navSeq = useRef(0);
   const [lastBlock, setLastBlock] = useState(readLast);
   const [block, setBlock] = useState(null);
   const [loadingBlock, setLoadingBlock] = useState(true);
@@ -142,6 +173,48 @@ export default function App() {
   useEffect(() => {
     api.listBlocks().then(setIndex).catch(() => setIndex([]));
   }, []);
+
+  useEffect(() => writeHash(current), [current]);
+  useEffect(() => {
+    const onPop = () => viewTransition(() => setCurrent(viewFromHash()));
+    const onHide = () => {
+      try {
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ view: viewFromHash(), top: contentRef.current?.scrollTop || 0 }));
+      } catch {
+        /* sin almacenamiento: se recarga arriba del todo */
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
+
+  // Tras recargar, vuelve a la posición en la que estabas (el contenido
+  // diferido puede tardar un poco en tener su altura: se reintenta).
+  const restoredView = useRef(null); // evita que una segunda carga lo deshaga
+  function restoreScroll() {
+    if (restoredView.current === current) return true;
+    const top = savedScroll.current;
+    savedScroll.current = null;
+    try {
+      sessionStorage.removeItem(SCROLL_KEY);
+    } catch {
+      /* nada */
+    }
+    const el = contentRef.current;
+    if (top == null || !el) return false;
+    restoredView.current = current;
+    let tries = 0;
+    const tick = () => {
+      if (el.scrollHeight - el.clientHeight >= top || tries++ > 40) el.scrollTo({ top });
+      else setTimeout(tick, 50);
+    };
+    tick();
+    return true;
+  }
 
   // Enlaces internos (plan de estudio, etc.)
   useEffect(
@@ -180,6 +253,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (restoredView.current && restoredView.current !== current) restoredView.current = null;
     if (/^\d+$/.test(current)) {
       setLastBlock(current);
       try {
@@ -194,9 +268,21 @@ export default function App() {
       // En el acto (no en el siguiente fotograma), para que la transición
       // capture ya la posición final. Un panel puede pedir otro destino
       // (p. ej. la etapa abierta desde Inicio) con data-scroll-target.
+      if (restoreScroll()) return;
       const target = contentRef.current?.querySelector("[data-scroll-target]");
       if (target) target.scrollIntoView({ block: "start" });
       else scrollContentTop();
+      return;
+    }
+    // El bloque ya llegó con la navegación (selectBlock lo pide antes de la
+    // transición): se pinta ya, en el mismo fotograma que captura la
+    // transición, sin esqueleto intermedio ni salto al terminar.
+    if (block && block.block === current) {
+      setLoadingBlock(false);
+      if (pendingSection.current) {
+        scrollToSection(pendingSection.current);
+        pendingSection.current = null;
+      } else scrollContentTop();
       return;
     }
     setLoadingBlock(true);
@@ -206,6 +292,7 @@ export default function App() {
         setBlock(data);
         // After the new block renders, jump to a requested section or the top.
         requestAnimationFrame(() => {
+          if (restoreScroll()) return;
           if (pendingSection.current) {
             scrollToSection(pendingSection.current);
             pendingSection.current = null;
@@ -219,16 +306,28 @@ export default function App() {
   }, [current, retry]);
 
   function selectBlock(b) {
-    viewTransition(() => {
-      setNavOpen(false);
-      setCurrent(b);
-    });
+    const seq = ++navSeq.current;
+    const go = (data) =>
+      viewTransition(() => {
+        setNavOpen(false);
+        if (data) setBlock(data);
+        setCurrent(b);
+      });
+    if (PANELS.has(b) || b === current) return go(null);
+    // Un capítulo se pide primero (la página sigue respondiendo) y la
+    // transición empieza con él ya listo. Si entretanto se pulsa otra cosa,
+    // esta navegación se descarta.
+    // Si tarda más de 300 ms, se navega igualmente (con su esqueleto) para
+    // que el clic responda siempre.
+    const wait = new Promise((r) => setTimeout(() => r(null), 300));
+    Promise.race([api.getBlock(b).catch(() => null), wait]).then((data) => seq === navSeq.current && go(data));
   }
 
   const goToSectionRef = useRef(null);
   goToSectionRef.current = (b, i) => goToSection(b, i);
 
   function goToSection(targetBlock, idx) {
+    navSeq.current++; // anula una navegación de selectBlock aún pendiente
     setNavOpen(false);
     if (targetBlock === current) {
       scrollToSection(idx); // already loaded — scroll now
