@@ -1147,6 +1147,13 @@ button.bento-card {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--fold-time) var(--fold-ease);
+  /* El color va en la caja que se pliega (la que ocupa el hueco durante la
+     animación), no en el contenido que se desvanece: así, al abrir o
+     cerrar, nunca asoma el fondo de la página entre carpetas. */
+  background: var(--tab-bg);
+}
+.folder:last-child .folder-collapse {
+  border-radius: 0 0 22px 22px;
 }
 .folder.open .folder-collapse {
   grid-template-rows: 1fr;
