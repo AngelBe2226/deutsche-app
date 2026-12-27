@@ -28,3 +28,6 @@ scripts/audio/.cache/
 scripts/audio/.state/
 .env.local
 frontend/public/_audiotest/
+
+# Informes privados (estrategia de lanzamiento): nunca a git, el repo es público
+docs/privado/
