@@ -68,6 +68,10 @@ lo demás se revisa a mano antes de publicar.
   cambias la estrategia de caché, sube `CACHE` en `public/sw.js`.
 - **Presupuesto.** JS de la pantalla de login ≤ 90 KiB gz; paquete principal
   tras el login ≤ 200 KiB gz. Mídelo en la salida de `npm run build`.
+- **Fuentes propias.** Instrument Serif, Geist y Geist Mono se sirven desde
+  `src/assets/fonts/` (`src/styles/fonts.css`, solo latin y latin-ext, OFL).
+  Nada de Google Fonts ni otras peticiones a terceros para la interfaz. Una
+  fuente nueva se añade igual, con su licencia al lado.
 - **Supabase ligero.** Solo `@supabase/auth-js` y `@supabase/postgrest-js`
   (`src/supabase.js`). No vuelvas a `@supabase/supabase-js`.
 
